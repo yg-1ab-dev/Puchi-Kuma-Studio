@@ -339,7 +339,7 @@
         step2: '2. 生成されたネタ種＆プロンプト',
         lblOutConcept: 'キャラ＆シーンのネタ種',
         lblOutCopy: 'コピー＆キャプション',
-        lblOutPrompt: 'AI画像生成プロンプト（英語）',
+        lblOutPrompt: 'AI画像生成プロンプト',
         lblOutPro: 'PRO PACK（$3.99）— ショップ出品文＆バンドル案＆タグ',
         proPitch: 'ショップ出品タイトル、ギフトセット案、ハッシュタグも出す？',
         unlockBtn: '✨ Pro Packを解放（$3.99）',
@@ -404,14 +404,14 @@
           }
         },
         items: [
-          { value: 'die-cut-sticker', label: '✨ ダイカットステッカーシート', name: 'ダイカットステッカーシート', en: 'die-cut sticker sheet' },
-          { value: 'washi-tape', label: '🎀 デザインマスキングテープ', name: 'デザインマスキングテープ', en: 'decorative washi tape' },
-          { value: 'mini-memo', label: '📝 ミニメモ帳', name: 'ミニメモ帳', en: 'mini memo pad' },
-          { value: 'zipper-pouch', label: '💌 クリアジップポーチ', name: 'クリアジップポーチ', en: 'clear zipper pouch' },
-          { value: 'enamel-pin', label: '📌 ピンバッジ＆チャーム', name: 'ピンバッジ＆チャーム', en: 'enamel pin and charm' },
-          { value: 'photocard-holder', label: '🪪 デコトレカケース', name: 'デコトレカケース', en: 'deco photocard holder' },
-          { value: 'acrylic-keychain', label: '🔑 アクリルキーホルダー', name: 'アクリルキーホルダー', en: 'acrylic keychain' },
-          { value: 'planner-stamp', label: '🖋️ 手帳はんこセット', name: '手帳はんこセット', en: 'planner stamp set' }
+          { value: 'die-cut-sticker', label: '✨ ダイカットステッカーシート', name: 'ダイカットステッカーシート' },
+          { value: 'washi-tape', label: '🎀 デザインマスキングテープ', name: 'デザインマスキングテープ' },
+          { value: 'mini-memo', label: '📝 ミニメモ帳', name: 'ミニメモ帳' },
+          { value: 'zipper-pouch', label: '💌 クリアジップポーチ', name: 'クリアジップポーチ' },
+          { value: 'enamel-pin', label: '📌 ピンバッジ＆チャーム', name: 'ピンバッジ＆チャーム' },
+          { value: 'photocard-holder', label: '🪪 デコトレカケース', name: 'デコトレカケース' },
+          { value: 'acrylic-keychain', label: '🔑 アクリルキーホルダー', name: 'アクリルキーホルダー' },
+          { value: 'planner-stamp', label: '🖋️ 手帳はんこセット', name: '手帳はんこセット' }
         ],
         moods: [
           { value: 'healing & cozy', label: '癒やし＆ほっこり' },
@@ -437,6 +437,8 @@
           '甘いパン屋さんのショーウィンドウ',
           'ゆめふわパステル雲の上'
         ],
+        promptFn: (mascot, itemName, themeName, vibe, prop, scene, moodLabel, palette, extra) =>
+          `かわいいカワイイイラスト調の「${itemName}」デザイン。主役は「${mascot}」（${themeName}・${vibe}）、${prop}、背景は「${scene}」。${moodLabel}な雰囲気で、配色は${palette}。すっきりした線とやわらかいパステル背景、透かしなし${extra ? `、${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `「${prop}」をテーマにした、${themeName}の世界観の${mascot}の${itemName}アイデア（${moodLabel}）。手帳デコや推し活、ギフトにもぴったりなゆるかわデザイン案！${extra ? `（ちょい足し：${extra}）` : ''}`,
         proFn: (mascot, itemName, themeName) => [
@@ -464,7 +466,7 @@
         step2: '2. Your Idea Seed & Prompts',
         lblOutConcept: 'CHARACTER & SCENE SEED',
         lblOutCopy: 'COPY & CAPTION',
-        lblOutPrompt: 'AI IMAGE PROMPT (ENGLISH)',
+        lblOutPrompt: 'AI IMAGE PROMPT',
         lblOutPro: 'PRO PACK ($3.99) — SHOP BUNDLE & TAGS',
         proPitch: 'Want shop titles, gift bundle ideas & tags?',
         unlockBtn: '✨ Unlock Pro Pack ($3.99)',
@@ -529,14 +531,14 @@
           }
         },
         items: [
-          { value: 'die-cut-sticker', label: '✨ Die-Cut Sticker Sheet', name: 'Die-Cut Sticker Sheet', en: 'die-cut sticker sheet' },
-          { value: 'washi-tape', label: '🎀 Decorative Washi Tape', name: 'Decorative Washi Tape', en: 'decorative washi tape' },
-          { value: 'mini-memo', label: '📝 Mini Memo Pad', name: 'Mini Memo Pad', en: 'mini memo pad' },
-          { value: 'zipper-pouch', label: '💌 Clear Zipper Pouch', name: 'Clear Zipper Pouch', en: 'clear zipper pouch' },
-          { value: 'enamel-pin', label: '📌 Enamel Pin & Charm', name: 'Enamel Pin & Charm', en: 'enamel pin and charm' },
-          { value: 'photocard-holder', label: '🪪 Deco Photocard Holder', name: 'Deco Photocard Holder', en: 'deco photocard holder' },
-          { value: 'acrylic-keychain', label: '🔑 Acrylic Keychain', name: 'Acrylic Keychain', en: 'acrylic keychain' },
-          { value: 'planner-stamp', label: '🖋️ Planner Stamp Set', name: 'Planner Stamp Set', en: 'planner stamp set' }
+          { value: 'die-cut-sticker', label: '✨ Die-Cut Sticker Sheet', name: 'Die-Cut Sticker Sheet' },
+          { value: 'washi-tape', label: '🎀 Decorative Washi Tape', name: 'Decorative Washi Tape' },
+          { value: 'mini-memo', label: '📝 Mini Memo Pad', name: 'Mini Memo Pad' },
+          { value: 'zipper-pouch', label: '💌 Clear Zipper Pouch', name: 'Clear Zipper Pouch' },
+          { value: 'enamel-pin', label: '📌 Enamel Pin & Charm', name: 'Enamel Pin & Charm' },
+          { value: 'photocard-holder', label: '🪪 Deco Photocard Holder', name: 'Deco Photocard Holder' },
+          { value: 'acrylic-keychain', label: '🔑 Acrylic Keychain', name: 'Acrylic Keychain' },
+          { value: 'planner-stamp', label: '🖋️ Planner Stamp Set', name: 'Planner Stamp Set' }
         ],
         moods: [
           { value: 'healing & cozy', label: 'healing & cozy' },
@@ -562,6 +564,8 @@
           'sweet bakery window',
           'dreamy pastel clouds'
         ],
+        promptFn: (mascot, itemName, themeName, vibe, prop, scene, moodLabel, palette, extra) =>
+          `kawaii ${itemName.toLowerCase()} design featuring ${mascot}, ${prop}, ${scene}, ${vibe} aesthetic (${themeName}), ${moodLabel}, ${palette}, clean vector illustration, soft pastel background, adorable expression, high clarity, no watermark${extra ? `, ${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `Cute ${mascot} ${itemName} featuring ${prop} in a ${themeName} style (${moodLabel}). Sweet for journals, planners, gifts, and cute desk setups.${extra ? ` Extra: ${extra}.` : ''}`,
         proFn: (mascot, itemName, themeName) => [
@@ -589,7 +593,7 @@
         step2: '2. Ý Tưởng & Prompt Của Bạn',
         lblOutConcept: 'NHÂN VẬT & BỐI CẢNH',
         lblOutCopy: 'NỘI DUNG & CHÚ THÍCH',
-        lblOutPrompt: 'PROMPT TẠO ẢNH AI (TIẾNG ANH)',
+        lblOutPrompt: 'PROMPT TẠO ẢNH AI',
         lblOutPro: 'PRO PACK ($3.99) — GỢI Ý BÁN HÀNG & TAG',
         proPitch: 'Muốn thêm tiêu đề shop, combo quà tặng & hashtag?',
         unlockBtn: '✨ Mở Khóa Pro Pack ($3.99)',
@@ -654,14 +658,14 @@
           }
         },
         items: [
-          { value: 'die-cut-sticker', label: '✨ Bộ Sticker Cắt Rời', name: 'bộ sticker cắt rời', en: 'die-cut sticker sheet' },
-          { value: 'washi-tape', label: '🎀 Băng Keo Washi Trang Trí', name: 'băng keo washi trang trí', en: 'decorative washi tape' },
-          { value: 'mini-memo', label: '📝 Sổ Ghi Chú Mini', name: 'sổ ghi chú mini', en: 'mini memo pad' },
-          { value: 'zipper-pouch', label: '💌 Túi Khóa Kéo Trong Suốt', name: 'túi khóa kéo trong suốt', en: 'clear zipper pouch' },
-          { value: 'enamel-pin', label: '📌 Huy Hiệu & Charm Xinh', name: 'huy hiệu và charm', en: 'enamel pin and charm' },
-          { value: 'photocard-holder', label: '🪪 Bìa Bo Góc Trang Trí', name: 'bìa bo góc trang trí', en: 'deco photocard holder' },
-          { value: 'acrylic-keychain', label: '🔑 Móc Khóa Mica', name: 'móc khóa mica', en: 'acrylic keychain' },
-          { value: 'planner-stamp', label: '🖋️ Bộ Mộc Dấu Sổ Tay', name: 'bộ mộc dấu sổ tay', en: 'planner stamp set' }
+          { value: 'die-cut-sticker', label: '✨ Bộ Sticker Cắt Rời', name: 'bộ sticker cắt rời' },
+          { value: 'washi-tape', label: '🎀 Băng Keo Washi Trang Trí', name: 'băng keo washi trang trí' },
+          { value: 'mini-memo', label: '📝 Sổ Ghi Chú Mini', name: 'sổ ghi chú mini' },
+          { value: 'zipper-pouch', label: '💌 Túi Khóa Kéo Trong Suốt', name: 'túi khóa kéo trong suốt' },
+          { value: 'enamel-pin', label: '📌 Huy Hiệu & Charm Xinh', name: 'huy hiệu và charm' },
+          { value: 'photocard-holder', label: '🪪 Bìa Bo Góc Trang Trí', name: 'bìa bo góc trang trí' },
+          { value: 'acrylic-keychain', label: '🔑 Móc Khóa Mica', name: 'móc khóa mica' },
+          { value: 'planner-stamp', label: '🖋️ Bộ Mộc Dấu Sổ Tay', name: 'bộ mộc dấu sổ tay' }
         ],
         moods: [
           { value: 'healing & cozy', label: 'chữa lành & ấm áp' },
@@ -687,6 +691,8 @@
           'khung cửa tiệm bánh ngọt ngào',
           'những đám mây pastel mộng mơ'
         ],
+        promptFn: (mascot, itemName, themeName, vibe, prop, scene, moodLabel, palette, extra) =>
+          `Ảnh minh họa phong cách kawaii dễ thương cho ${itemName}, nhân vật chính ${mascot} (${themeName}, phong cách ${vibe}), ${prop}, bối cảnh ${scene}, tông ${moodLabel}, bảng màu ${palette}, nét vẽ sạch đẹp, nền pastel dịu nhẹ, không gắn watermark${extra ? `, ${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `Ý tưởng ${itemName} nhân vật ${mascot} phong cách ${themeName} (${moodLabel}), hình ảnh ${prop}. Dễ thương cho sổ tay, planner và làm quà tặng.${extra ? ` Chi tiết thêm: ${extra}.` : ''}`,
         proFn: (mascot, itemName, themeName) => [
@@ -714,7 +720,7 @@
         step2: '2. ผลลัพธ์ไอเดียและพร้อมพต์',
         lblOutConcept: 'คาแรกเตอร์และฉาก',
         lblOutCopy: 'แคปชันและคำอธิบาย',
-        lblOutPrompt: 'AI IMAGE PROMPT (ภาษาอังกฤษ)',
+        lblOutPrompt: 'AI IMAGE PROMPT',
         lblOutPro: 'PRO PACK ($3.99) — ไอเดียขายหน้าร้านและแฮชแท็ก',
         proPitch: 'อยากได้ชื่อสินค้า ชุดของขวัญ และแฮชแท็กเพิ่มไหม?',
         unlockBtn: '✨ ปลดล็อก Pro Pack ($3.99)',
@@ -779,14 +785,14 @@
           }
         },
         items: [
-          { value: 'die-cut-sticker', label: '✨ แผ่นสติกเกอร์ไดคัท', name: 'แผ่นสติกเกอร์ไดคัท', en: 'die-cut sticker sheet' },
-          { value: 'washi-tape', label: '🎀 เทปวาชิลายน่ารัก', name: 'เทปวาชิลายน่ารัก', en: 'decorative washi tape' },
-          { value: 'mini-memo', label: '📝 สมุดโน้ตมินิ', name: 'สมุดโน้ตมินิ', en: 'mini memo pad' },
-          { value: 'zipper-pouch', label: '💌 กระเป๋าซิปใส', name: 'กระเป๋าซิปใส', en: 'clear zipper pouch' },
-          { value: 'enamel-pin', label: '📌 เข็มกลัดและชาร์ม', name: 'เข็มกลัดและชาร์ม', en: 'enamel pin and charm' },
-          { value: 'photocard-holder', label: '🪪 ที่ใส่การ์ดตกแต่ง', name: 'ที่ใส่การ์ดตกแต่ง', en: 'deco photocard holder' },
-          { value: 'acrylic-keychain', label: '🔑 พวงกุญแจอะคริลิก', name: 'พวงกุญแจอะคริลิก', en: 'acrylic keychain' },
-          { value: 'planner-stamp', label: '🖋️ ชุดตรายางแพลนเนอร์', name: 'ชุดตรายางแพลนเนอร์', en: 'planner stamp set' }
+          { value: 'die-cut-sticker', label: '✨ แผ่นสติกเกอร์ไดคัท', name: 'แผ่นสติกเกอร์ไดคัท' },
+          { value: 'washi-tape', label: '🎀 เทปวาชิลายน่ารัก', name: 'เทปวาชิลายน่ารัก' },
+          { value: 'mini-memo', label: '📝 สมุดโน้ตมินิ', name: 'สมุดโน้ตมินิ' },
+          { value: 'zipper-pouch', label: '💌 กระเป๋าซิปใส', name: 'กระเป๋าซิปใส' },
+          { value: 'enamel-pin', label: '📌 เข็มกลัดและชาร์ม', name: 'เข็มกลัดและชาร์ม' },
+          { value: 'photocard-holder', label: '🪪 ที่ใส่การ์ดตกแต่ง', name: 'ที่ใส่การ์ดตกแต่ง' },
+          { value: 'acrylic-keychain', label: '🔑 พวงกุญแจอะคริลิก', name: 'พวงกุญแจอะคริลิก' },
+          { value: 'planner-stamp', label: '🖋️ ชุดตรายางแพลนเนอร์', name: 'ชุดตรายางแพลนเนอร์' }
         ],
         moods: [
           { value: 'healing & cozy', label: 'ฮีลใจและอบอุ่น' },
@@ -812,6 +818,8 @@
           'หน้าร้านเบเกอรีแสนหวาน',
           'ก้อนเมฆพาสเทลชวนฝัน'
         ],
+        promptFn: (mascot, itemName, themeName, vibe, prop, scene, moodLabel, palette, extra) =>
+          `ภาพวาดสไตล์คาวาอีน่ารักสำหรับ${itemName} ลาย${mascot} (ธีม${themeName} สไตล์${vibe}) แบบ${prop} ฉาก${scene} บรรยากาศ${moodLabel} โทนสี${palette} เส้นสะอาด พื้นหลังพาสเทลละมุน ไม่มีลายน้ำ${extra ? ` เพิ่มเติม: ${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `ไอเดีย${itemName}ลาย${mascot} สไตล์${themeName} (${moodLabel}) แบบ${prop} น่ารักละมุน เหมาะสำหรับตกแต่งสมุดโน้ต แพลนเนอร์ และเป็นของขวัญ${extra ? ` เพิ่มเติม: ${extra}` : ''}`,
         proFn: (mascot, itemName, themeName) => [
@@ -839,7 +847,7 @@
         step2: '2. 生成的灵感与提示词',
         lblOutConcept: '角色与场景设定',
         lblOutCopy: '文案与简介',
-        lblOutPrompt: 'AI 绘图提示词（英文）',
+        lblOutPrompt: 'AI 绘图提示词',
         lblOutPro: 'PRO PACK ($3.99) — 店铺组合与标签',
         proPitch: '想要商品标题、礼盒组合建议与标签吗？',
         unlockBtn: '✨ 解锁 Pro Pack ($3.99)',
@@ -904,14 +912,14 @@
           }
         },
         items: [
-          { value: 'die-cut-sticker', label: '✨ 异形贴纸页', name: '异形贴纸页', en: 'die-cut sticker sheet' },
-          { value: 'washi-tape', label: '🎀 和纸胶带', name: '和纸胶带', en: 'decorative washi tape' },
-          { value: 'mini-memo', label: '📝 迷你便签本', name: '迷你便签本', en: 'mini memo pad' },
-          { value: 'zipper-pouch', label: '💌 透明拉链袋', name: '透明拉链袋', en: 'clear zipper pouch' },
-          { value: 'enamel-pin', label: '📌 徽章与挂件', name: '徽章与挂件', en: 'enamel pin and charm' },
-          { value: 'photocard-holder', label: '🪪 咕卡/卡套周边', name: '卡套周边', en: 'deco photocard holder' },
-          { value: 'acrylic-keychain', label: '🔑 亚克力钥匙扣', name: '亚克力钥匙扣', en: 'acrylic keychain' },
-          { value: 'planner-stamp', label: '🖋️ 手账印章套装', name: '手账印章套装', en: 'planner stamp set' }
+          { value: 'die-cut-sticker', label: '✨ 异形贴纸页', name: '异形贴纸页' },
+          { value: 'washi-tape', label: '🎀 和纸胶带', name: '和纸胶带' },
+          { value: 'mini-memo', label: '📝 迷你便签本', name: '迷你便签本' },
+          { value: 'zipper-pouch', label: '💌 透明拉链袋', name: '透明拉链袋' },
+          { value: 'enamel-pin', label: '📌 徽章与挂件', name: '徽章与挂件' },
+          { value: 'photocard-holder', label: '🪪 咕卡/卡套周边', name: '卡套周边' },
+          { value: 'acrylic-keychain', label: '🔑 亚克力钥匙扣', name: '亚克力钥匙扣' },
+          { value: 'planner-stamp', label: '🖋️ 手账印章套装', name: '手账印章套装' }
         ],
         moods: [
           { value: 'healing & cozy', label: '治愈温馨' },
@@ -937,6 +945,8 @@
           '甜蜜的面包店橱窗',
           '梦幻的粉彩云端'
         ],
+        promptFn: (mascot, itemName, themeName, vibe, prop, scene, moodLabel, palette, extra) =>
+          `可爱日系kawaii风格的${itemName}插画设计，主角是${mascot}（${themeName}，${vibe}风格），${prop}，场景为${scene}，${moodLabel}氛围，配色为${palette}，线条干净，柔和粉彩背景，表情可爱，无水印${extra ? `，${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `${themeName}风格的${mascot}${itemName}创意（${moodLabel}），搭配${prop}元素。适合手账装饰、周边创作与可爱礼物。${extra ? `补充：${extra}。` : ''}`,
         proFn: (mascot, itemName, themeName) => [
@@ -964,7 +974,7 @@
         step2: '2. Tu idea y prompts',
         lblOutConcept: 'PERSONAJE Y ESCENA',
         lblOutCopy: 'TEXTO Y DESCRIPCIÓN',
-        lblOutPrompt: 'PROMPT DE IMAGEN IA (INGLÉS)',
+        lblOutPrompt: 'PROMPT DE IMAGEN IA',
         lblOutPro: 'PRO PACK ($3.99) — PACKS DE TIENDA Y TAGS',
         proPitch: '¿Quieres títulos de tienda, ideas de regalo y etiquetas?',
         unlockBtn: '✨ Desbloquear Pro Pack ($3.99)',
@@ -1029,14 +1039,14 @@
           }
         },
         items: [
-          { value: 'die-cut-sticker', label: '✨ Pliego de pegatinas troqueladas', name: 'pliego de pegatinas troqueladas', en: 'die-cut sticker sheet' },
-          { value: 'washi-tape', label: '🎀 Cinta washi decorativa', name: 'cinta washi decorativa', en: 'decorative washi tape' },
-          { value: 'mini-memo', label: '📝 Mini bloc de notas', name: 'mini bloc de notas', en: 'mini memo pad' },
-          { value: 'zipper-pouch', label: '💌 Estuche transparente con cierre', name: 'estuche transparente con cierre', en: 'clear zipper pouch' },
-          { value: 'enamel-pin', label: '📌 Pin esmaltado y charm', name: 'pin esmaltado y charm', en: 'enamel pin and charm' },
-          { value: 'photocard-holder', label: '🪪 Portatarjetas decorado', name: 'portatarjetas decorado', en: 'deco photocard holder' },
-          { value: 'acrylic-keychain', label: '🔑 Llavero acrílico', name: 'llavero acrílico', en: 'acrylic keychain' },
-          { value: 'planner-stamp', label: '🖋️ Set de sellos para agenda', name: 'set de sellos para agenda', en: 'planner stamp set' }
+          { value: 'die-cut-sticker', label: '✨ Pliego de pegatinas troqueladas', name: 'pliego de pegatinas troqueladas' },
+          { value: 'washi-tape', label: '🎀 Cinta washi decorativa', name: 'cinta washi decorativa' },
+          { value: 'mini-memo', label: '📝 Mini bloc de notas', name: 'mini bloc de notas' },
+          { value: 'zipper-pouch', label: '💌 Estuche transparente con cierre', name: 'estuche transparente con cierre' },
+          { value: 'enamel-pin', label: '📌 Pin esmaltado y charm', name: 'pin esmaltado y charm' },
+          { value: 'photocard-holder', label: '🪪 Portatarjetas decorado', name: 'portatarjetas decorado' },
+          { value: 'acrylic-keychain', label: '🔑 Llavero acrílico', name: 'llavero acrílico' },
+          { value: 'planner-stamp', label: '🖋️ Set de sellos para agenda', name: 'set de sellos para agenda' }
         ],
         moods: [
           { value: 'healing & cozy', label: 'tierno y acogedor' },
@@ -1062,6 +1072,8 @@
           'escaparate dulce de pastelería',
           'nubes pastel de ensueño'
         ],
+        promptFn: (mascot, itemName, themeName, vibe, prop, scene, moodLabel, palette, extra) =>
+          `Ilustración kawaii adorable para ${itemName} con ${mascot} (${themeName}, estilo ${vibe}), ${prop}, en ${scene}, ambiente ${moodLabel}, paleta ${palette}, trazo limpio, fondo pastel suave, expresión tierna, sin marca de agua${extra ? `, ${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `Idea cute de ${itemName} con ${mascot} estilo ${themeName} (${moodLabel}) y detalle de ${prop}. Ideal para agendas, journaling y regalos.${extra ? ` Extra: ${extra}.` : ''}`,
         proFn: (mascot, itemName, themeName) => [
@@ -1089,7 +1101,7 @@
         step2: '2. 생성된 아이디어 및 프롬프트',
         lblOutConcept: '캐릭터 & 씬 아이디어',
         lblOutCopy: '카피 & 소개문',
-        lblOutPrompt: 'AI 이미지 프롬프트 (영문)',
+        lblOutPrompt: 'AI 이미지 프롬프트',
         lblOutPro: 'PRO PACK ($3.99) — 스토어 세트 & 태그',
         proPitch: '스토어 제목, 선물 세트 아이디어, 태그도 볼래요?',
         unlockBtn: '✨ Pro Pack 잠금해제 ($3.99)',
@@ -1154,14 +1166,14 @@
           }
         },
         items: [
-          { value: 'die-cut-sticker', label: '✨ 다이컷 스티커 시트', name: '다이컷 스티커 시트', en: 'die-cut sticker sheet' },
-          { value: 'washi-tape', label: '🎀 디자인 마스킹 테이프', name: '디자인 마스킹 테이프', en: 'decorative washi tape' },
-          { value: 'mini-memo', label: '📝 미니 메모지', name: '미니 메모지', en: 'mini memo pad' },
-          { value: 'zipper-pouch', label: '💌 투명 지퍼 파우치', name: '투명 지퍼 파우치', en: 'clear zipper pouch' },
-          { value: 'enamel-pin', label: '📌 에나멜 핀 & 참', name: '에나멜 핀 & 참', en: 'enamel pin and charm' },
-          { value: 'photocard-holder', label: '🪪 데코 포카홀더', name: '데코 포카홀더', en: 'deco photocard holder' },
-          { value: 'acrylic-keychain', label: '🔑 아크릴 키링', name: '아크릴 키링', en: 'acrylic keychain' },
-          { value: 'planner-stamp', label: '🖋️ 다이어리 스탬프 세트', name: '다이어리 스탬프 세트', en: 'planner stamp set' }
+          { value: 'die-cut-sticker', label: '✨ 다이컷 스티커 시트', name: '다이컷 스티커 시트' },
+          { value: 'washi-tape', label: '🎀 디자인 마스킹 테이프', name: '디자인 마스킹 테이프' },
+          { value: 'mini-memo', label: '📝 미니 메모지', name: '미니 메모지' },
+          { value: 'zipper-pouch', label: '💌 투명 지퍼 파우치', name: '투명 지퍼 파우치' },
+          { value: 'enamel-pin', label: '📌 에나멜 핀 & 참', name: '에나멜 핀 & 참' },
+          { value: 'photocard-holder', label: '🪪 데코 포카홀더', name: '데코 포카홀더' },
+          { value: 'acrylic-keychain', label: '🔑 아크릴 키링', name: '아크릴 키링' },
+          { value: 'planner-stamp', label: '🖋️ 다이어리 스탬프 세트', name: '다이어리 스탬프 세트' }
         ],
         moods: [
           { value: 'healing & cozy', label: '힐링 & 포근' },
@@ -1187,6 +1199,8 @@
           '달콤한 베이커리 진열창',
           '몽글몽글 파스텔 구름 위'
         ],
+        promptFn: (mascot, itemName, themeName, vibe, prop, scene, moodLabel, palette, extra) =>
+          `귀여운 카와이 일러스트 스타일의 ${itemName} 디자인, 주인공 ${mascot} (${themeName}, ${vibe} 무드), ${prop}, 배경 ${scene}, ${moodLabel} 분위기, 컬러 팔레트 ${palette}, 깔끔한 선화, 부드러운 파스텔 배경, 사랑스러운 표정, 워터마크 없음${extra ? `, ${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `${themeName} 무드의 ${mascot} ${itemName} 아이디어 (${moodLabel}), ${prop}. 다이어리 꾸미기, 굿즈 제작, 선물용으로 잘 어울리는 귀여운 콘셉트예요.${extra ? ` 추가: ${extra}` : ''}`,
         proFn: (mascot, itemName, themeName) => [
@@ -1231,14 +1245,6 @@
       $('toastBanner').classList.remove('hidden');
       clearTimeout(showToast._timer);
       showToast._timer = setTimeout(() => $('toastBanner').classList.add('hidden'), 1800);
-    }
-
-    function pickRandom(arr, avoidValue) {
-      if (!arr || arr.length === 0) return '';
-      if (arr.length === 1) return arr[0];
-      const candidates = arr.filter((x) => x !== avoidValue);
-      const pool = candidates.length ? candidates : arr;
-      return pool[Math.floor(Math.random() * pool.length)];
     }
 
     function copyText(text, msg) {
@@ -1414,12 +1420,6 @@
       const prop = d.props[safePropIdx];
       const scene = d.scenes[safeSceneIdx];
 
-      const enThemeObj = LANG_DATA.en.themes[tKey] || LANG_DATA.en.themes.mochi;
-      const enItemObj = LANG_DATA.en.items.find((i) => i.value === itemObj.value) || LANG_DATA.en.items[0];
-      const enMascot = enThemeObj.mascots[safeMascotIdx % enThemeObj.mascots.length];
-      const enProp = LANG_DATA.en.props[safePropIdx % LANG_DATA.en.props.length];
-      const enScene = LANG_DATA.en.scenes[safeSceneIdx % LANG_DATA.en.scenes.length];
-
       const conceptLines = [
         `${d.labels.mascot}: ${mascot} (${theme.name})`,
         `${d.labels.item}: ${itemObj.name} — ${moodObj.label}`,
@@ -1430,14 +1430,7 @@
       ].filter(Boolean);
 
       const localizedCopy = d.copyFn(mascot, itemObj.name, theme.name, prop, moodObj.label, extra);
-
-      const prompt = [
-        `kawaii ${enItemObj.en} design featuring ${enMascot}, ${enProp}, ${enScene},`,
-        `${enThemeObj.vibe} aesthetic, ${moodObj.value}, ${enThemeObj.palette},`,
-        `clean vector illustration, soft pastel background, adorable expression, high clarity, no watermark`,
-        extra ? `, ${extra}` : ''
-      ].join(' ');
-
+      const prompt = d.promptFn(mascot, itemObj.name, theme.name, theme.vibe, prop, scene, moodObj.label, theme.palette, extra);
       const proText = d.proFn(mascot, itemObj.name, theme.name);
 
       return {
