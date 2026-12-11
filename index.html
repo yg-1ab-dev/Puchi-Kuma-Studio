@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kawaii Stationery &amp; Chara Lab — Cute Character &amp; Stationery Generator</title>
+  <meta name="description" content="Generate cute kawaii stationery ideas, character profiles, English packaging copy, and AI image prompts in one click." />
+  <style>
+    :root {
+      --bg-top: #fff5fa;
+      --bg-bottom: #f3f0ff;
+      --card: #ffffff;
+      --ink: #2c243b;
+      --muted: #6f6582;
+      --pink: #ff6fb5;
+      --pink-deep: #e64b97;
+      --mint: #2ec4b6;
+      --lavender: #8b5cf6;
+      --lemon: #fff3b0;
+      --border: #f0e6f5;
+      --shadow: 0 12px 32px rgba(139, 92, 246, 0.10);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3vw, 2.1rem);
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink), var(--lavender));
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(230, 75, 151, 0.25);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+    }
+
+    .btn-soft {
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-soft:hover {
+      background: #fdf7fc;
+    }
+
+    .btn-unlock {
+      background: #fff8d6;
+      color: #4a3500;
+      border: 1.5px solid #f4d35e;
+    }
+
+    .btn-unlock.unlocked {
+      background: #e6fcf5;
+      color: #0b5d4c;
+      border-color: #63e6be;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .card + .card {
+      margin-top: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+
+    label:first-child {
+      margin-top: 0;
+    }
+
+    select, input[type="text"], input[type="url"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #e7dcf2;
+      background: #fcfaff;
+      color: var(--ink);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--pink);
+      background: #fff;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      border: 1.5px solid #eadcf7;
+      background: #faf6ff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .chip:hover, .chip.active {
+      background: #ffe6f2;
+      border-color: var(--pink);
+      color: var(--pink-deep);
+      font-weight: 700;
+    }
+
+    .generate-row {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .generate-row .btn-primary {
+      flex: 1;
+      justify-content: center;
+      padding: 13px 18px;
+      font-size: 1rem;
+    }
+
+    .result-box {
+      background: #fdf9ff;
+      border: 1.5px dashed #decbf5;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .result-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--lavender);
+    }
+
+    .copy-mini {
+      border: 1px solid #e2d4f4;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .copy-mini:hover {
+      background: #f5eeff;
+    }
+
+    .result-text {
+      margin: 0;
+      white-space: pre-wrap;
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    .pro-panel {
+      background: linear-gradient(135deg, #fffdf2, #f7f2ff);
+      border: 1.5px solid #ebd9ff;
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .pro-locked-overlay {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pro-locked-overlay p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .saved-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #faf7fd;
+      border: 1px solid #ede2f7;
+      font-size: 0.88rem;
+    }
+
+    .saved-item button {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 4px 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 24, 52, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: #fff;
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(34, 24, 52, 0.25);
+    }
+
+    .modal h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .modal p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2c243b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>🎀 Kawaii Stationery &amp; Chara Lab</h1>
+        <p>Instant cute mascot, stationery set, English copy &amp; AI image prompts</p>
+      </div>
+      <div class="header-actions">
+        <button id="unlockBtn" class="btn btn-unlock" type="button">✨ Unlock Pro Pack ($3.99)</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2 class="card-title">1. Pick Your Vibe &amp; Item</h2>
+
+          <label for="themeSelect">Kawaii Theme</label>
+          <select id="themeSelect">
+            <option value="mochi">🍡 Mochi &amp; Sweet Treats</option>
+            <option value="starry">🌙 Starry Pastel Dream</option>
+            <option value="matcha">🍵 Matcha &amp; Cozy Cafe</option>
+            <option value="berry">🍓 Strawberry Milk Bunny</option>
+            <option value="panda">🐼 Bamboo &amp; Sticker Club</option>
+          </select>
+
+          <label for="itemSelect">Main Stationery Item</label>
+          <select id="itemSelect">
+            <option value="Sticker Sheet">✨ Die-Cut Sticker Sheet</option>
+            <option value="Washi Tape">🎀 Decorative Washi Tape</option>
+            <option value="Memo Pad">📝 Mini Memo Pad</option>
+            <option value="Clear Pouch">💌 Clear Zipper Pouch</option>
+            <option value="Enamel Pin">📌 Enamel Pin &amp; Charm</option>
+          </select>
+
+          <label>Quick Mood Tags</label>
+          <div class="chips" id="moodChips">
+            <button class="chip active" type="button" data-mood="cozy &amp; healing">cozy &amp; healing</button>
+            <button class="chip" type="button" data-mood="pop &amp; energetic">pop &amp; energetic</button>
+            <button class="chip" type="button" data-mood="minimal pastel">minimal pastel</button>
+            <button class="chip" type="button" data-mood="giftable">giftable</button>
+          </div>
+
+          <label for="customNote">Optional Extra Detail</label>
+          <input id="customNote" type="text" placeholder="e.g., holding a tiny star, gold foil accents" />
+
+          <div class="generate-row">
+            <button id="generateBtn" class="btn btn-primary" type="button">💖 Generate Concept</button>
+            <button id="saveBtn" class="btn btn-soft" type="button">💾 Save</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">
+            <span>Saved Ideas</span>
+            <span id="savedCount" style="font-size: 0.82rem; color: var(--muted);">0</span>
+          </h2>
+          <div id="savedList" class="saved-list">
+            <p style="margin:0; font-size:0.88rem; color:var(--muted);">No saved concepts yet. Hit "Save" to keep favorites locally.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2 class="card-title">2. Generated Output</h2>
+
+          <div class="result-box">
+            <div class="result-head">
+              <span class="result-label">Character &amp; Lineup</span>
+              <button class="copy-mini" type="button" data-copy="outConcept">Copy</button>
+            </div>
+            <p id="outConcept" class="result-text"></p>
+          </div>
+
+          <div class="result-box">
+            <div class="result-head">
+              <span class="result-label">English Packaging &amp; Listing Copy</span>
+              <button class="copy-mini" type="button" data-copy="outCopy">Copy</button>
+            </div>
+            <p id="outCopy" class="result-text"></p>
+          </div>
+
+          <div class="result-box">
+            <div class="result-head">
+              <span class="result-label">AI Image Prompt</span>
+              <button class="copy-mini" type="button" data-copy="outPrompt">Copy</button>
+            </div>
+            <p id="outPrompt" class="result-text"></p>
+          </div>
+
+          <div class="pro-panel">
+            <div class="result-head">
+              <span class="result-label">Pro Pack ($3.99) — Shop Bundle &amp; Tags</span>
+              <button id="copyProBtn" class="copy-mini" type="button" style="display:none;">Copy All</button>
+            </div>
+            <div id="proLockedView" class="pro-locked-overlay">
+              <p>Want ready-to-paste shop descriptions, variant ideas &amp; hashtags?</p>
+              <button id="openModalFromCardBtn" class="btn btn-unlock" type="button">🔓 Unlock ($3.99)</button>
+            </div>
+            <div id="proUnlockedView" style="display:none;">
+              <p id="outPro" class="result-text"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unlock / Checkout Modal -->
+  <div id="unlockModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">✨ Unlock Pro Pack ($3.99 one-time)</h2>
+      <p>Get shop-ready listing copy, bundle variations, and extra prompt angles.</p>
+
+      <label for="checkoutUrlInput">Checkout Link (Stripe / Gumroad / PayPal)</label>
+      <input id="checkoutUrlInput" type="url" placeholder="https://buy.stripe.com/..." />
+
+      <div class="modal-actions">
+        <a id="goCheckoutBtn" class="btn btn-primary" href="#checkout" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+          💳 Go to Checkout
+        </a>
+        <button id="confirmUnlockBtn" class="btn btn-unlock" type="button">
+          ✅ Mark Unlocked (After Payment)
+        </button>
+        <button id="closeModalBtn" class="btn btn-soft" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    const THEMES = {
+      mochi: {
+        label: "Mochi & Sweet Treats",
+        mascots: ["Mochi-chan", "Dango Pip", "Kinako Pup", "Yuzu Puff"],
+        palette: "soft sakura pink, cream white, and warm custard yellow",
+        vibeWord: "squishy sweet"
+      },
+      starry: {
+        label: "Starry Pastel Dream",
+        mascots: ["Lumi Star", "Mimi Cloud", "Hoshi Bunny", "Moonie Kitty"],
+        palette: "lavender mist, baby blue, and champagne gold",
+        vibeWord: "dreamy celestial"
+      },
+      matcha: {
+        label: "Matcha & Cozy Cafe",
+        mascots: ["Matcha Bear", "Latte Cat", "Hojicha Fox", "Boba Duck"],
+        palette: "matcha green, oat beige, and roasted brown",
+        vibeWord: "cozy cafe"
+      },
+      berry: {
+        label: "Strawberry Milk Bunny",
+        mascots: ["Ichigo Bun", "Berry Cream", "Pinky Sprout", "Shortcake Chick"],
+        palette: "strawberry blush, milky white, and soft mint",
+        vibeWord: "juicy cute"
+      },
+      panda: {
+        label: "Bamboo & Sticker Club",
+        mascots: ["Pao-Pao Panda", "Bamboo Sprout", "Mame Red Panda", "Kuro Sticker Cat"],
+        palette: "panda ink, pastel mint, and soft peach",
+        vibeWord: "playful everyday"
+      }
+    };
+
+    const STORAGE_KEY_PRO = "kawaii_lab_pro_unlocked_v1";
+    const STORAGE_KEY_URL = "kawaii_lab_checkout_url_v1";
+    const STORAGE_KEY_SAVED = "kawaii_lab_saved_items_v1";
+
+    let currentData = null;
+
+    const themeSelect = document.getElementById("themeSelect");
+    const itemSelect = document.getElementById("itemSelect");
+    const customNote = document.getElementById("customNote");
+    const moodChips = document.getElementById("moodChips");
+    const generateBtn = document.getElementById("generateBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    const outConcept = document.getElementById("outConcept");
+    const outCopy = document.getElementById("outCopy");
+    const outPrompt = document.getElementById("outPrompt");
+    const outPro = document.getElementById("outPro");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const openModalFromCardBtn = document.getElementById("openModalFromCardBtn");
+    const unlockModal = document.getElementById("unlockModal");
+    const checkoutUrlInput = document.getElementById("checkoutUrlInput");
+    const goCheckoutBtn = document.getElementById("goCheckoutBtn");
+    const confirmUnlockBtn = document.getElementById("confirmUnlockBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const proLockedView = document.getElementById("proLockedView");
+    const proUnlockedView = document.getElementById("proUnlockedView");
+    const copyProBtn = document.getElementById("copyProBtn");
+    const savedList = document.getElementById("savedList");
+    const savedCount = document.getElementById("savedCount");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function getActiveMood() {
+      const active = moodChips.querySelector(".chip.active");
+      return active ? active.dataset.mood : "cozy & healing";
+    }
+
+    function isProUnlocked() {
+      return localStorage.getItem(STORAGE_KEY_PRO) === "true";
+    }
+
+    function syncProUI() {
+      const unlocked = isProUnlocked();
+      unlockBtn.classList.toggle("unlocked", unlocked);
+      unlockBtn.textContent = unlocked ? "💎 Pro Pack Active" : "✨ Unlock Pro Pack ($3.99)";
+      proLockedView.style.display = unlocked ? "none" : "flex";
+      proUnlockedView.style.display = unlocked ? "block" : "none";
+      copyProBtn.style.display = unlocked ? "inline-block" : "none";
+    }
+
+    function syncCheckoutLink() {
+      const savedUrl = localStorage.getItem(STORAGE_KEY_URL) || "";
+      checkoutUrlInput.value = savedUrl;
+      goCheckoutBtn.href = savedUrl.trim() ? savedUrl.trim() : "#";
+      goCheckoutBtn.onclick = (e) => {
+        if (!checkoutUrlInput.value.trim()) {
+          e.preventDefault();
+          showToast("Paste your payment link first!");
+        } else {
+          localStorage.setItem(STORAGE_KEY_URL, checkoutUrlInput.value.trim());
+          goCheckoutBtn.href = checkoutUrlInput.value.trim();
+        }
+      };
+    }
+
+    function buildConcept() {
+      const tKey = themeSelect.value;
+      const theme = THEMES[tKey];
+      const item = itemSelect.value;
+      const mood = getActiveMood();
+      const extra = customNote.value.trim();
+      const mascot = theme.mascots[Math.floor(Math.random() * theme.mascots.length)];
+
+      const conceptText = [
+        `Mascot: ${mascot} (${theme.label})`,
+        `Hero Item: ${item} — ${mood} style`,
+        `Color Palette: ${theme.palette}`,
+        extra ? `Detail: ${extra}` : `Detail: clean thick outline, sparkle accents`
+      ].join("\n");
+
+      const copyText = `Cute ${mascot} ${item} featuring a ${theme.vibeWord} ${theme.label.toLowerCase()} design. Great for journals, planners, gifts, and desk setups.`;
+
+      const promptText = `kawaii ${item.toLowerCase()} design featuring ${mascot}, ${theme.vibeWord} aesthetic, ${mood}, ${theme.palette}, clean vector illustration, soft pastel background, cute expression, high clarity, no watermark${extra ? ", " + extra : ""}`;
+
+      const proText = [
+        `Listing Title: Cute ${mascot} ${item} | ${theme.label} Kawaii Stationery`,
+        `Bundle Ideas: 3-piece desk pack, gift sticker set, matching mini notes`,
+        `Tags: #kawaiistationery #cutestationery #kawaiiart #plannerstickers #pastelcute #journalingsupplies`
+      ].join("\n");
+
+      currentData = { conceptText, copyText, promptText, proText, mascot, item };
+
+      outConcept.textContent = conceptText;
+      outCopy.textContent = copyText;
+      outPrompt.textContent = promptText;
+      outPro.textContent = proText;
+    }
+
+    function renderSaved() {
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY_SAVED) || "[]");
+      savedCount.textContent = String(list.length);
+
+      if (list.length === 0) {
+        savedList.innerHTML = `<p style="margin:0; font-size:0.88rem; color:var(--muted);">No saved concepts yet. Hit "Save" to keep favorites locally.</p>`;
+        return;
+      }
+
+      savedList.innerHTML = "";
+      list.forEach((entry, idx) => {
+        const row = document.createElement("div");
+        row.className = "saved-item";
+
+        const titleSpan = document.createElement("span");
+        titleSpan.textContent = `${entry.mascot} — ${entry.item}`;
+        titleSpan.style.fontWeight = "600";
+
+        const rightBox = document.createElement("div");
+
+        const loadBtn = document.createElement("button");
+        loadBtn.type = "button";
+        loadBtn.textContent = "Load";
+        loadBtn.onclick = () => {
+          currentData = entry;
+          outConcept.textContent = entry.conceptText;
+          outCopy.textContent = entry.copyText;
+          outPrompt.textContent = entry.promptText;
+          outPro.textContent = entry.proText;
+          showToast("Loaded!");
+        };
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.textContent = "✕";
+        delBtn.onclick = () => {
+          const next = list.filter((_, i) => i !== idx);
+          localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(next));
+          renderSaved();
+        };
+
+        rightBox.appendChild(loadBtn);
+        rightBox.appendChild(delBtn);
+        row.appendChild(titleSpan);
+        row.appendChild(rightBox);
+        savedList.appendChild(row);
+      });
+    }
+
+    moodChips.addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      moodChips.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      buildConcept();
+    });
+
+    generateBtn.addEventListener("click", () => {
+      buildConcept();
+      showToast("Generated!");
+    });
+
+    themeSelect.addEventListener("change", buildConcept);
+    itemSelect.addEventListener("change", buildConcept);
+
+    saveBtn.addEventListener("click", () => {
+      if (!currentData) return;
+      const list = JSON.parse(localStorage.getItem(STORAGE_KEY_SAVED) || "[]");
+      list.unshift(currentData);
+      localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(list.slice(0, 20)));
+      renderSaved();
+      showToast("Saved to browser!");
+    });
+
+    document.querySelectorAll(".copy-mini[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-copy");
+        const text = document.getElementById(targetId)?.textContent || "";
+        navigator.clipboard?.writeText(text);
+        showToast("Copied!");
+      });
+    });
+
+    copyProBtn.addEventListener("click", () => {
+      navigator.clipboard?.writeText(outPro.textContent || "");
+      showToast("Pro pack copied!");
+    });
+
+    function openModal() {
+      syncCheckoutLink();
+      unlockModal.classList.add("open");
+    }
+
+    function closeModal() {
+      unlockModal.classList.remove("open");
+    }
+
+    unlockBtn.addEventListener("click", openModal);
+    openModalFromCardBtn.addEventListener("click", openModal);
+    closeModalBtn.addEventListener("click", closeModal);
+
+    unlockModal.addEventListener("click", (e) => {
+      if (e.target === unlockModal) closeModal();
+    });
+
+    checkoutUrlInput.addEventListener("input", () => {
+      const val = checkoutUrlInput.value.trim();
+      localStorage.setItem(STORAGE_KEY_URL, val);
+      goCheckoutBtn.href = val || "#";
+    });
+
+    confirmUnlockBtn.addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEY_PRO, "true");
+      syncProUI();
+      closeModal();
+      showToast("Pro Pack unlocked! ✨");
+    });
+
+    syncProUI();
+    syncCheckoutLink();
+    buildConcept();
+    renderSaved();
+  </script>
+</body>
+</html>
