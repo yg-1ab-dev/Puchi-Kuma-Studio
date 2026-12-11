@@ -1,1194 +1,1189 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Puchi Kuma Studio — Kawaii Stationery &amp; Chara Idea Generator</title>
-  <meta name="description" content="Create your own little world of kawaii. Generate cute stationery &amp; character concepts, multi-language copy, and AI image prompts." />
+  <title>Puchi Kuma Studio — AI Kawaii Character Factory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    :root {
-      --bg-a: #fff4fa;
-      --bg-b: #f3efff;
-      --bg-c: #effffa;
-      --card: #ffffff;
-      --ink: #2b213a;
-      --muted: #6f6382;
-      --pink: #ff69b4;
-      --pink-deep: #e24392;
-      --lavender: #8b5cf6;
-      --mint: #25b8a8;
-      --butter: #fff3b0;
-      --border: #f0e4f6;
-      --shadow: 0 14px 34px rgba(139, 92, 246, 0.11);
-      --radius: 22px;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Noto Sans Thai", "Noto Sans KR", "Noto Sans SC", sans-serif;
-      color: var(--ink);
-      background: radial-gradient(circle at top left, var(--bg-a), transparent 55%),
-                  radial-gradient(circle at top right, var(--bg-c), transparent 50%),
-                  linear-gradient(165deg, var(--bg-a) 0%, var(--bg-b) 100%);
+      font-family: 'Zen Maru Gothic', 'Inter', sans-serif;
+      background-color: #fff8fc;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 182, 217, 0.36) 0%, transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(196, 181, 253, 0.34) 0%, transparent 40%),
+        radial-gradient(circle at 82% 84%, rgba(167, 243, 208, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 18% 86%, rgba(253, 230, 138, 0.35) 0%, transparent 38%);
       min-height: 100vh;
-      line-height: 1.58;
+      overflow-x: hidden;
     }
 
-    .wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 22px 16px 72px;
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 18px;
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(10px);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 16px 20px;
-      box-shadow: var(--shadow);
+    .float-badge {
+      animation: floatSlow 3.6s ease-in-out infinite;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: clamp(1.4rem, 3vw, 2.05rem);
-      letter-spacing: -0.02em;
+    .kawaii-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 2px solid #fbcfe8;
+      box-shadow: 0 12px 30px -10px rgba(236, 72, 153, 0.16);
     }
 
-    .brand .tagline {
-      margin: 3px 0 0;
-      font-size: 0.92rem;
-      color: var(--pink-deep);
-      font-weight: 700;
+    .kawaii-btn {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
     }
 
-    .brand .sub {
-      margin: 2px 0 0;
-      font-size: 0.85rem;
-      color: var(--muted);
+    .kawaii-btn:hover {
+      transform: translateY(-2px);
     }
 
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+    .kawaii-btn:active {
+      transform: translateY(1px) scale(0.98);
     }
 
-    .lang-picker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #fff;
-      border: 1.5px solid #e7daf5;
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
     }
-
-    .lang-picker select {
-      border: none;
-      background: transparent;
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      outline: none;
-      padding: 0;
+    ::-webkit-scrollbar-track {
+      background: #fdf2f8;
+      border-radius: 9999px;
     }
-
-    .btn {
-      border: none;
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--pink), var(--lavender));
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(226, 67, 146, 0.25);
-    }
-
-    .btn-primary:hover {
-      opacity: 0.95;
-    }
-
-    .btn-soft {
-      background: #fff;
-      color: var(--ink);
-      border: 1.5px solid #e8dcf5;
-    }
-
-    .btn-soft:hover {
-      background: #fdf6fc;
-    }
-
-    .btn-unlock {
-      background: var(--butter);
-      color: #4d3700;
-      border: 1.5px solid #f2cf57;
-    }
-
-    .btn-unlock.unlocked {
-      background: #e6fcf5;
-      color: #0b5d4c;
-      border-color: #63e6be;
-    }
-
-    .stats-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .stat-pill {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .stat-pill strong {
-      color: var(--pink-deep);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1.18fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    @media (max-width: 860px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 20px;
-      border: 1.5px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .card + .card {
-      margin-top: 16px;
-    }
-
-    .card-title {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 12px;
-      margin-bottom: 6px;
-    }
-
-    label:first-child {
-      margin-top: 0;
-    }
-
-    select, input[type="text"], input[type="url"] {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1.5px solid #eadff5;
-      background: #fcf9ff;
-      color: var(--ink);
-      font-size: 0.94rem;
-      outline: none;
-    }
-
-    select:focus, input:focus {
-      border-color: var(--pink);
-      background: #fff;
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 6px;
-    }
-
-    .chip {
-      border: 1.5px solid #eadcf7;
-      background: #faf6ff;
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.12s ease;
-    }
-
-    .chip:hover, .chip.active {
-      background: #ffe6f2;
-      border-color: var(--pink);
-      color: var(--pink-deep);
-      font-weight: 700;
-    }
-
-    .action-row {
-      margin-top: 18px;
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-    }
-
-    .action-row .btn-primary {
-      flex: 1;
-      min-width: 170px;
-      padding: 13px 18px;
-      font-size: 0.98rem;
-    }
-
-    .result-box {
-      background: #fdf9ff;
-      border: 1.5px dashed #decbf5;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .result-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .result-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--lavender);
-    }
-
-    .copy-mini {
-      border: 1px solid #e2d4f4;
-      background: #fff;
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 4px 11px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .copy-mini:hover {
-      background: #f5eeff;
-    }
-
-    .result-text {
-      margin: 0;
-      white-space: pre-wrap;
-      font-size: 0.92rem;
-      color: var(--ink);
-    }
-
-    .pro-panel {
-      background: linear-gradient(135deg, #fffdf2, #f7f2ff);
-      border: 1.5px solid #ebd9ff;
-      border-radius: 16px;
-      padding: 14px;
-      margin-top: 12px;
-    }
-
-    .pro-locked-overlay {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .pro-locked-overlay p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .saved-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .saved-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: #faf7fd;
-      border: 1px solid #ede2f7;
-      font-size: 0.86rem;
-    }
-
-    .saved-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    .saved-actions button {
-      border: 1px solid #e6daf2;
-      background: #fff;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 8px;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(34, 24, 52, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 460px;
-      background: #fff;
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(34, 24, 52, 0.25);
-    }
-
-    .modal h2 {
-      margin: 0 0 8px;
-      font-size: 1.2rem;
-    }
-
-    .modal p {
-      margin: 0 0 12px;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #2b213a;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 200;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    ::-webkit-scrollbar-thumb {
+      background: #f9a8d4;
+      border-radius: 9999px;
     }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <h1>🧸 Puchi Kuma Studio</h1>
-        <div class="tagline">Create your own little world of kawaii.</div>
-        <div class="sub" id="uiSub">Kawaii stationery &amp; mascot idea seed generator for creators worldwide</div>
-      </div>
-      <div class="header-controls">
-        <div class="lang-picker">
-          <span>🌐</span>
-          <select id="langSelect" aria-label="Language">
-            <option value="en">English</option>
-            <option value="ja">日本語</option>
-            <option value="vi">Tiếng Việt</option>
-            <option value="th">ภาษาไทย</option>
-            <option value="zh">中文</option>
-            <option value="es">Español</option>
-            <option value="ko">한국어</option>
-          </select>
-        </div>
-        <button id="unlockBtn" class="btn btn-unlock" type="button">✨ Unlock Pro Pack ($3.99)</button>
-      </div>
-    </header>
-
-    <div class="stats-bar">
-      <div class="stat-pill">✨ <strong id="comboCount">64,000+</strong> <span id="uiComboLabel">unique idea combos</span></div>
-      <div class="stat-pill">🎲 <span id="uiSpinLabel">Generated this session</span>: <strong id="spinCount">0</strong></div>
-      <div class="stat-pill">💡 <span id="uiRoleLabel">Idea seeds &amp; prompts ready for your art tools</span></div>
-    </div>
-
-    <div class="grid">
-      <div>
-        <div class="card">
-          <h2 class="card-title" id="uiStep1">1. Pick Your Kawaii Seed</h2>
-
-          <label for="themeSelect" id="lblTheme">Kawaii Theme</label>
-          <select id="themeSelect">
-            <option value="mochi">🍡 Mochi &amp; Sweet Treats</option>
-            <option value="starry">🌙 Starry Pastel Dream</option>
-            <option value="matcha">🍵 Matcha &amp; Cozy Cafe</option>
-            <option value="berry">🍓 Strawberry Milk Bunny</option>
-            <option value="oshi">💖 Oshi Ribbon &amp; Deco Club</option>
-            <option value="bear">🧸 Honey Bear &amp; Picnic</option>
-          </select>
-
-          <label for="itemSelect" id="lblItem">Stationery / Goods Item</label>
-          <select id="itemSelect">
-            <option value="Die-Cut Sticker Sheet">✨ Die-Cut Sticker Sheet</option>
-            <option value="Decorative Washi Tape">🎀 Decorative Washi Tape</option>
-            <option value="Mini Memo Pad">📝 Mini Memo Pad</option>
-            <option value="Clear Zipper Pouch">💌 Clear Zipper Pouch</option>
-            <option value="Enamel Pin &amp; Charm">📌 Enamel Pin &amp; Charm</option>
-            <option value="Photocard Holder">🪪 Deco Photocard Holder</option>
-            <option value="Acrylic Keychain">🔑 Acrylic Keychain</option>
-            <option value="Planner Stamp Set"> stamping Planner Stamp Set</option>
-          </select>
-
-          <label id="lblMood">Girl-Favorite Mood</label>
-          <div class="chips" id="moodChips">
-            <button class="chip active" type="button" data-mood="healing &amp; cozy">healing &amp; cozy</button>
-            <button class="chip" type="button" data-mood="dreamy &amp; sparkly">dreamy &amp; sparkly</button>
-            <button class="chip" type="button" data-mood="sweet &amp; giftable">sweet &amp; giftable</button>
-            <button class="chip" type="button" data-mood="pop &amp; trendy">pop &amp; trendy</button>
-          </div>
-
-          <label for="customNote" id="lblNote">Extra Sparkle / Custom Twist (Optional)</label>
-          <input id="customNote" type="text" placeholder="e.g., ribbon bow, pastel aura, holding a mini star" />
-
-          <div class="action-row">
-            <button id="generateBtn" class="btn btn-primary" type="button">💖 Roll New Idea Seed</button>
-            <button id="saveBtn" class="btn btn-soft" type="button">💾 Save</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <h2 class="card-title">
-            <span id="uiSavedTitle">Saved Seeds</span>
-            <span id="savedCount" style="font-size: 0.82rem; color: var(--muted);">0</span>
-          </h2>
-          <div id="savedList" class="saved-list"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <h2 class="card-title" id="uiStep2">2. Your Idea Seed &amp; Prompts</h2>
-
-          <div class="result-box">
-            <div class="result-head">
-              <span class="result-label" id="lblOutConcept">CHARACTER &amp; SCENE SEED</span>
-              <button class="copy-mini" type="button" data-copy="outConcept">Copy</button>
-            </div>
-            <p id="outConcept" class="result-text"></p>
-          </div>
-
-          <div class="result-box">
-            <div class="result-head">
-              <span class="result-label" id="lblOutCopy">MULTI-LANGUAGE COPY &amp; CAPTION</span>
-              <button class="copy-mini" type="button" data-copy="outCopy">Copy</button>
-            </div>
-            <p id="outCopy" class="result-text"></p>
-          </div>
-
-          <div class="result-box">
-            <div class="result-head">
-              <span class="result-label" id="lblOutPrompt">AI IMAGE PROMPT (ENGLISH)</span>
-              <button class="copy-mini" type="button" data-copy="outPrompt">Copy</button>
-            </div>
-            <p id="outPrompt" class="result-text"></p>
-          </div>
-
-          <div class="pro-panel">
-            <div class="result-head">
-              <span class="result-label" id="lblOutPro">PRO PACK ($3.99) — SHOP BUNDLE &amp; TAGS</span>
-              <button id="copyProBtn" class="copy-mini" type="button" style="display:none;">Copy All</button>
-            </div>
-            <div id="proLockedView" class="pro-locked-overlay">
-              <p id="uiProPitch">Want shop titles, gift bundle ideas &amp; multi-language tags?</p>
-              <button id="openModalFromCardBtn" class="btn btn-unlock" type="button">🔓 Unlock ($3.99)</button>
-            </div>
-            <div id="proUnlockedView" style="display:none;">
-              <p id="outPro" class="result-text"></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+<body class="text-slate-700 antialiased selection:bg-pink-200 selection:text-pink-900">
+  <!-- Toast Banner -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed top-4 right-4 z-50 hidden max-w-sm rounded-2xl border-2 border-pink-300 bg-white/95 px-4 py-3 text-sm font-bold text-pink-700 shadow-lg transition-all"
+  >
+    <span id="toastText">コピーしたよ〜っ！💖</span>
   </div>
 
-  <!-- Unlock / Checkout Modal -->
-  <div id="unlockModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
-      <h2 id="modalTitle">✨ Unlock Pro Pack ($3.99 one-time)</h2>
-      <p id="modalDesc">Get ready-to-paste shop titles, bundle ideas, and tags for your kawaii stationery.</p>
-
-      <label for="checkoutUrlInput" id="lblCheckoutUrl">Checkout Link (Stripe / Gumroad / PayPal)</label>
-      <input id="checkoutUrlInput" type="url" placeholder="https://buy.stripe.com/..." />
-
-      <div class="modal-actions">
-        <a id="goCheckoutBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
-          💳 Go to Checkout
-        </a>
-        <button id="confirmUnlockBtn" class="btn btn-unlock" type="button">
-          ✅ Mark Unlocked (After Payment)
+  <!-- Pro Pack Modal -->
+  <div
+    id="proModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/45 p-4 backdrop-blur-xs"
+  >
+    <div class="kawaii-card w-full max-w-md rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-black text-slate-800">✨ Pro Pack ($3.99) 解放</h2>
+        <button
+          id="btnCloseProModal"
+          type="button"
+          class="rounded-xl border border-pink-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-500 hover:bg-pink-50 cursor-pointer"
+        >
+          閉じる ✕
         </button>
-        <button id="closeModalBtn" class="btn btn-soft" type="button">Close</button>
+      </div>
+      <p class="text-xs leading-relaxed text-slate-600">
+        Create your own little world of kawaii. 決済リンクを設定して購入後、解放コード（初期値：<code class="rounded bg-pink-50 px-1 py-0.5 text-pink-600">PUCHI399</code>）を入力するとショップ出品＆バンドルパックが使えるよ！
+      </p>
+
+      <div>
+        <label for="checkoutUrlInput" class="block text-xs font-extrabold text-slate-700 mb-1">
+          決済リンク（Stripe / Gumroad / PayPal 等）
+        </label>
+        <input
+          id="checkoutUrlInput"
+          type="url"
+          placeholder="https://buy.stripe.com/..."
+          class="w-full rounded-2xl border-2 border-pink-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 focus:border-pink-400 focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="unlockCodeInput" class="block text-xs font-extrabold text-slate-700 mb-1">
+          解放コード（初期値：PUCHI399）
+        </label>
+        <input
+          id="unlockCodeInput"
+          type="text"
+          placeholder="PUCHI399"
+          class="w-full rounded-2xl border-2 border-purple-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 focus:border-purple-400 focus:outline-none"
+        />
+      </div>
+
+      <div class="flex flex-wrap gap-2 pt-1">
+        <a
+          id="btnGoCheckout"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="kawaii-btn inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-pink-500 to-purple-500 px-4 py-2.5 text-xs font-black text-white shadow-md cursor-pointer"
+        >
+          <span>💳</span> 決済ページへ
+        </a>
+        <button
+          id="btnConfirmUnlock"
+          type="button"
+          class="kawaii-btn inline-flex flex-1 items-center justify-center gap-1.5 rounded-2xl border-2 border-amber-300 bg-amber-100 px-4 py-2.5 text-xs font-black text-amber-900 hover:bg-amber-200 cursor-pointer"
+        >
+          <span>🔓</span> コードで解放
+        </button>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="toast">Copied!</div>
+  <!-- Top Navigation & Brand Header -->
+  <header class="mx-auto max-w-6xl px-4 pt-6 pb-4 sm:px-6 lg:px-8">
+    <div class="kawaii-card rounded-3xl p-5 sm:p-7">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="float-badge inline-flex items-center gap-1.5 rounded-full bg-pink-100 px-3 py-1 text-xs font-extrabold text-pink-600 border border-pink-200">
+              <span>🧸</span> PUCHI KUMA STUDIO
+            </span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-700 border border-emerald-200">
+              <span>🍃</span> 維持費 ¥0 静的ホスティング対応
+            </span>
+            <span class="inline-flex items-center gap-1 rounded-full bg-violet-100 px-3 py-1 text-xs font-extrabold text-violet-700 border border-violet-200">
+              <span>✨</span> AI KAWAII CHARACTER FACTORY
+            </span>
+          </div>
+          <h1 class="text-2xl font-black tracking-tight text-slate-800 sm:text-4xl">
+            Puchi Kuma Studio
+          </h1>
+          <p class="text-xs font-extrabold text-pink-600 sm:text-sm">
+            Create your own little world of kawaii.
+          </p>
+          <p class="max-w-2xl text-sm font-medium text-slate-600 sm:text-base">
+            海外向け「カワイイ文具＆キャラシリーズ」の企画・英文パッケージコピー・画像生成プロンプトを爆速生成！
+            ネタ種をポンッと出して、お好みの画像生成・制作ツールにそのままつなげるラボだよ💖
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+          <button
+            id="btnSurprise"
+            type="button"
+            class="kawaii-btn inline-flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-400 to-purple-500 px-4 py-3 text-sm font-extrabold text-white shadow-md shadow-pink-200 cursor-pointer"
+          >
+            <span>🎲</span> ランダム爆誕
+          </button>
+          <button
+            id="btnOpenProModal"
+            type="button"
+            class="kawaii-btn inline-flex items-center justify-center gap-1.5 rounded-2xl border-2 border-amber-300 bg-amber-100 px-3.5 py-3 text-xs font-extrabold text-amber-900 hover:bg-amber-200 cursor-pointer"
+          >
+            <span>💎</span> <span id="proHeaderLabel">Pro ($3.99)</span>
+          </button>
+          <button
+            id="btnToggleMonetize"
+            type="button"
+            class="kawaii-btn inline-flex items-center justify-center gap-1.5 rounded-2xl border-2 border-purple-200 bg-purple-50 px-3.5 py-3 text-xs font-extrabold text-purple-700 hover:bg-purple-100 cursor-pointer"
+          >
+            <span>💰</span> 収益化メモ
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Monetization Guide -->
+      <div
+        id="monetizePanel"
+        class="mt-5 hidden rounded-2xl border-2 border-dashed border-pink-300 bg-gradient-to-r from-pink-50/90 via-purple-50/90 to-amber-50/90 p-4 sm:p-5"
+      >
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-black text-pink-700 sm:text-base">
+              💡 維持費 ¥0 × 海外カワイイ文具/キャラ 収益化フロー
+            </h2>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+              サーバー不要の静的HTML構成なので基本ランニングコストは<strong>¥0</strong>。
+              生成したシリーズ設定＆画像プロンプトでステッカー・ぬりえ・壁紙・文具デザインを制作し、
+              <strong>$3.99買い切りパック</strong>や<strong>デジタルパック販売</strong>につなげるのが最速ルート！
+            </p>
+          </div>
+          <button
+            id="btnCloseMonetize"
+            type="button"
+            class="rounded-xl bg-white px-2.5 py-1 text-xs font-bold text-slate-500 border border-slate-200 hover:bg-slate-50 cursor-pointer"
+          >
+            閉じる ✕
+          </button>
+        </div>
+        <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3 text-xs">
+          <div class="rounded-xl bg-white/90 p-3 border border-pink-100">
+            <div class="font-black text-pink-600">STEP 1：シリーズ＆プロンプト抽出</div>
+            <div class="mt-0.5 text-slate-600">テーマ×文具×カラーを選び、画像生成AI用プロンプトと英文コピーを一発取得。</div>
+          </div>
+          <div class="rounded-xl bg-white/90 p-3 border border-purple-100">
+            <div class="font-black text-purple-600">STEP 2：画像化＆シリーズ展開</div>
+            <div class="mt-0.5 text-slate-600">お気に入りの画像生成/デザインツールでイラスト化し、3点セットやグッズ企画へ。</div>
+          </div>
+          <div class="rounded-xl bg-white/90 p-3 border border-amber-100">
+            <div class="font-black text-amber-700">STEP 3：海外向け販売＆導線</div>
+            <div class="mt-0.5 text-slate-600">英語パッケージ文言＆ハッシュタグを添えて、デジタルパックや限定グッズを展開。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:px-8">
+    <!-- Quick Preset Strip -->
+    <section aria-label="クイックプリセット" class="mb-6 kawaii-card rounded-3xl p-4 sm:p-5">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span class="text-xs font-black uppercase tracking-wider text-pink-600 sm:text-sm">
+            🌸 クイックテーマ・プリセット（タップで即セット＆生成）
+          </span>
+          <span id="comboBadge" class="text-xs font-bold text-purple-600">
+            120,000+ 通りのシリーズ組み合わせ
+          </span>
+        </div>
+        <div id="themePresetButtons" class="grid grid-cols-2 gap-2.5 sm:grid-cols-4"></div>
+
+        <div class="pt-1 border-t border-pink-100">
+          <span class="block text-xs font-black text-purple-600 mb-2">
+            ✏️ クイック文具アイテム・プリセット
+          </span>
+          <div id="itemPresetButtons" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Generator & Output Grid -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <!-- Left Column: Generator Form -->
+      <section class="lg:col-span-5 space-y-6">
+        <form id="conceptForm" class="kawaii-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-black text-slate-800 flex items-center gap-2">
+              <span>🎛️</span> シリーズ生成フォーム
+            </h2>
+            <span class="rounded-full bg-pink-100 px-2.5 py-0.5 text-xs font-bold text-pink-600">
+              EN/JP対応
+            </span>
+          </div>
+
+          <div>
+            <label for="themeSelect" class="block text-xs font-extrabold text-slate-700 mb-1.5">
+              ① カワイイ・テーマ
+            </label>
+            <select
+              id="themeSelect"
+              class="w-full rounded-2xl border-2 border-pink-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-700 focus:border-pink-400 focus:outline-none"
+            ></select>
+          </div>
+
+          <div>
+            <label for="itemSelect" class="block text-xs font-extrabold text-slate-700 mb-1.5">
+              ② 文具・グッズアイテム種別
+            </label>
+            <select
+              id="itemSelect"
+              class="w-full rounded-2xl border-2 border-purple-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-700 focus:border-purple-400 focus:outline-none"
+            ></select>
+          </div>
+
+          <div>
+            <label for="moodSelect" class="block text-xs font-extrabold text-slate-700 mb-1.5">
+              ③ カラー＆ムード
+            </label>
+            <select
+              id="moodSelect"
+              class="w-full rounded-2xl border-2 border-amber-200 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-700 focus:border-amber-400 focus:outline-none"
+            ></select>
+          </div>
+
+          <div>
+            <label for="customKeyword" class="block text-xs font-extrabold text-slate-700 mb-1.5">
+              ④ カスタムキーワード（任意・日本語OK）
+            </label>
+            <input
+              id="customKeyword"
+              type="text"
+              maxlength="40"
+              placeholder="例：いちごミルク、プリン、星屑、猫カフェ、推し活"
+              class="w-full rounded-2xl border-2 border-pink-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-700 placeholder:text-slate-400 focus:border-pink-400 focus:outline-none"
+            />
+            <p class="mt-1 text-[11px] font-medium text-slate-500">
+              入力するとキャラ設定・シリーズ展開・英文コピー・画像プロンプトに反映されるよ！
+            </p>
+          </div>
+
+          <button
+            type="submit"
+            class="kawaii-btn w-full rounded-2xl bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-500 px-5 py-3.5 text-base font-black text-white shadow-lg shadow-pink-200/80 cursor-pointer"
+          >
+            ✨ シリーズカードを爆速生成する！
+          </button>
+        </form>
+
+        <!-- Saved Favorites & History Card -->
+        <section class="kawaii-card rounded-3xl p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-black text-slate-800 flex items-center gap-2">
+              <span>💖</span> お気に入り・生成履歴
+            </h2>
+            <div class="flex items-center gap-2">
+              <span
+                id="savedCountBadge"
+                class="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-extrabold text-rose-600"
+              >
+                0件
+              </span>
+              <button
+                id="btnClearHistory"
+                type="button"
+                class="rounded-xl border border-slate-200 bg-white px-2.5 py-1 text-xs font-bold text-slate-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"
+              >
+                全消去
+              </button>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500">
+            ブラウザの <code class="rounded bg-pink-50 px-1 py-0.5 text-pink-600">localStorage</code> に自動保存（サーバー不要・完全無料）。クリックで再表示できるよ！
+          </p>
+          <div id="savedList" class="max-h-80 space-y-2.5 overflow-y-auto pr-1"></div>
+        </section>
+      </section>
+
+      <!-- Right Column: Generated Concept Card -->
+      <section class="lg:col-span-7">
+        <article id="conceptCard" class="kawaii-card rounded-3xl p-5 sm:p-7 space-y-6">
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b-2 border-dashed border-pink-200 pb-4">
+            <div class="space-y-1.5">
+              <div id="cardBadges" class="flex flex-wrap items-center gap-1.5"></div>
+              <h2 id="charNameDisplay" class="text-2xl font-black text-slate-800 sm:text-3xl">
+                プチクマ・ミルフィー
+              </h2>
+              <p id="catchphraseDisplay" class="text-sm font-extrabold text-pink-600 sm:text-base">
+                「ぎゅっと抱きしめると、きょうのモヤモヤがぷにっと溶けるの〜！」
+              </p>
+            </div>
+
+            <button
+              id="btnSaveFavorite"
+              type="button"
+              class="kawaii-btn shrink-0 inline-flex items-center justify-center gap-1.5 rounded-2xl border-2 border-pink-300 bg-pink-50 px-4 py-2.5 text-xs font-extrabold text-pink-700 hover:bg-pink-100 cursor-pointer"
+            >
+              <span>⭐</span> お気に入りに保存
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-pink-50/90 to-rose-50/70 p-4 border border-pink-200/80 space-y-2">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-sm font-black text-pink-700 flex items-center gap-1.5">
+                <span>📖</span> キャラクター設定・シリーズ世界観
+              </h3>
+              <span id="personalityTag" class="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-pink-600 border border-pink-200">
+                癒やし系マイペース
+              </span>
+            </div>
+            <p id="backstoryDisplay" class="text-sm leading-relaxed text-slate-700 font-medium"></p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-purple-50/85 to-indigo-50/60 p-4 border border-purple-200/80 space-y-3">
+            <h3 class="text-sm font-black text-purple-700 flex items-center gap-1.5">
+              <span>🛍️</span> 文具ラインナップ・サイズ＆加工アイデア
+            </h3>
+            <div id="lineupGrid" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2"></div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-amber-50/90 to-orange-50/70 p-4 border border-amber-200/90 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-sm font-black text-amber-800 flex items-center gap-1.5">
+                <span>🌏</span> 海外向けパッケージコピー＆ハッシュタグ（EN）
+              </h3>
+              <button
+                id="btnCopyEnglish"
+                type="button"
+                class="kawaii-btn inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3 py-1.5 text-xs font-black text-white shadow-sm hover:bg-amber-600 cursor-pointer"
+              >
+                <span>📋</span> 英文コピーをワンクリック複製
+              </button>
+            </div>
+
+            <div class="rounded-xl bg-white/95 p-3.5 border border-amber-200 space-y-2">
+              <div id="enTitleDisplay" class="text-sm font-extrabold text-slate-800"></div>
+              <p id="enCopyDisplay" class="text-xs sm:text-sm leading-relaxed text-slate-600 font-medium"></p>
+              <div id="enHashtagsDisplay" class="pt-1 text-xs font-bold text-pink-600 break-words"></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-sky-50/90 to-cyan-50/70 p-4 border border-sky-200/90 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-sm font-black text-sky-800 flex items-center gap-1.5">
+                <span>🎨</span> AI画像生成プロンプト（Midjourney / Flux / DALL-E等向け）
+              </h3>
+              <button
+                id="btnCopyPrompt"
+                type="button"
+                class="kawaii-btn inline-flex items-center gap-1.5 rounded-xl bg-sky-500 px-3 py-1.5 text-xs font-black text-white shadow-sm hover:bg-sky-600 cursor-pointer"
+              >
+                <span>📋</span> 画像プロンプトを複製
+              </button>
+            </div>
+
+            <pre
+              id="imagePromptDisplay"
+              class="whitespace-pre-wrap rounded-xl bg-slate-900 p-3.5 text-xs leading-relaxed text-pink-100 font-mono overflow-x-auto"
+            ></pre>
+          </div>
+
+          <!-- Pro Pack ($3.99) Bundle & Listing Box -->
+          <div class="rounded-2xl bg-gradient-to-br from-fuchsia-50/90 to-amber-50/80 p-4 border-2 border-amber-200 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h3 class="text-sm font-black text-fuchsia-800 flex items-center gap-1.5">
+                <span>💎</span> Pro Pack ($3.99) — ショップ出品文＆3点セット企画
+              </h3>
+              <button
+                id="btnCopyPro"
+                type="button"
+                class="kawaii-btn hidden items-center gap-1 rounded-xl bg-fuchsia-600 px-3 py-1.5 text-xs font-black text-white hover:bg-fuchsia-700 cursor-pointer"
+              >
+                <span>📋</span> Proパック複製
+              </button>
+            </div>
+
+            <div id="proLockedArea" class="flex items-center justify-between gap-3 flex-wrap rounded-xl bg-white/90 p-3 border border-amber-200">
+              <p class="text-xs font-semibold text-slate-600">
+                ショップ出品タイトル・3アイテム展開バンドル・SNS投稿文をまとめて確認できるよ！
+              </p>
+              <button
+                id="btnUnlockFromCard"
+                type="button"
+                class="kawaii-btn rounded-xl border-2 border-amber-300 bg-amber-100 px-3.5 py-2 text-xs font-black text-amber-900 hover:bg-amber-200 cursor-pointer"
+              >
+                🔓 Proを解放 ($3.99)
+              </button>
+            </div>
+
+            <pre
+              id="proUnlockedDisplay"
+              class="hidden whitespace-pre-wrap rounded-xl bg-white/95 p-3.5 text-xs leading-relaxed text-slate-700 font-medium border border-fuchsia-200"
+            ></pre>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
 
   <script>
-    const THEMES = {
-      mochi: {
-        name: "Mochi & Sweet Treats",
-        mascots: ["Puchi Kuma", "Mochi-chan", "Dango Pip", "Kinako Pup", "Yuzu Puff", "Anko Bear", "Cream Bunny", "Daifuku Cat"],
-        palette: "sakura pink, milky cream, and soft custard yellow",
-        vibe: "squishy sweet"
+    const THEMES = [
+      {
+        id: 'mochi-animal',
+        label: 'もちもちアニマル',
+        emoji: '🧸',
+        badgeBg: 'bg-pink-100 text-pink-700 border-pink-200',
+        enTheme: 'Puchi Kuma mochi squishy kawaii character series',
+        enVibe: 'soft mochi-like squishy charm, round chubby silhouette, cozy Japanese kawaii aesthetic',
+        names: ['プチクマ・ミルフィー', 'ぽよまる・おもち', 'しろたぴ・ココ', 'むぎゅっと・プディング', 'はちみつ・クマちゃん'],
+        catchphrases: [
+          '「ぎゅっと抱きしめると、きょうのモヤモヤがぷにっと溶けるの〜！」',
+          '「おもちみたいに伸び〜て、みんなの毎日をふわっと包むよっ🧸」',
+          '「まあるいほっぺはハッピーの証！いつでもそばにいるからね💖」'
+        ],
+        personalities: ['癒やし系マイペース', '甘えん坊おっとり', '元気いっぱいおもち'],
+        backstories: [
+          'プチクマ工房の小さな世界から生まれたもちもちキャラ。うれしいことがあるとほっぺが2倍にふくらみ、机のすみっこにそっと寄り添ってくれる。',
+          '甘いおやつと昼寝が大好きなふわもちキャラ。手帳やペンケースのすきまに入り込んで、勉強や仕事の合間にほっとひと息つかせるのが得意。'
+        ],
+        tags: ['#PuchiKumaStudio', '#KawaiiStationery', '#MochiAnimal', '#CuteStickers', '#JapaneseKawaii', '#DeskAesthetic']
       },
-      starry: {
-        name: "Starry Pastel Dream",
-        mascots: ["Lumi Star", "Mimi Cloud", "Hoshi Bunny", "Moonie Kitty", "Twinkle Bear", "Nebula Pup", "Comet Lamb", "Aurora Cat"],
-        palette: "lavender mist, baby blue, and champagne gold",
-        vibe: "dreamy celestial"
+      {
+        id: 'yumekawa-sweets',
+        label: 'ゆめかわスイーツ',
+        emoji: '🧁',
+        badgeBg: 'bg-purple-100 text-purple-700 border-purple-200',
+        enTheme: 'yumekawa pastel sweets & magical dessert series',
+        enVibe: 'dreamy pastel dessert, whipped cream sparkles, magical candy shop aesthetic, glossy kawaii art',
+        names: ['シュガー・マカロンヌ', 'きらふわ・パフェル', 'いちごみる・キャンディ', 'ゆめみる・シュークリーム'],
+        catchphrases: [
+          '「ひとくち分の魔法と、たっぷりホイップで今日もきらめき満点✨」',
+          '「甘い香りのスイーツタウンから、とっておきのときめきをお届け🍰」',
+          '「お星さまシュガーをふりかけたら、どんな日もゆめかわ日和！」'
+        ],
+        personalities: ['ロマンチスト甘々', 'キラキラ夢見がち', 'おしゃまなパティシエ'],
+        backstories: [
+          '星くずの砂糖とパステルクリームで作られたスイーツの妖精。かわいいノートや日記帳に甘い魔法をかけて、書く時間そのものを特別なごほうびに変えてくれる。',
+          'お気に入りのカップケーキの上に住んでいるちいさな見習いパティシエ。キラキラの箔押しやリボンを見るとテンションが最高潮になる。'
+        ],
+        tags: ['#PuchiKumaStudio', '#Yumekawa', '#PastelSweets', '#KawaiiArt', '#CuteStationery', '#MagicalGirlVibe']
       },
-      matcha: {
-        name: "Matcha & Cozy Cafe",
-        mascots: ["Matcha Bear", "Latte Cat", "Hojicha Fox", "Boba Duck", "Chiffon Bunny", "Caramel Pup", "Tiramisu Bear", "Pudding Kitty"],
-        palette: "matcha green, oat beige, and warm caramel",
-        vibe: "cozy cafe"
+      {
+        id: 'showa-retro-kissaten',
+        label: '昭和レトロ喫茶',
+        emoji: '🍮',
+        badgeBg: 'bg-amber-100 text-amber-800 border-amber-200',
+        enTheme: 'Showa retro Japanese kissaten cafe series',
+        enVibe: 'nostalgic Japanese retro kissaten cafe, cream soda & pudding a la mode, warm vintage kawaii illustration',
+        names: ['純喫茶・プリンセス', 'クリームソーダ・ボーイ', 'メロン・チェリー', '喫茶こもれび・マスター'],
+        catchphrases: [
+          '「グラスのしゅわしゅわとさくらんぼで、レトロな午後はいかが？🍒」',
+          '「少しなつかしい喫茶店のあかりで、心までとろける時間をどうぞ🍮」',
+          '「純喫茶の片すみから、ちょっぴり大人かわいい物語を紡ぐよ✨」'
+        ],
+        personalities: ['ちょっぴりレトロ粋', 'のんびり喫茶マイスター', '懐かしいときめき屋'],
+        backstories: [
+          '昔ながらの純喫茶の片すみで生まれたレトロなマスコット。メロンソーダの泡とつやつやプリンが大好きで、日記やスクラップ帳にノスタルジックな彩りを添える。',
+          '琥珀色のランプが灯る喫茶店の常連キャラ。慌ただしい毎日の中で、深呼吸したくなるような落ち着いたかわいさを届けてくれる。'
+        ],
+        tags: ['#PuchiKumaStudio', '#ShowaRetro', '#Kissaten', '#RetroKawaii', '#JapaneseCafe', '#VintageStationery']
       },
-      berry: {
-        name: "Strawberry Milk Bunny",
-        mascots: ["Ichigo Bun", "Berry Cream", "Pinky Sprout", "Shortcake Chick", "Frappe Bear", "Jam Kitty", "Sugar Lamb", "Macaron Pup"],
-        palette: "strawberry blush, milky white, and soft mint",
-        vibe: "juicy cute"
-      },
-      oshi: {
-        name: "Oshi Ribbon & Deco Club",
-        mascots: ["Ribbon Bear", "Heart Kitty", "Sparkle Bunny", "Stage Star Pup", "Pearl Lamb", "Candy Idol Cat", "Bowtie Bear", "Glitter Chick"],
-        palette: "baby pink, lilac, and pearl white",
-        vibe: "cute deco"
-      },
-      bear: {
-        name: "Honey Bear & Picnic",
-        mascots: ["Honey Bear", "Clover Bunny", "Acorn Squirrel", "Daisy Lamb", "Breeze Fox", "Sunny Chick", "Picnic Pup", "Maple Bear"],
-        palette: "honey gold, clover green, and soft ivory",
-        vibe: "sunny picnic"
+      {
+        id: 'yuruyuru-food',
+        label: 'ゆるゆるフード',
+        emoji: '🍙',
+        badgeBg: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+        enTheme: 'yuruyuru lazy cute Japanese comfort food series',
+        enVibe: 'laid-back lazy cute comfort food character, onigiri & dumplings, humorous cozy kawaii doodle',
+        names: ['おにぎり・ごろりん', 'まったり・だんご', 'ゆるふわ・たまごやき', 'ぐうたら・ぎょうざ'],
+        catchphrases: [
+          '「がんばりすぎなくていいよ〜、まずはゴロゴロしてから考えよ🍙」',
+          '「あったかいごはんみたいに、ゆる〜く心をあたためるね♪」',
+          '「マイペースが一番おいしい！きょうもゆるっと行こう〜」'
+        ],
+        personalities: ['ゆるゆる脱力系', 'ほっこり食いしん坊', 'マイペース全開'],
+        backstories: [
+          '炊きたてごはんやみたらしだんごからひょっこり顔を出したゆるキャラ。完璧主義でちょっと疲れがちな人のペンケースの中で、脱力パワー分けてくれる。',
+          '「ま、いっか！」が口ぐせのほっこりフードキャラ。ゆるい表情とユーモアのあるポーズで、ノートや付箋を見るたびにクスッと笑わせてくれる。'
+        ],
+        tags: ['#PuchiKumaStudio', '#Yuruyuru', '#CuteFood', '#OnigiriLove', '#CozyStationery', '#KawaiiDoodle']
       }
-    };
-
-    const PROPS = [
-      "holding a tiny glowing star",
-      "sipping pastel boba tea",
-      "wearing a satin ribbon bow",
-      "napping on a fluffy cloud",
-      "hugging a mini strawberry",
-      "writing in a cute diary",
-      "floating with soap bubbles",
-      "carrying a tiny flower bouquet"
     ];
 
-    const SCENES = [
-      "pastel cafe table morning",
-      "soft starry night sky",
-      "sunny flower garden picnic",
-      "cozy study desk aesthetic",
-      "sweet bakery window",
-      "dreamy pastel clouds"
+    const STATIONERY_ITEMS = [
+      {
+        id: 'sticker-pack',
+        label: 'ステッカーパック',
+        emoji: '🌟',
+        enItem: 'die-cut kawaii sticker pack sheet',
+        bundlePair: 'フレークシール＆ミニメモ帳と3点セット',
+        specs: [
+          { name: 'メインダイカットステッカー', detail: '約60×60mm / 防水マットラミネート（スマホ・PC向け）' },
+          { name: 'ミニ表情バリエーション3種', detail: '約30×30mm / キラキラホログラム加工' },
+          { name: 'パッケージ台紙＆OPP袋', detail: 'A6サイズヘッダー付き台紙（海外ギフト映え仕様）' },
+          { name: 'デジタル特典データ', detail: 'PNG透過データ＋手帳デコ用ステッカー素材セット' }
+        ]
+      },
+      {
+        id: 'flake-seal',
+        label: 'フレークシール',
+        emoji: '🍬',
+        enItem: 'kawaii flake seal set in mini pouch',
+        bundlePair: 'ダイカットステッカー＆マスキングテープと3点セット',
+        specs: [
+          { name: 'フレークシール全24枚（6種×4枚）', detail: '約20〜35mm / 上質紙＆透明PET混合' },
+          { name: 'ミニジップケース入り', detail: '約85×65mm / 持ち運びしやすいクリアポーチ' },
+          { name: '手帳デコ用ミニアイコン', detail: '約15mm / スケジュール欄にぴったりサイズ' },
+          { name: '箔押しアクセントシール', detail: 'ゴールド/ピンク箔押し / 特別感アップ' }
+        ]
+      },
+      {
+        id: 'notebook-memo',
+        label: 'ノート・メモ帳',
+        emoji: '📒',
+        enItem: 'kawaii mini notebook and memo pad',
+        bundlePair: 'フレークシール＆アクキーとギフトセット',
+        specs: [
+          { name: 'A6リングノート / 綴じノート', detail: '本文80ページ / 5mm方眼＋キャラ透かし模様' },
+          { name: 'スクエアメモ帳（2柄×50枚）', detail: '約90×90mm / 伝言・推し活・やることリスト用' },
+          { name: 'カバー＆表紙加工', detail: 'ベルベット手触り加工＋角丸仕上げで傷防止' },
+          { name: '巻末おまけページ', detail: 'キャラプロフィール＆ぬりえ/デコスペース付き' }
+        ]
+      },
+      {
+        id: 'acrylic-keychain-mt',
+        label: 'アクリルキーホルダー・マスキングテープ',
+        emoji: '🎀',
+        enItem: 'acrylic keychain and kawaii washi masking tape',
+        bundlePair: 'ステッカーパック＆メモ帳とデスクセット',
+        specs: [
+          { name: '両面アクリルキーホルダー', detail: '約55mm / 厚み3mmクリアアクリル＋ナスカン/ボールチェーン' },
+          { name: 'マスキングテープ（和紙素材）', detail: '幅15mm×長さ5m / 繰り返し貼れるループ柄デザイン' },
+          { name: 'バッグチャーム展開', detail: 'チャーム2連仕様でトートバッグやポーチに映える設計' },
+          { name: 'ギフトタグ付き包装', detail: 'そのままプレゼントできるミニメッセージカード付き' }
+        ]
+      }
     ];
 
-    const COPY_TEMPLATES = {
-      en: (mascot, item, theme, prop) =>
-        `Cute ${mascot} ${item} featuring ${prop} in a ${theme.name.toLowerCase()} style. Sweet for journals, planners, gifts, and cute desk setups.`,
-      ja: (mascot, item, theme, prop) =>
-        `「${prop}」をテーマにした、${theme.name}の世界観の${mascot}の${item}アイデア。手帳デコや推し活、ギフトにもぴったりなゆるかわデザイン案！`,
-      vi: (mascot, item, theme, prop) =>
-        `Ý tưởng ${item} nhân vật ${mascot} phong cách ${theme.name}, hình ảnh ${prop}. Dễ thương cho sổ tay, planner và làm quà tặng.`,
-      th: (mascot, item, theme, prop) =>
-        `ไอเดีย${item}ลาย ${mascot} สไตล์ ${theme.name} แบบ${prop} น่ารักละมุน เหมาะสำหรับตกแต่งสมุดโน้ต แพลนเนอร์ และเป็นของขวัญ`,
-      zh: (mascot, item, theme, prop) =>
-        `${theme.name}风格的${mascot}${item}创意，搭配${prop}元素。适合手账装饰、周边创作与可爱礼物。`,
-      es: (mascot, item, theme, prop) =>
-        `Idea cute de ${item} con ${mascot} estilo ${theme.name} y detalle de ${prop}. Ideal para agendas, journaling y regalos.`,
-      ko: (mascot, item, theme, prop) =>
-        `${theme.name} 무드의 ${mascot} ${item} 아이디어 (${prop}). 다이어리 꾸미기, 굿즈 제작, 선물용으로 잘 어울리는 귀여운 콘셉트예요.`
+    const COLOR_MOODS = [
+      {
+        id: 'strawberry-milk',
+        label: 'ストロベリーミルク（ピンク×クリーム）',
+        enColors: 'strawberry milk pastel pink, cream white, soft berry accents'
+      },
+      {
+        id: 'lavender-dream',
+        label: 'ラベンダー＆ミント（薄紫×ミント×白）',
+        enColors: 'soft lavender purple, mint green, cotton candy pastel palette'
+      },
+      {
+        id: 'peach-honey',
+        label: 'ピーチ＆ハニー（もも色×はちみつイエロー）',
+        enColors: 'warm peach, honey butter yellow, creamy ivory tones'
+      },
+      {
+        id: 'soda-retro',
+        label: 'クリームソーダ・レトロ（ミントブルー×チェリーレッド×クリーム）',
+        enColors: 'cream soda mint blue, cherry red accent, warm nostalgic cream'
+      }
+    ];
+
+    const STORAGE_SAVED = 'puchi_kuma_studio_saved_v1';
+    const STORAGE_PRO = 'puchi_kuma_studio_pro_v1';
+    const STORAGE_URL = 'puchi_kuma_studio_url_v1';
+    const STORAGE_CODE = 'puchi_kuma_studio_code_v1';
+
+    let state = {
+      themeId: THEMES[0].id,
+      itemId: STATIONERY_ITEMS[0].id,
+      moodId: COLOR_MOODS[0].id,
+      keyword: '',
+      currentConcept: null,
+      savedItems: []
     };
 
-    const UI_TEXT = {
-      en: {
-        sub: "Kawaii stationery & mascot idea seed generator for creators worldwide",
-        comboLabel: "unique idea combos",
-        spinLabel: "Generated this session",
-        roleLabel: "Idea seeds & prompts ready for your art tools",
-        step1: "1. Pick Your Kawaii Seed",
-        lblTheme: "Kawaii Theme",
-        lblItem: "Stationery / Goods Item",
-        lblMood: "Girl-Favorite Mood",
-        lblNote: "Extra Sparkle / Custom Twist (Optional)",
-        generateBtn: "💖 Roll New Idea Seed",
-        saveBtn: "💾 Save",
-        savedTitle: "Saved Seeds",
-        step2: "2. Your Idea Seed & Prompts",
-        lblOutConcept: "CHARACTER & SCENE SEED",
-        lblOutCopy: "MULTI-LANGUAGE COPY & CAPTION",
-        lblOutPrompt: "AI IMAGE PROMPT (ENGLISH)",
-        lblOutPro: "PRO PACK ($3.99) — SHOP BUNDLE & TAGS",
-        proPitch: "Want shop titles, gift bundle ideas & multi-language tags?",
-        unlockBtn: "✨ Unlock Pro Pack ($3.99)",
-        unlockedBtn: "💎 Pro Pack Active",
-        openModalBtn: "🔓 Unlock ($3.99)",
-        modalTitle: "✨ Unlock Pro Pack ($3.99 one-time)",
-        modalDesc: "Get ready-to-paste shop titles, bundle ideas, and tags for your kawaii stationery.",
-        lblCheckoutUrl: "Checkout Link (Stripe / Gumroad / PayPal)",
-        goCheckoutBtn: "💳 Go to Checkout",
-        confirmUnlockBtn: "✅ Mark Unlocked (After Payment)",
-        closeModalBtn: "Close",
-        copied: "Copied!",
-        saved: "Saved!"
-      },
-      ja: {
-        sub: "世界各国のクリエイター向け・カワイイ文具＆キャラのネタ出しジェネレーター",
-        comboLabel: "通りのアイデア組み合わせ",
-        spinLabel: "今回の生成回数",
-        roleLabel: "お好みの画像生成・制作ツールに貼って使えるネタ種",
-        step1: "1. カワイイの種を選ぶ",
-        lblTheme: "テーマ",
-        lblItem: "文具・グッズアイテム",
-        lblMood: "女子受けムード",
-        lblNote: "ちょい足し要素（任意）",
-        generateBtn: "💖 次のネタ種を回す",
-        saveBtn: "💾 保存",
-        savedTitle: "保存したネタ種",
-        step2: "2. 生成されたネタ種＆プロンプト",
-        lblOutConcept: "キャラ＆シーンのネタ種",
-        lblOutCopy: "多言語コピー＆キャプション",
-        lblOutPrompt: "AI画像生成プロンプト（英語）",
-        lblOutPro: "PRO PACK（$3.99）— ショップ出品文＆バンドル案＆タグ",
-        proPitch: "ショップ出品タイトル、ギフトセット案、多言語タグも出す？",
-        unlockBtn: "✨ Pro Packを解放（$3.99）",
-        unlockedBtn: "💎 Pro Pack 解放済み",
-        openModalBtn: "🔓 解放する（$3.99）",
-        modalTitle: "✨ Pro Pack 解放（$3.99 買い切り）",
-        modalDesc: "ショップ出品タイトル案・セット販売アイデア・タグをまとめて出せます。",
-        lblCheckoutUrl: "決済リンク（Stripe / Gumroad / PayPal 等）",
-        goCheckoutBtn: "💳 決済ページへ進む",
-        confirmUnlockBtn: "✅ 決済完了として解放する",
-        closeModalBtn: "閉じる",
-        copied: "コピーしたよ〜っ！",
-        saved: "保存したよ〜っ！"
-      },
-      vi: {
-        sub: "Trình tạo ý tưởng văn phòng phẩm & nhân vật kawaii cho nhà sáng tạo toàn cầu",
-        comboLabel: "tổ hợp ý tưởng độc đáo",
-        spinLabel: "Đã tạo phiên này",
-        roleLabel: "Gợi ý ý tưởng & prompt sẵn sàng cho công cụ vẽ/AI của bạn",
-        step1: "1. Chọn Hạt Giống Kawaii",
-        lblTheme: "Chủ đề Kawaii",
-        lblItem: "Văn phòng phẩm / Phụ kiện",
-        lblMood: "Phong cách được yêu thích",
-        lblNote: "Chi tiết thêm (Tùy chọn)",
-        generateBtn: "💖 Tạo Ý Tưởng Mới",
-        saveBtn: "💾 Lưu",
-        savedTitle: "Ý Tưởng Đã Lưu",
-        step2: "2. Ý Tưởng & Prompt Của Bạn",
-        lblOutConcept: "NHÂN VẬT & BỐI CẢNH",
-        lblOutCopy: "NỘI DUNG ĐA NGÔN NGỮ",
-        lblOutPrompt: "PROMPT TẠO ẢNH AI (TIẾNG ANH)",
-        lblOutPro: "PRO PACK ($3.99) — GỢI Ý BÁN HÀNG & TAG",
-        proPitch: "Muốn thêm tiêu đề shop, gợi ý combo quà tặng & hashtag?",
-        unlockBtn: "✨ Mở Khóa Pro Pack ($3.99)",
-        unlockedBtn: "💎 Pro Pack Đã Mở",
-        openModalBtn: "🔓 Mở Khóa ($3.99)",
-        modalTitle: "✨ Mở Khóa Pro Pack ($3.99 một lần)",
-        modalDesc: "Nhận tiêu đề sản phẩm, ý tưởng combo quà tặng và hashtag dễ dán.",
-        lblCheckoutUrl: "Link Thanh Toán (Stripe / Gumroad / PayPal)",
-        goCheckoutBtn: "💳 Đến Trang Thanh Toán",
-        confirmUnlockBtn: "✅ Đã Thanh Toán — Mở Khóa",
-        closeModalBtn: "Đóng",
-        copied: "Đã sao chép!",
-        saved: "Đã lưu!"
-      },
-      th: {
-        sub: "เครื่องมือสร้างไอเดียเครื่องเขียนและคาแรกเตอร์สายคาวาอิสำหรับครีเอเตอร์ทั่วโลก",
-        comboLabel: "รูปแบบไอเดียที่ไม่ซ้ำ",
-        spinLabel: "สร้างในรอบนี้",
-        roleLabel: "ไอเดียและพร้อมพต์สำหรับนำไปใช้ต่อในเครื่องมือสร้างภาพของคุณ",
-        step1: "1. เลือกสไตล์คาวาอิ",
-        lblTheme: "ธีมคาวาอิ",
-        lblItem: "เครื่องเขียน / ของน่ารัก",
-        lblMood: "มู้ดที่สาวๆ ชอบ",
-        lblNote: "รายละเอียดเพิ่มเติม (ไม่บังคับ)",
-        generateBtn: "💖 สุ่มไอเดียใหม่",
-        saveBtn: "💾 บันทึก",
-        savedTitle: "ไอเดียที่บันทึกไว้",
-        step2: "2. ผลลัพธ์ไอเดียและพร้อมพต์",
-        lblOutConcept: "คาแรกเตอร์และฉาก",
-        lblOutCopy: "แคปชันและคำอธิบายหลายภาษา",
-        lblOutPrompt: "AI IMAGE PROMPT (ภาษาอังกฤษ)",
-        lblOutPro: "PRO PACK ($3.99) — ไอเดียขายหน้าร้านและแฮชแท็ก",
-        proPitch: "อยากได้ชื่อสินค้า ชุดของขวัญ และแท็กหลายภาษาเพิ่มไหม?",
-        unlockBtn: "✨ ปลดล็อก Pro Pack ($3.99)",
-        unlockedBtn: "💎 ปลดล็อก Pro แล้ว",
-        openModalBtn: "🔓 ปลดล็อก ($3.99)",
-        modalTitle: "✨ ปลดล็อก Pro Pack ($3.99 จ่ายครั้งเดียว)",
-        modalDesc: "รับไอเดียชื่อสินค้า ชุดของขวัญ และแฮชแท็กสำหรับสายคาวาอิ",
-        lblCheckoutUrl: "ลิงก์ชำระเงิน (Stripe / Gumroad / PayPal)",
-        goCheckoutBtn: "💳 ไปหน้าชำระเงิน",
-        confirmUnlockBtn: "✅ ยืนยันการชำระเงินเพื่อปลดล็อก",
-        closeModalBtn: "ปิด",
-        copied: "คัดลอกแล้ว!",
-        saved: "บันทึกแล้ว!"
-      },
-      zh: {
-        sub: "面向全球创作者的可爱文具与角色灵感生成器",
-        comboLabel: "种创意组合",
-        spinLabel: "本次生成次数",
-        roleLabel: "可直接复制到绘画或AI绘图工具中的灵感种子与提示词",
-        step1: "1. 选择可爱灵感设定",
-        lblTheme: "可爱主题",
-        lblItem: "文具 / 周边品类",
-        lblMood: "女生喜欢氛围",
-        lblNote: "补充细节（可选）",
-        generateBtn: "💖 生成新灵感",
-        saveBtn: "💾 收藏",
-        savedTitle: "已保存灵感",
-        step2: "2. 生成的灵感与提示词",
-        lblOutConcept: "角色与场景设定",
-        lblOutCopy: "多语言文案与简介",
-        lblOutPrompt: "AI 绘图提示词（英文）",
-        lblOutPro: "PRO PACK ($3.99) — 店铺组合与标签",
-        proPitch: "想要商品标题、礼盒组合建议与多语言标签吗？",
-        unlockBtn: "✨ 解锁 Pro Pack ($3.99)",
-        unlockedBtn: "💎 Pro Pack 已解锁",
-        openModalBtn: "🔓 解锁 ($3.99)",
-        modalTitle: "✨ 解锁 Pro Pack ($3.99 买断)",
-        modalDesc: "获取适合上架的商品标题、礼盒搭配建议与标签。",
-        lblCheckoutUrl: "支付链接 (Stripe / Gumroad / PayPal)",
-        goCheckoutBtn: "💳 前往支付",
-        confirmUnlockBtn: "✅ 支付完成并解锁",
-        closeModalBtn: "关闭",
-        copied: "已复制！",
-        saved: "已保存！"
-      },
-      es: {
-        sub: "Generador de ideas kawaii de papelería y personajes para creadores de todo el mundo",
-        comboLabel: "combinaciones únicas",
-        spinLabel: "Generadas hoy",
-        roleLabel: "Semillas de ideas y prompts listos para tus herramientas creativas",
-        step1: "1. Elige tu semilla kawaii",
-        lblTheme: "Tema kawaii",
-        lblItem: "Artículo de papelería /グッズ",
-        lblMood: "Estilo favorito",
-        lblNote: "Detalle extra (Opcional)",
-        generateBtn: "💖 Generar nueva idea",
-        saveBtn: "💾 Guardar",
-        savedTitle: "Ideas guardadas",
-        step2: "2. Tu idea y prompts",
-        lblOutConcept: "PERSONAJE Y ESCENA",
-        lblOutCopy: "TEXTO MULTIIDIOMA",
-        lblOutPrompt: "PROMPT DE IMAGEN IA (INGLÉS)",
-        lblOutPro: "PRO PACK ($3.99) — PACKS DE TIENDA Y TAGS",
-        proPitch: "¿Quieres títulos de tienda, ideas de regalo y etiquetas?",
-        unlockBtn: "✨ Desbloquear Pro Pack ($3.99)",
-        unlockedBtn: "💎 Pro Pack Activo",
-        openModalBtn: "🔓 Desbloquear ($3.99)",
-        modalTitle: "✨ Desbloquear Pro Pack ($3.99 pago único)",
-        modalDesc: "Obtén títulos listos para tienda, ideas de pack y etiquetas.",
-        lblCheckoutUrl: "Enlace de pago (Stripe / Gumroad / PayPal)",
-        goCheckoutBtn: "💳 Ir al pago",
-        confirmUnlockBtn: "✅ Marcar desbloqueado",
-        closeModalBtn: "Cerrar",
-        copied: "¡Copiado!",
-        saved: "¡Guardado!"
-      },
-      ko: {
-        sub: "전 세계 크리에이터를 위한 카와이 문구·캐릭터 아이디어 생성기",
-        comboLabel: "가지 아이디어 조합",
-        spinLabel: "이번 세션 생성 수",
-        roleLabel: "그림·AI 이미지 툴에 바로 붙여넣어 쓸 수 있는 아이디어 씨앗",
-        step1: "1. 카와이 스타일 선택",
-        lblTheme: "카와이 테마",
-        lblItem: "문구·굿즈 아이템",
-        lblMood: "취향 저격 무드",
-        lblNote: "추가 디테일 (선택)",
-        generateBtn: "💖 새 아이디어 뽑기",
-        saveBtn: "💾 저장",
-        savedTitle: "저장한 아이디어",
-        step2: "2. 생성된 아이디어 및 프롬프트",
-        lblOutConcept: "캐릭터 & 씬 아이디어",
-        lblOutCopy: "다국어 카피 & 소개문",
-        lblOutPrompt: "AI 이미지 프롬프트 (영문)",
-        lblOutPro: "PRO PACK ($3.99) — 스토어 세트 & 태그",
-        proPitch: "스토어 제목, 선물 세트 아이디어, 다국어 태그도 볼래요?",
-        unlockBtn: "✨ Pro Pack 잠금해제 ($3.99)",
-        unlockedBtn: "💎 Pro Pack 활성화됨",
-        openModalBtn: "🔓 잠금해제 ($3.99)",
-        modalTitle: "✨ Pro Pack 잠금해제 ($3.99 1회 결제)",
-        modalDesc: "스토어용 제목, 세트 구성 아이디어, 태그를 바로 복사해 보세요.",
-        lblCheckoutUrl: "결제 링크 (Stripe / Gumroad / PayPal)",
-        goCheckoutBtn: "💳 결제 페이지로 이동",
-        confirmUnlockBtn: "✅ 결제 완료 후 잠금해제",
-        closeModalBtn: "닫기",
-        copied: "복사 완료!",
-        saved: "저장 완료!"
-      }
+    const dom = {
+      toastBanner: document.getElementById('toastBanner'),
+      toastText: document.getElementById('toastText'),
+      proModal: document.getElementById('proModal'),
+      btnOpenProModal: document.getElementById('btnOpenProModal'),
+      btnCloseProModal: document.getElementById('btnCloseProModal'),
+      btnUnlockFromCard: document.getElementById('btnUnlockFromCard'),
+      checkoutUrlInput: document.getElementById('checkoutUrlInput'),
+      unlockCodeInput: document.getElementById('unlockCodeInput'),
+      btnGoCheckout: document.getElementById('btnGoCheckout'),
+      btnConfirmUnlock: document.getElementById('btnConfirmUnlock'),
+      proHeaderLabel: document.getElementById('proHeaderLabel'),
+      proLockedArea: document.getElementById('proLockedArea'),
+      proUnlockedDisplay: document.getElementById('proUnlockedDisplay'),
+      btnCopyPro: document.getElementById('btnCopyPro'),
+      themePresetButtons: document.getElementById('themePresetButtons'),
+      itemPresetButtons: document.getElementById('itemPresetButtons'),
+      conceptForm: document.getElementById('conceptForm'),
+      themeSelect: document.getElementById('themeSelect'),
+      itemSelect: document.getElementById('itemSelect'),
+      moodSelect: document.getElementById('moodSelect'),
+      customKeyword: document.getElementById('customKeyword'),
+      btnSurprise: document.getElementById('btnSurprise'),
+      btnToggleMonetize: document.getElementById('btnToggleMonetize'),
+      btnCloseMonetize: document.getElementById('btnCloseMonetize'),
+      monetizePanel: document.getElementById('monetizePanel'),
+      btnSaveFavorite: document.getElementById('btnSaveFavorite'),
+      btnCopyEnglish: document.getElementById('btnCopyEnglish'),
+      btnCopyPrompt: document.getElementById('btnCopyPrompt'),
+      btnClearHistory: document.getElementById('btnClearHistory'),
+      savedCountBadge: document.getElementById('savedCountBadge'),
+      savedList: document.getElementById('savedList'),
+      cardBadges: document.getElementById('cardBadges'),
+      charNameDisplay: document.getElementById('charNameDisplay'),
+      catchphraseDisplay: document.getElementById('catchphraseDisplay'),
+      personalityTag: document.getElementById('personalityTag'),
+      backstoryDisplay: document.getElementById('backstoryDisplay'),
+      lineupGrid: document.getElementById('lineupGrid'),
+      enTitleDisplay: document.getElementById('enTitleDisplay'),
+      enCopyDisplay: document.getElementById('enCopyDisplay'),
+      enHashtagsDisplay: document.getElementById('enHashtagsDisplay'),
+      imagePromptDisplay: document.getElementById('imagePromptDisplay')
     };
 
-    const KEY_PRO = "puchi_kuma_pro_v1";
-    const KEY_URL = "puchi_kuma_checkout_url_v1";
-    const KEY_SAVED = "puchi_kuma_saved_v1";
-    const KEY_LANG = "puchi_kuma_lang_v1";
+    let toastTimer = null;
 
-    let spinTotal = 0;
-    let currentSeed = null;
-
-    const $ = (id) => document.getElementById(id);
-
-    function getLang() {
-      return localStorage.getItem(KEY_LANG) || "en";
+    function showToast(message) {
+      dom.toastText.textContent = message;
+      dom.toastBanner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        dom.toastBanner.classList.add('hidden');
+      }, 2200);
     }
 
-    function t(key) {
-      const lang = getLang();
-      return (UI_TEXT[lang] && UI_TEXT[lang][key]) || UI_TEXT.en[key] || key;
-    }
+    function copyToClipboard(text, successMsg) {
+      if (!text) return;
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.left = '-9999px';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (ok) {
+          showToast(successMsg);
+          return;
+        }
+      } catch (err) {}
 
-    function showToast(msg) {
-      const toast = $("toast");
-      toast.textContent = msg;
-      toast.classList.add("show");
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => toast.classList.remove("show"), 1700);
-    }
-
-    function pickRandom(arr, avoidValue) {
-      if (!arr || arr.length === 0) return "";
-      if (arr.length === 1) return arr[0];
-      const candidates = arr.filter((x) => x !== avoidValue);
-      const pool = candidates.length ? candidates : arr;
-      return pool[Math.floor(Math.random() * pool.length)];
-    }
-
-    function getActiveMood() {
-      const active = $("moodChips").querySelector(".chip.active");
-      return active ? active.dataset.mood : "healing & cozy";
-    }
-
-    function isPro() {
-      return localStorage.getItem(KEY_PRO) === "true";
-    }
-
-    function syncProUI() {
-      const unlocked = isPro();
-      $("unlockBtn").classList.toggle("unlocked", unlocked);
-      $("unlockBtn").textContent = unlocked ? t("unlockedBtn") : t("unlockBtn");
-      $("openModalFromCardBtn").textContent = t("openModalBtn");
-      $("proLockedView").style.display = unlocked ? "none" : "flex";
-      $("proUnlockedView").style.display = unlocked ? "block" : "none";
-      $("copyProBtn").style.display = unlocked ? "inline-block" : "none";
-    }
-
-    function applyLanguage() {
-      const lang = getLang();
-      $("langSelect").value = lang;
-      document.documentElement.lang = lang;
-
-      $("uiSub").textContent = t("sub");
-      $("uiComboLabel").textContent = t("comboLabel");
-      $("uiSpinLabel").textContent = t("spinLabel");
-      $("uiRoleLabel").textContent = t("roleLabel");
-      $("uiStep1").textContent = t("step1");
-      $("lblTheme").textContent = t("lblTheme");
-      $("lblItem").textContent = t("lblItem");
-      $("lblMood").textContent = t("lblMood");
-      $("lblNote").textContent = t("lblNote");
-      $("generateBtn").textContent = t("generateBtn");
-      $("saveBtn").textContent = t("saveBtn");
-      $("uiSavedTitle").textContent = t("savedTitle");
-      $("uiStep2").textContent = t("step2");
-      $("lblOutConcept").textContent = t("lblOutConcept");
-      $("lblOutCopy").textContent = t("lblOutCopy");
-      $("lblOutPrompt").textContent = t("lblOutPrompt");
-      $("lblOutPro").textContent = t("lblOutPro");
-      $("uiProPitch").textContent = t("proPitch");
-      $("modalTitle").textContent = t("modalTitle");
-      $("modalDesc").textContent = t("modalDesc");
-      $("lblCheckoutUrl").textContent = t("lblCheckoutUrl");
-      $("goCheckoutBtn").textContent = t("goCheckoutBtn");
-      $("confirmUnlockBtn").textContent = t("confirmUnlockBtn");
-      $("closeModalBtn").textContent = t("closeModalBtn");
-
-      // Total combinations estimate across themes, mascots, items, moods, props, and scenes
-      const totalCombos = 6 * 8 * 8 * 4 * 8 * 6;
-      $("comboCount").textContent = `${totalCombos.toLocaleString()}+`;
-
-      syncProUI();
-      if (currentSeed) {
-        renderSeed(currentSeed);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => showToast('コピーできなかったから手動で選択してね💦'));
       }
     }
 
-    function generateSeed(incrementSpin = true) {
-      const themeKey = $("themeSelect").value;
-      const theme = THEMES[themeKey] || THEMES.mochi;
-      const item = $("itemSelect").value;
-      const mood = getActiveMood();
-      const extra = $("customNote").value.trim();
-
-      const prevMascot = currentSeed ? currentSeed.mascot : "";
-      const prevProp = currentSeed ? currentSeed.prop : "";
-      const prevScene = currentSeed ? currentSeed.scene : "";
-
-      const mascot = pickRandom(theme.mascots, prevMascot);
-      const prop = pickRandom(PROPS, prevProp);
-      const scene = pickRandom(SCENES, prevScene);
-
-      if (incrementSpin) {
-        spinTotal += 1;
-        $("spinCount").textContent = String(spinTotal);
+    function loadSavedFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SAVED);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
       }
-
-      currentSeed = { themeKey, theme, item, mood, extra, mascot, prop, scene };
-      renderSeed(currentSeed);
     }
 
-    function renderSeed(seed) {
-      const lang = getLang();
-      const { theme, item, mood, extra, mascot, prop, scene } = seed;
-
-      const conceptLines = [
-        `Mascot: ${mascot} (${theme.name})`,
-        `Item: ${item} — ${mood}`,
-        `Action / Prop: ${prop}`,
-        `Scene / Mood: ${scene}`,
-        `Palette: ${theme.palette}`,
-        extra ? `Custom Note: ${extra}` : null
-      ].filter(Boolean);
-
-      const copyFn = COPY_TEMPLATES[lang] || COPY_TEMPLATES.en;
-      const localizedCopy = copyFn(mascot, item, theme, prop);
-      const enSummary = lang === "en" ? "" : `\n\n[EN] Cute ${mascot} ${item} (${prop}) — ${theme.name} aesthetic.`;
-
-      const prompt = [
-        `kawaii ${item.toLowerCase()} design featuring ${mascot}, ${prop}, ${scene},`,
-        `${theme.vibe} aesthetic, ${mood}, ${theme.palette},`,
-        `clean vector illustration, soft pastel background, adorable expression, high clarity, no watermark`,
-        extra ? `, ${extra}` : ""
-      ].join(" ");
-
-      const proText = [
-        `Shop Title: Cute ${mascot} ${item} | ${theme.name} Kawaii Goods`,
-        `Bundle Ideas: 3-piece desk pack, gift sticker set, matching mini notes & charm`,
-        `Tags: #kawaii #kawaiistationery #cutestationery #kawaiiart #plannerstickers #pastelcute #giftideas`
-      ].join("\n");
-
-      $("outConcept").textContent = conceptLines.join("\n");
-      $("outCopy").textContent = `${localizedCopy}${enSummary}`;
-      $("outPrompt").textContent = prompt;
-      $("outPro").textContent = proText;
+    function saveToStorage(list) {
+      try {
+        localStorage.setItem(STORAGE_SAVED, JSON.stringify(list));
+      } catch (err) {
+        showToast('保存容量の上限かも💦 古い履歴を消してみてね');
+      }
     }
 
-    function renderSaved() {
-      const list = JSON.parse(localStorage.getItem(KEY_SAVED) || "[]");
-      $("savedCount").textContent = String(list.length);
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function isProUnlocked() {
+      return localStorage.getItem(STORAGE_PRO) === 'true';
+    }
+
+    function syncProDisplay() {
+      const unlocked = isProUnlocked();
+      dom.proHeaderLabel.textContent = unlocked ? 'Pro 解放済み' : 'Pro ($3.99)';
+      dom.proLockedArea.classList.toggle('hidden', unlocked);
+      dom.proUnlockedDisplay.classList.toggle('hidden', !unlocked);
+      dom.btnCopyPro.classList.toggle('hidden', !unlocked);
+      dom.btnCopyPro.classList.toggle('inline-flex', unlocked);
+    }
+
+    function buildConcept({ themeId, itemId, moodId, keyword, randomize = false }) {
+      const theme = THEMES.find((t) => t.id === themeId) || THEMES[0];
+      const item = STATIONERY_ITEMS.find((i) => i.id === itemId) || STATIONERY_ITEMS[0];
+      const mood = COLOR_MOODS.find((m) => m.id === moodId) || COLOR_MOODS[0];
+      const cleanKeyword = (keyword || '').trim();
+
+      const baseName = randomize ? pickRandom(theme.names) : theme.names[0];
+      const charName = cleanKeyword ? `${baseName}（${cleanKeyword}ver.）` : baseName;
+      const catchphrase = randomize ? pickRandom(theme.catchphrases) : theme.catchphrases[0];
+      const personality = randomize ? pickRandom(theme.personalities) : theme.personalities[0];
+      const baseStory = randomize ? pickRandom(theme.backstories) : theme.backstories[0];
+
+      const keywordStoryPart = cleanKeyword
+        ? ` 特に「${cleanKeyword}」のエッセンスが混ざることで、いつも以上に特別でわくわくする存在感になっているよ。`
+        : '';
+
+      const backstory = `${baseStory}${keywordStoryPart}`;
+
+      const lineup = item.specs.map((spec, idx) => ({
+        name: idx === 0 && cleanKeyword ? `${spec.name}【${cleanKeyword}】` : spec.name,
+        detail: spec.detail
+      }));
+
+      const enTitle = `${charName} — ${item.enItem.replace(/\b\w/g, (c) => c.toUpperCase())}`;
+      const enCopy = `Puchi Kuma Studio presents ${charName}, a ${theme.enVibe} character crafted for ${item.enItem}. Designed with ${mood.enColors} to bring gentle joy to your journal, desk, and daily routine.${
+        cleanKeyword ? ` Special edition highlight: "${cleanKeyword}".` : ''
+      }`;
+
+      const keywordTag = cleanKeyword
+        ? ` #${cleanKeyword.replace(/[^a-zA-Z0-9\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/g, '')}`
+        : '';
+      const hashtags = `${theme.tags.join(' ')} #StationeryAddict #CuteDesign${keywordTag}`.trim();
+
+      const kwPromptPart = cleanKeyword ? `, featuring subtle "${cleanKeyword}" motif` : '';
+      const imagePrompt = [
+        `Cute Japanese kawaii mascot character named "${charName}", ${theme.enVibe}${kwPromptPart},`,
+        `designed for ${item.enItem}, ${mood.enColors},`,
+        `clean vector-like pastel illustration, thick soft outline, cheerful expression, sparkles and stars,`,
+        `isolated on a clean pastel background, high charm, no watermarks --ar 4:3`
+      ].join(' ');
+
+      const proBundleText = [
+        `【Shop Title】${charName} | ${item.enItem} (${theme.label})`,
+        `【Bundle Plan】${item.bundlePair}`,
+        `【SNS Promo】Create your own little world of kawaii with ${charName}! ${hashtags}`
+      ].join('\n');
+
+      return {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        createdAt: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' }),
+        themeId: theme.id,
+        themeLabel: theme.label,
+        themeEmoji: theme.emoji,
+        badgeBg: theme.badgeBg,
+        itemId: item.id,
+        itemLabel: item.label,
+        itemEmoji: item.emoji,
+        moodId: mood.id,
+        moodLabel: mood.label,
+        keyword: cleanKeyword,
+        charName,
+        catchphrase,
+        personality,
+        backstory,
+        lineup,
+        enTitle,
+        enCopy,
+        hashtags,
+        imagePrompt,
+        proBundleText
+      };
+    }
+
+    function renderConcept(concept) {
+      if (!concept) return;
+      state.currentConcept = concept;
+
+      dom.cardBadges.innerHTML = `
+        <span class="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-extrabold ${concept.badgeBg}">
+          <span>${concept.themeEmoji}</span> ${concept.themeLabel}
+        </span>
+        <span class="inline-flex items-center gap-1 rounded-full border border-purple-200 bg-purple-100 px-2.5 py-0.5 text-xs font-extrabold text-purple-700">
+          <span>${concept.itemEmoji}</span> ${concept.itemLabel}
+        </span>
+        <span class="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-100 px-2.5 py-0.5 text-xs font-extrabold text-amber-800">
+          <span>🎨</span> ${concept.moodLabel}
+        </span>
+        ${
+          concept.keyword
+            ? `<span class="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-100 px-2.5 py-0.5 text-xs font-extrabold text-rose-700"><span>🏷️</span> #${concept.keyword}</span>`
+            : ''
+        }
+      `;
+
+      dom.charNameDisplay.textContent = concept.charName;
+      dom.catchphraseDisplay.textContent = concept.catchphrase;
+      dom.personalityTag.textContent = concept.personality;
+      dom.backstoryDisplay.textContent = concept.backstory;
+
+      dom.lineupGrid.innerHTML = concept.lineup
+        .map(
+          (entry) => `
+            <div class="rounded-xl bg-white/90 p-3 border border-purple-100">
+              <div class="text-xs font-black text-purple-800">${entry.name}</div>
+              <div class="mt-0.5 text-xs text-slate-600 leading-relaxed">${entry.detail}</div>
+            </div>
+          `
+        )
+        .join('');
+
+      dom.enTitleDisplay.textContent = concept.enTitle;
+      dom.enCopyDisplay.textContent = concept.enCopy;
+      dom.enHashtagsDisplay.textContent = concept.hashtags;
+      dom.imagePromptDisplay.textContent = concept.imagePrompt;
+      dom.proUnlockedDisplay.textContent = concept.proBundleText;
+
+      syncProDisplay();
+    }
+
+    function renderSavedList() {
+      const list = state.savedItems;
+      dom.savedCountBadge.textContent = `${list.length}件`;
 
       if (!list.length) {
-        $("savedList").innerHTML = `<p style="margin:0; font-size:0.86rem; color:var(--muted);">—</p>`;
+        dom.savedList.innerHTML = `
+          <div class="rounded-2xl border border-dashed border-pink-200 bg-pink-50/50 p-4 text-center text-xs font-semibold text-slate-500">
+            まだ保存されたアイデアはないよ〜！<br />
+            「⭐ お気に入りに保存」を押すとここに残るよ💖
+          </div>
+        `;
         return;
       }
 
-      $("savedList").innerHTML = "";
-      list.forEach((entry, idx) => {
-        const itemEl = document.createElement("div");
-        itemEl.className = "saved-item";
+      dom.savedList.innerHTML = list
+        .map(
+          (item) => `
+            <div
+              data-saved-id="${item.id}"
+              class="group flex items-center justify-between gap-2 rounded-2xl border border-pink-200/90 bg-white/90 p-3 hover:border-pink-400 hover:bg-pink-50/60 transition cursor-pointer"
+            >
+              <div class="min-w-0 flex-1">
+                <div class="truncate text-xs font-black text-slate-800 group-hover:text-pink-700">
+                  ${item.themeEmoji} ${item.charName}
+                </div>
+                <div class="mt-0.5 flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                  <span>${item.itemEmoji} ${item.itemLabel}</span>
+                  <span>•</span>
+                  <span>${item.createdAt || ''}</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-delete-id="${item.id}"
+                title="削除"
+                class="rounded-lg px-2 py-1 text-xs font-bold text-slate-400 hover:bg-rose-100 hover:text-rose-600 cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+          `
+        )
+        .join('');
+    }
 
-        const labelEl = document.createElement("span");
-        labelEl.textContent = `${entry.mascot} · ${entry.item}`;
-        labelEl.style.fontWeight = "600";
+    function initSelectsAndPresets() {
+      dom.themeSelect.innerHTML = THEMES.map((t) => `<option value="${t.id}">${t.emoji} ${t.label}</option>`).join('');
+      dom.itemSelect.innerHTML = STATIONERY_ITEMS.map((i) => `<option value="${i.id}">${i.emoji} ${i.label}</option>`).join('');
+      dom.moodSelect.innerHTML = COLOR_MOODS.map((m) => `<option value="${m.id}">${m.label}</option>`).join('');
 
-        const btnGroup = document.createElement("div");
-        btnGroup.className = "saved-actions";
+      dom.themePresetButtons.innerHTML = THEMES.map(
+        (t) => `
+          <button
+            type="button"
+            data-preset-theme="${t.id}"
+            class="kawaii-btn flex items-center gap-2 rounded-2xl border-2 border-pink-200 bg-white/90 px-3 py-2.5 text-left text-xs font-extrabold text-slate-700 hover:border-pink-400 hover:bg-pink-50 cursor-pointer"
+          >
+            <span class="text-base">${t.emoji}</span>
+            <span class="truncate">${t.label}</span>
+          </button>
+        `
+      ).join('');
 
-        const loadBtn = document.createElement("button");
-        loadBtn.type = "button";
-        loadBtn.textContent = "Load";
-        loadBtn.onclick = () => {
-          currentSeed = entry;
-          $("themeSelect").value = entry.themeKey || "mochi";
-          $("itemSelect").value = entry.item;
-          $("customNote").value = entry.extra || "";
-          renderSeed(currentSeed);
-          showToast(t("copied"));
-        };
+      dom.itemPresetButtons.innerHTML = STATIONERY_ITEMS.map(
+        (i) => `
+          <button
+            type="button"
+            data-preset-item="${i.id}"
+            class="kawaii-btn inline-flex items-center gap-1.5 rounded-full border-2 border-purple-200 bg-white/90 px-3 py-1.5 text-xs font-extrabold text-purple-700 hover:border-purple-400 hover:bg-purple-50 cursor-pointer"
+          >
+            <span>${i.emoji}</span>
+            <span>${i.label}</span>
+          </button>
+        `
+      ).join('');
+    }
 
-        const delBtn = document.createElement("button");
-        delBtn.type = "button";
-        delBtn.textContent = "✕";
-        delBtn.onclick = () => {
-          const next = list.filter((_, i) => i !== idx);
-          localStorage.setItem(KEY_SAVED, JSON.stringify(next));
-          renderSaved();
-        };
+    function syncFormFromState() {
+      dom.themeSelect.value = state.themeId;
+      dom.itemSelect.value = state.itemId;
+      dom.moodSelect.value = state.moodId;
+      dom.customKeyword.value = state.keyword;
+    }
 
-        btnGroup.appendChild(loadBtn);
-        btnGroup.appendChild(delBtn);
-        itemEl.appendChild(labelEl);
-        itemEl.appendChild(btnGroup);
-        $("savedList").appendChild(itemEl);
+    function openProModal() {
+      dom.checkoutUrlInput.value = localStorage.getItem(STORAGE_URL) || '';
+      dom.unlockCodeInput.value = localStorage.getItem(STORAGE_CODE) || 'PUCHI399';
+      dom.btnGoCheckout.href = dom.checkoutUrlInput.value.trim() || '#';
+      dom.proModal.classList.remove('hidden');
+      dom.proModal.classList.add('flex');
+    }
+
+    function closeProModal() {
+      dom.proModal.classList.add('hidden');
+      dom.proModal.classList.remove('flex');
+    }
+
+    function bindEvents() {
+      dom.themePresetButtons.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-preset-theme]');
+        if (!btn) return;
+        state.themeId = btn.getAttribute('data-preset-theme');
+        syncFormFromState();
+        const concept = buildConcept({
+          themeId: state.themeId,
+          itemId: state.itemId,
+          moodId: state.moodId,
+          keyword: dom.customKeyword.value,
+          randomize: true
+        });
+        renderConcept(concept);
+        showToast(`${concept.themeEmoji} ${concept.themeLabel}で生成したよ〜！`);
       });
-    }
 
-    function syncCheckoutModal() {
-      const url = localStorage.getItem(KEY_URL) || "";
-      $("checkoutUrlInput").value = url;
-      $("goCheckoutBtn").href = url.trim() ? url.trim() : "#";
-    }
-
-    $("langSelect").addEventListener("change", (e) => {
-      localStorage.setItem(KEY_LANG, e.target.value);
-      applyLanguage();
-    });
-
-    $("moodChips").addEventListener("click", (e) => {
-      const chip = e.target.closest(".chip");
-      if (!chip) return;
-      $("moodChips").querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active");
-      generateSeed(true);
-    });
-
-    $("generateBtn").addEventListener("click", () => {
-      generateSeed(true);
-    });
-
-    $("themeSelect").addEventListener("change", () => generateSeed(true));
-    $("itemSelect").addEventListener("change", () => generateSeed(true));
-
-    $("saveBtn").addEventListener("click", () => {
-      if (!currentSeed) return;
-      const list = JSON.parse(localStorage.getItem(KEY_SAVED) || "[]");
-      list.unshift({ ...currentSeed });
-      localStorage.setItem(KEY_SAVED, JSON.stringify(list.slice(0, 25)));
-      renderSaved();
-      showToast(t("saved"));
-    });
-
-    document.querySelectorAll(".copy-mini[data-copy]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const targetId = btn.getAttribute("data-copy");
-        const txt = $(targetId)?.textContent || "";
-        navigator.clipboard?.writeText(txt);
-        showToast(t("copied"));
+      dom.itemPresetButtons.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-preset-item]');
+        if (!btn) return;
+        state.itemId = btn.getAttribute('data-preset-item');
+        syncFormFromState();
+        const concept = buildConcept({
+          themeId: state.themeId,
+          itemId: state.itemId,
+          moodId: state.moodId,
+          keyword: dom.customKeyword.value,
+          randomize: true
+        });
+        renderConcept(concept);
+        showToast(`${concept.itemEmoji} ${concept.itemLabel}で生成したよ〜！`);
       });
-    });
 
-    $("copyProBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText($("outPro").textContent || "");
-      showToast(t("copied"));
-    });
-
-    function openModal() {
-      syncCheckoutModal();
-      $("unlockModal").classList.add("open");
-    }
-
-    function closeModal() {
-      $("unlockModal").classList.remove("open");
-    }
-
-    $("unlockBtn").addEventListener("click", openModal);
-    $("openModalFromCardBtn").addEventListener("click", openModal);
-    $("closeModalBtn").addEventListener("click", closeModal);
-    $("unlockModal").addEventListener("click", (e) => {
-      if (e.target === $("unlockModal")) closeModal();
-    });
-
-    $("checkoutUrlInput").addEventListener("input", () => {
-      const val = $("checkoutUrlInput").value.trim();
-      localStorage.setItem(KEY_URL, val);
-      $("goCheckoutBtn").href = val || "#";
-    });
-
-    $("goCheckoutBtn").addEventListener("click", (e) => {
-      if (!$("checkoutUrlInput").value.trim()) {
+      dom.conceptForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        showToast("URL?");
-      }
-    });
+        state.themeId = dom.themeSelect.value;
+        state.itemId = dom.itemSelect.value;
+        state.moodId = dom.moodSelect.value;
+        state.keyword = dom.customKeyword.value.trim();
 
-    $("confirmUnlockBtn").addEventListener("click", () => {
-      localStorage.setItem(KEY_PRO, "true");
-      syncProUI();
-      closeModal();
-      showToast("Pro ✨");
-    });
+        const concept = buildConcept({
+          themeId: state.themeId,
+          itemId: state.itemId,
+          moodId: state.moodId,
+          keyword: state.keyword,
+          randomize: true
+        });
+        renderConcept(concept);
+        showToast('新しいカワイイシリーズカードが爆誕したよ〜っ！💖');
+      });
 
-    applyLanguage();
-    generateSeed(false);
-    renderSaved();
+      dom.btnSurprise.addEventListener('click', () => {
+        const randTheme = pickRandom(THEMES);
+        const randItem = pickRandom(STATIONERY_ITEMS);
+        const randMood = pickRandom(COLOR_MOODS);
+
+        state.themeId = randTheme.id;
+        state.itemId = randItem.id;
+        state.moodId = randMood.id;
+        syncFormFromState();
+
+        const concept = buildConcept({
+          themeId: state.themeId,
+          itemId: state.itemId,
+          moodId: state.moodId,
+          keyword: dom.customKeyword.value.trim(),
+          randomize: true
+        });
+        renderConcept(concept);
+        showToast('🎲 ランダム爆誕！とびきりキュートな組み合わせだよ〜！');
+      });
+
+      dom.btnSaveFavorite.addEventListener('click', () => {
+        if (!state.currentConcept) return;
+        const clone = {
+          ...state.currentConcept,
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          createdAt: new Date().toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })
+        };
+        state.savedItems = [clone, ...state.savedItems].slice(0, 30);
+        saveToStorage(state.savedItems);
+        renderSavedList();
+        showToast('⭐ お気に入りに保存したよ〜っ！');
+      });
+
+      dom.savedList.addEventListener('click', (e) => {
+        const deleteBtn = e.target.closest('[data-delete-id]');
+        if (deleteBtn) {
+          e.stopPropagation();
+          const targetId = deleteBtn.getAttribute('data-delete-id');
+          state.savedItems = state.savedItems.filter((item) => item.id !== targetId);
+          saveToStorage(state.savedItems);
+          renderSavedList();
+          showToast('履歴から削除したよ〜');
+          return;
+        }
+
+        const cardEl = e.target.closest('[data-saved-id]');
+        if (!cardEl) return;
+        const found = state.savedItems.find((item) => item.id === cardEl.getAttribute('data-saved-id'));
+        if (found) {
+          state.themeId = found.themeId;
+          state.itemId = found.itemId;
+          state.moodId = found.moodId;
+          state.keyword = found.keyword || '';
+          syncFormFromState();
+          renderConcept(found);
+          showToast('💖 保存したアイデアを呼び出したよ〜！');
+        }
+      });
+
+      dom.btnClearHistory.addEventListener('click', () => {
+        if (!state.savedItems.length) {
+          showToast('消す履歴がまだないよ〜');
+          return;
+        }
+        state.savedItems = [];
+        saveToStorage(state.savedItems);
+        renderSavedList();
+        showToast('お気に入り・履歴を全消去したよ〜✨');
+      });
+
+      dom.btnCopyEnglish.addEventListener('click', () => {
+        if (!state.currentConcept) return;
+        const bundle = `${state.currentConcept.enTitle}\n\n${state.currentConcept.enCopy}\n\n${state.currentConcept.hashtags}`;
+        copyToClipboard(bundle, '🌏 英文コピー＆ハッシュタグを複製したよ〜っ！');
+      });
+
+      dom.btnCopyPrompt.addEventListener('click', () => {
+        if (!state.currentConcept) return;
+        copyToClipboard(state.currentConcept.imagePrompt, '🎨 AI画像生成プロンプトを複製したよ〜っ！');
+      });
+
+      dom.btnCopyPro.addEventListener('click', () => {
+        if (!state.currentConcept) return;
+        copyToClipboard(state.currentConcept.proBundleText, '💎 Proパック内容を複製したよ〜っ！');
+      });
+
+      dom.btnToggleMonetize.addEventListener('click', () => {
+        dom.monetizePanel.classList.toggle('hidden');
+      });
+
+      dom.btnCloseMonetize.addEventListener('click', () => {
+        dom.monetizePanel.classList.add('hidden');
+      });
+
+      dom.btnOpenProModal.addEventListener('click', openProModal);
+      dom.btnUnlockFromCard.addEventListener('click', openProModal);
+      dom.btnCloseProModal.addEventListener('click', closeProModal);
+      dom.proModal.addEventListener('click', (e) => {
+        if (e.target === dom.proModal) closeProModal();
+      });
+
+      dom.checkoutUrlInput.addEventListener('input', () => {
+        const val = dom.checkoutUrlInput.value.trim();
+        localStorage.setItem(STORAGE_URL, val);
+        dom.btnGoCheckout.href = val || '#';
+      });
+
+      dom.btnGoCheckout.addEventListener('click', (e) => {
+        if (!dom.checkoutUrlInput.value.trim()) {
+          e.preventDefault();
+          showToast('先に決済リンクを入力してね〜！');
+        }
+      });
+
+      dom.btnConfirmUnlock.addEventListener('click', () => {
+        const code = (dom.unlockCodeInput.value || '').trim().toUpperCase();
+        if (code === 'PUCHI399' || code.length >= 4) {
+          localStorage.setItem(STORAGE_CODE, code || 'PUCHI399');
+          localStorage.setItem(STORAGE_PRO, 'true');
+          syncProDisplay();
+          closeProModal();
+          showToast('💎 Pro Pack ($3.99) を解放したよ〜っ！');
+        } else {
+          showToast('コードを入力してね〜！');
+        }
+      });
+    }
+
+    function initApp() {
+      initSelectsAndPresets();
+      state.savedItems = loadSavedFromStorage();
+      syncFormFromState();
+      renderSavedList();
+      bindEvents();
+
+      const initialConcept = buildConcept({
+        themeId: state.themeId,
+        itemId: state.itemId,
+        moodId: state.moodId,
+        keyword: state.keyword,
+        randomize: false
+      });
+      renderConcept(initialConcept);
+    }
+
+    initApp();
   </script>
 </body>
 </html>
