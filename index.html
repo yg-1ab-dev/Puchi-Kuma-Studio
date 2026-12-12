@@ -8,12 +8,44 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Jua&family=Mali:wght@500;600;700&family=Nunito:wght@500;700;800&family=ZCOOL+KuaiLe&family=Zen+Maru+Gothic:wght@500;700;900&display=swap"
     rel="stylesheet"
   />
   <style>
+    :root {
+      --kawaii-display-font: 'Zen Maru Gothic', 'Fredoka', sans-serif;
+      --kawaii-body-font: 'Zen Maru Gothic', 'Nunito', sans-serif;
+    }
+
+    html[lang="ja"] {
+      --kawaii-display-font: 'Zen Maru Gothic', 'Fredoka', sans-serif;
+      --kawaii-body-font: 'Zen Maru Gothic', 'Nunito', sans-serif;
+    }
+
+    html[lang="en"],
+    html[lang="es"],
+    html[lang="vi"] {
+      --kawaii-display-font: 'Fredoka', 'Zen Maru Gothic', sans-serif;
+      --kawaii-body-font: 'Nunito', 'Zen Maru Gothic', sans-serif;
+    }
+
+    html[lang="th"] {
+      --kawaii-display-font: 'Mali', 'Zen Maru Gothic', sans-serif;
+      --kawaii-body-font: 'Mali', 'Zen Maru Gothic', sans-serif;
+    }
+
+    html[lang="zh"] {
+      --kawaii-display-font: 'ZCOOL KuaiLe', 'Zen Maru Gothic', sans-serif;
+      --kawaii-body-font: 'Zen Maru Gothic', 'Fredoka', sans-serif;
+    }
+
+    html[lang="ko"] {
+      --kawaii-display-font: 'Jua', 'Zen Maru Gothic', sans-serif;
+      --kawaii-body-font: 'Jua', 'Zen Maru Gothic', sans-serif;
+    }
+
     body {
-      font-family: 'Zen Maru Gothic', 'Inter', sans-serif;
+      font-family: var(--kawaii-body-font);
       background-color: #fff8fc;
       background-image:
         radial-gradient(circle at 12% 18%, rgba(255, 182, 217, 0.36) 0%, transparent 38%),
@@ -22,6 +54,15 @@
         radial-gradient(circle at 18% 86%, rgba(253, 230, 138, 0.35) 0%, transparent 38%);
       min-height: 100vh;
       overflow-x: hidden;
+    }
+
+    .kawaii-brand-title {
+      font-family: var(--kawaii-display-font);
+      letter-spacing: 0.02em;
+    }
+
+    .kawaii-brand-tagline {
+      font-family: var(--kawaii-display-font);
     }
 
     @keyframes floatSlow {
@@ -132,12 +173,8 @@
             </span>
             <span id="costBadge" class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-700 border border-emerald-200"></span>
           </div>
-          <h1 class="text-2xl font-black tracking-tight text-slate-800 sm:text-3xl">
-            Puchi Kuma Studio
-          </h1>
-          <p class="text-xs font-extrabold text-pink-600 sm:text-sm">
-            Create your own little world of kawaii.
-          </p>
+          <h1 id="brandTitle" class="kawaii-brand-title text-2xl font-black tracking-tight text-slate-800 sm:text-3xl"></h1>
+          <p id="brandTagline" class="kawaii-brand-tagline text-xs font-extrabold text-pink-600 sm:text-sm"></p>
           <p id="uiSub" class="text-xs sm:text-sm text-slate-600 font-medium"></p>
         </div>
 
@@ -322,6 +359,8 @@
   <script>
     const LANG_DATA = {
       ja: {
+        brandTitle: 'プチクマスタジオ',
+        brandTagline: 'あなただけのちいさな「かわいい」世界をつくろう。',
         costBadge: '🍃 維持費 ¥0',
         sub: '世界各国のクリエイター向け・カワイイ文具＆キャラのネタ出しジェネレーター',
         comboLabel: '通りのアイデア組み合わせ',
@@ -449,6 +488,8 @@
       },
 
       en: {
+        brandTitle: 'Puchi Kuma Studio',
+        brandTagline: 'Create your own little world of kawaii.',
         costBadge: '🍃 $0 Hosting',
         sub: 'Kawaii stationery & mascot idea seed generator for creators worldwide',
         comboLabel: 'unique idea combos',
@@ -576,6 +617,8 @@
       },
 
       vi: {
+        brandTitle: 'Xưởng Puchi Kuma',
+        brandTagline: 'Tạo nên thế giới kawaii nhỏ xinh của riêng bạn.',
         costBadge: '🍃 Phí 0đ',
         sub: 'Trình tạo ý tưởng văn phòng phẩm & nhân vật kawaii cho nhà sáng tạo',
         comboLabel: 'tổ hợp ý tưởng độc đáo',
@@ -703,6 +746,8 @@
       },
 
       th: {
+        brandTitle: 'ปูจิคุมะ สตูดิโอ',
+        brandTagline: 'สร้างโลกคาวาอิใบเล็กแสนน่ารักในแบบของคุณ',
         costBadge: '🍃 ค่าดูแล ฿0',
         sub: 'เครื่องมือสร้างไอเดียเครื่องเขียนและคาแรกเตอร์สายคาวาอิ',
         comboLabel: 'รูปแบบไอเดียที่ไม่ซ้ำ',
@@ -830,6 +875,8 @@
       },
 
       zh: {
+        brandTitle: '噗奇熊创意工坊',
+        brandTagline: '打造属于你的小小可爱世界。',
         costBadge: '🍃 维护成本 ¥0',
         sub: '面向创作者的可爱文具与角色灵感生成器',
         comboLabel: '种创意组合',
@@ -957,6 +1004,8 @@
       },
 
       es: {
+        brandTitle: 'Estudio Puchi Kuma',
+        brandTagline: 'Crea tu propio mundito kawaii.',
         costBadge: '🍃 $0 Coste',
         sub: 'Generador de ideas kawaii de papelería y personajes para creadores',
         comboLabel: 'combinaciones únicas',
@@ -1084,6 +1133,8 @@
       },
 
       ko: {
+        brandTitle: '푸치쿠마 스튜디오',
+        brandTagline: '나만의 작은 카와이 세상을 만들어 봐요.',
         costBadge: '🍃 유지비 ₩0',
         sub: '크리에이터를 위한 카와이 문구·캐릭터 아이디어 생성기',
         comboLabel: '가지 아이디어 조합',
@@ -1353,6 +1404,8 @@
       document.documentElement.lang = lang;
       $('langSelect').value = lang;
 
+      $('brandTitle').textContent = d.brandTitle;
+      $('brandTagline').textContent = d.brandTagline;
       $('costBadge').textContent = d.costBadge;
       $('uiSub').textContent = d.sub;
       $('uiComboLabel').textContent = d.comboLabel;
