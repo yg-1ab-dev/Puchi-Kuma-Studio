@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Puchi Kuma Studio — Kawaii Stationery &amp; Chara Idea Generator</title>
+  <title>Puchi Kuma Studio — Turn Cute Ideas Into Products</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -75,7 +75,7 @@
     }
 
     .kawaii-card {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(12px);
       border: 2px solid #fbcfe8;
       box-shadow: 0 12px 30px -10px rgba(236, 72, 153, 0.16);
@@ -135,12 +135,16 @@
         </button>
       </div>
 
+      <div class="rounded-2xl bg-pink-50/80 border border-pink-200 p-3 text-xs text-slate-700 space-y-1">
+        <p id="modalBullets" class="whitespace-pre-line font-semibold leading-relaxed"></p>
+      </div>
+
       <div>
         <label id="lblCheckoutUrl" for="checkoutUrlInput" class="block text-xs font-extrabold text-slate-700 mb-1"></label>
         <input
           id="checkoutUrlInput"
           type="url"
-          placeholder="https://buy.stripe.com/..."
+          placeholder="https://gumroad.com/l/..."
           class="w-full rounded-2xl border-2 border-pink-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 focus:border-pink-400 focus:outline-none"
         />
       </div>
@@ -172,10 +176,11 @@
               <span>🧸</span> PUCHI KUMA STUDIO
             </span>
             <span id="costBadge" class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-3 py-1 text-xs font-extrabold text-emerald-700 border border-emerald-200"></span>
+            <span id="priceBadge" class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-800 border border-amber-200"></span>
           </div>
           <h1 id="brandTitle" class="kawaii-brand-title text-2xl font-black tracking-tight text-slate-800 sm:text-3xl"></h1>
-          <p id="brandTagline" class="kawaii-brand-tagline text-xs font-extrabold text-pink-600 sm:text-sm"></p>
-          <p id="uiSub" class="text-xs sm:text-sm text-slate-600 font-medium"></p>
+          <p id="brandTagline" class="kawaii-brand-tagline text-sm font-black text-pink-600 sm:text-base"></p>
+          <p id="uiSub" class="text-xs sm:text-sm text-slate-600 font-semibold"></p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -202,23 +207,23 @@
         </div>
       </div>
 
-      <!-- Stats Bar -->
-      <div class="mt-4 pt-3.5 border-t border-pink-100 flex flex-wrap gap-2.5 text-xs font-bold">
+      <!-- Value Proposition Pills -->
+      <div class="mt-4 pt-3.5 border-t border-pink-100 flex flex-wrap gap-2 text-xs font-bold">
         <div class="rounded-full bg-pink-50 border border-pink-200 px-3.5 py-1.5 text-slate-700">
-          ✨ <strong id="comboCount" class="text-pink-600">73,728+</strong> <span id="uiComboLabel"></span>
+          ✨ <span id="uiPill1"></span>
         </div>
         <div class="rounded-full bg-purple-50 border border-purple-200 px-3.5 py-1.5 text-slate-700">
           🎲 <span id="uiSpinLabel"></span>: <strong id="spinCount" class="text-purple-700">0</strong>
         </div>
         <div class="rounded-full bg-emerald-50 border border-emerald-200 px-3.5 py-1.5 text-slate-700">
-          💡 <span id="uiRoleLabel"></span>
+          🛍️ <span id="uiRoleLabel"></span>
         </div>
       </div>
     </div>
   </header>
 
   <!-- Main Workspace -->
-  <main class="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:px-8">
+  <main class="mx-auto max-w-6xl px-4 pb-14 sm:px-6 lg:px-8 space-y-8">
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
       <!-- Left Column -->
       <section class="lg:col-span-5 space-y-5">
@@ -327,8 +332,8 @@
             ></pre>
           </div>
 
-          <!-- Block 4: Pro Pack -->
-          <div class="rounded-2xl bg-gradient-to-br from-fuchsia-50/90 to-amber-50/80 border-2 border-amber-200 p-4 space-y-2">
+          <!-- Block 4: Creator Listing Kit (Pro Pack) -->
+          <div class="rounded-2xl bg-gradient-to-br from-fuchsia-50/90 to-amber-50/80 border-2 border-amber-200 p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <span id="lblOutPro" class="text-xs font-black text-fuchsia-800"></span>
               <button
@@ -338,64 +343,227 @@
               ></button>
             </div>
 
-            <div id="proLockedView" class="flex items-center justify-between gap-3 flex-wrap rounded-xl bg-white/90 p-3 border border-amber-200">
-              <p id="uiProPitch" class="text-xs font-semibold text-slate-600"></p>
-              <button
-                id="openModalFromCardBtn"
-                type="button"
-                class="kawaii-btn rounded-xl border-2 border-amber-300 bg-amber-100 px-3.5 py-2 text-xs font-black text-amber-900 hover:bg-amber-200 cursor-pointer"
-              ></button>
+            <div id="proLockedView" class="space-y-2.5 rounded-xl bg-white/95 p-3.5 border border-amber-200">
+              <p id="uiProPitch" class="text-xs font-bold text-slate-700 leading-relaxed"></p>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span id="uiProBadge" class="text-[11px] font-extrabold text-fuchsia-700 bg-fuchsia-50 border border-fuchsia-200 rounded-full px-2.5 py-1"></span>
+                <button
+                  id="openModalFromCardBtn"
+                  type="button"
+                  class="kawaii-btn rounded-xl border-2 border-amber-300 bg-amber-100 px-3.5 py-2 text-xs font-black text-amber-900 hover:bg-amber-200 cursor-pointer"
+                ></button>
+              </div>
             </div>
 
             <div id="proUnlockedView" class="hidden">
-              <p id="outPro" class="whitespace-pre-wrap rounded-xl bg-white/95 p-3 text-xs sm:text-sm leading-relaxed text-slate-700 font-medium border border-fuchsia-200"></p>
+              <p id="outPro" class="whitespace-pre-wrap rounded-xl bg-white/95 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-700 font-medium border border-fuchsia-200"></p>
             </div>
           </div>
         </article>
       </section>
     </div>
+
+    <!-- Sample Showcase Gallery (4 Product Examples) -->
+    <section class="kawaii-card rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b-2 border-dashed border-pink-200 pb-3">
+        <div>
+          <h2 id="uiGalleryTitle" class="text-base sm:text-lg font-black text-slate-800"></h2>
+          <p id="uiGallerySub" class="text-xs text-slate-600 font-semibold mt-0.5"></p>
+        </div>
+        <span class="inline-flex items-center gap-1 rounded-full bg-pink-100 px-3 py-1 text-xs font-extrabold text-pink-700 self-start">
+          🎨 Sample 01 — 04
+        </span>
+      </div>
+
+      <div id="sampleGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+
+    <!-- Footer: License & AI Disclaimer -->
+    <footer class="rounded-3xl border border-pink-200/80 bg-white/75 p-4 sm:p-5 text-xs text-slate-600 space-y-1.5">
+      <p id="uiDisclaimerTitle" class="font-black text-slate-700"></p>
+      <p id="uiDisclaimerBody" class="leading-relaxed"></p>
+    </footer>
   </main>
 
   <script>
+    const SAMPLE_CARDS = [
+      {
+        id: 'Sample 01',
+        emoji: '🍓🐻',
+        bg: 'from-rose-100 to-pink-50 border-rose-200',
+        title: {
+          ja: 'ベリーベア・ステッカー',
+          en: 'Berry Bear Sticker',
+          vi: 'Sticker Gấu Dâu Tây',
+          th: 'สติกเกอร์หมีเบอร์รี',
+          zh: '草莓熊贴纸',
+          es: 'Pegatina Osito Fresa',
+          ko: '베리 베어 스티커'
+        },
+        desc: {
+          ja: 'いちごミルク瓶からひょっこり顔を出すダイカットステッカー案。',
+          en: 'Die-cut sticker seed peeking out of a strawberry milk mason jar.',
+          vi: 'Mẫu sticker cắt rời chú gấu ló đầu từ hũ sữa dâu ngọt ngào.',
+          th: 'ไอเดียสติกเกอร์ไดคัทน้องหมีโผล่จากขวดนมสตรอว์เบอร์รี',
+          zh: '从草莓牛奶罐里探出头来的异形贴纸创意。',
+          es: 'Pegatina troquelada de osito asomándose en un frasco de leche de fresa.',
+          ko: '딸기우유 병에서 빼꼼 얼굴을 내민 다이컷 스티커 아이디어.'
+        },
+        prompt: {
+          ja: 'かわいいダイカットステッカーデザイン、いちごミルクの瓶から顔を出す小さな茶色いクマ、パステルピンクのストロベリーミルクと水玉模様、太めの白いフチ取り、やさしい線画、白背景、透かしなし',
+          en: 'kawaii die-cut sticker design, tiny brown bear peeking out of a strawberry milk jar with pastel pink striped straw, cute strawberries, thick white sticker border, soft pastel lineart, white background, no watermark',
+          vi: 'Thiết kế sticker cắt rời kawaii, chú gấu nâu nhỏ ló ra từ hũ sữa dâu pastel, viền trắng dày kiểu sticker, nét vẽ mềm mại, nền trắng sạch, không watermark',
+          th: 'ดีไซน์สติกเกอร์ไดคัทสไตล์คาวาอี น้องหมีสีน้ำตาลตัวจิ๋วโผล่ออกจากขวดนมสตรอว์เบอร์รีพาสเทล ขอบขาวแบบสติกเกอร์ เส้นนุ่มละมุน พื้นหลังสีขาว ไม่มีลายน้ำ',
+          zh: '可爱日系kawaii异形贴纸设计，小棕熊从草莓牛奶瓶中探出头，粉彩条纹吸管与小草莓，粗白色贴纸描边，柔和线条，纯白背景，无水印',
+          es: 'Diseño de pegatina troquelada kawaii, osito marrón asomándose de un frasco de leche de fresa pastel, borde blanco grueso de sticker, trazo suave, fondo blanco, sin marca de agua',
+          ko: '귀여운 카와이 다이컷 스티커 디자인, 딸기우유 병에서 빼꼼 고개를 내민 작은 갈색 곰, 파스텔 핑크 빨대와 딸기, 두꺼운 흰색 스티커 테두리, 부드러운 선화, 흰 배경, 워터마크 없음'
+        }
+      },
+      {
+        id: 'Sample 02',
+        emoji: '🌙🐰',
+        bg: 'from-amber-100 to-purple-50 border-amber-200',
+        title: {
+          ja: 'ムーンバニー・ステーショナリー',
+          en: 'Moon Bunny Stationery',
+          vi: 'Văn Phòng Phẩm Thỏ Mặt Trăng',
+          th: 'เครื่องเขียนกระต่ายดวงจันทร์',
+          zh: '月光兔文具系列',
+          es: 'Papelería Conejita Luna',
+          ko: '문 버니 스테이셔너리'
+        },
+        desc: {
+          ja: '三日月とふわふわ雲の上で星と遊ぶメモ帳・レターセット案。',
+          en: 'Pastel memo pad & letter set seed with a sleepy bunny on a crescent moon.',
+          vi: 'Ý tưởng sổ ghi chú pastel chú thỏ nhỏ bên vầng trăng khuyết và mây bông.',
+          th: 'ไอเดียสมุดโน้ตโทนพาสเทลน้องกระต่ายบนพระจันทร์เสี้ยวและก้อนเมฆ',
+          zh: '弯月与蓬松云朵上伴着小星星的便签本创意。',
+          es: 'Bloc de notas pastel con conejita dormilona sobre una luna creciente.',
+          ko: '초승달과 푹신한 구름 위 별빛과 함께하는 메모지 아이디어.'
+        },
+        prompt: {
+          ja: 'かわいいパステル文具イラスト、三日月とふわふわの雲に寄り添うクリーム色のうさぎ、きらめく小さな星、やさしい水彩とパステルカラー、余白たっぷり、透かしなし',
+          en: 'kawaii stationery illustration, fluffy cream bunny resting on a pastel crescent moon and soft clouds, tiny glowing stars, gentle pastel watercolor and clean lineart, dreamy cozy mood, no watermark',
+          vi: 'Minh họa văn phòng phẩm kawaii, chú thỏ kem mềm mại tựa vào trăng khuyết và đám mây pastel, những ngôi sao nhỏ lấp lánh, màu nước dịu nhẹ, không watermark',
+          th: 'ภาพประกอบเครื่องเขียนคาวาอี กระต่ายสีครีมนุ่มฟูพิงพระจันทร์เสี้ยวและก้อนเมฆพาสเทล ดวงดาวเล็กๆ เปล่งประกาย โทนสีละมุน ไม่มีลายน้ำ',
+          zh: '可爱粉彩文具插画，奶油色小兔依偎在弯月与蓬松云朵上，闪耀的小星星，柔和粉彩水彩质感，干净线条，无水印',
+          es: 'Ilustración kawaii de papelería, conejita crema descansando en una luna creciente pastel y nubes suaves, estrellitas brillantes, estilo acuarela tierno, sin marca de agua',
+          ko: '귀여운 파스텔 문구 일러스트, 초승달과 푹신한 구름에 기댄 크림색 토끼, 반짝이는 작은 별들, 부드러운 파스텔 수채화 느낌, 깔끔한 선화, 워터마크 없음'
+        }
+      },
+      {
+        id: 'Sample 03',
+        emoji: '🍵🐱',
+        bg: 'from-emerald-100 to-lime-50 border-emerald-200',
+        title: {
+          ja: '抹茶キャット・プランナー',
+          en: 'Matcha Cat Planner',
+          vi: 'Planner Mèo Matcha',
+          th: 'แพลนเนอร์แมวมัทฉะ',
+          zh: '抹茶猫手账贴纸',
+          es: 'Planificador Gatito Matcha',
+          ko: '말차 캣 플래너'
+        },
+        desc: {
+          ja: '抹茶椀の中ですやすや眠るデジタルプランナー用ステッカー案。',
+          en: 'Digital planner & Goodnotes sticker seed of a kitten napping in a matcha bowl.',
+          vi: 'Sticker cho digital planner hình mèo con ngủ say trong bát trà matcha.',
+          th: 'ไอเดียสติกเกอร์สำหรับ Digital Planner น้องแมวหลับปุ๋ยในถ้วยมัทฉะ',
+          zh: '在抹茶碗里香甜打盹的手账与Goodnotes贴纸创意。',
+          es: 'Pegatina para agenda digital con gatito durmiendo en un cuenco de matcha.',
+          ko: '말차 찻잔 속에서 새근새근 잠든 디지털 플래너용 스티커 아이디어.'
+        },
+        prompt: {
+          ja: 'かわいいデジタルプランナー用ステッカー、茶道具の抹茶椀の中で丸くなって眠る淡いグリーンの子猫、茶筅とハートの湯気、太い白フチ、やわらかい線画、白背景、透かしなし',
+          en: 'kawaii digital planner sticker, cute pale green kitten curled up sleeping inside a ceramic matcha tea bowl, bamboo whisk beside it, tiny green heart sparkles, thick white sticker border, clean vector lineart, white background, no watermark',
+          vi: 'Sticker digital planner kawaii, mèo con xanh matcha cuộn tròn ngủ trong bát trà gốm, chổi chasen bên cạnh, viền trắng dày kiểu sticker, nền trắng, không watermark',
+          th: 'สติกเกอร์ Digital Planner สไตล์คาวาอี ลูกแมวสีเขียวมัทฉะนอนขดในถ้วยชาเซรามิก มีแปรงชงชาอยู่ข้างๆ ขอบขาวแบบสติกเกอร์ พื้นหลังสีขาว ไม่มีลายน้ำ',
+          zh: '可爱手账贴纸设计，一只淡绿色小猫蜷缩在陶瓷抹茶碗里香甜睡觉，旁边放着茶筅，绿色小爱心光点，粗白色贴纸描边，纯白背景，无水印',
+          es: 'Pegatina kawaii para agenda digital, gatito verde matcha durmiendo dentro de un cuenco de té con batidor de bambú, borde blanco grueso, fondo blanco, sin marca de agua',
+          ko: '귀여운 디지털 플래너 스티커, 도자기 말차 찻잔 안에서 웅크리고 자는 연두빛 아기 고양이, 옆에 놓인 차선, 초록 하트 반짝임, 두꺼운 흰색 테두리, 흰 배경, 워터마크 없음'
+        }
+      },
+      {
+        id: 'Sample 04',
+        emoji: '🧸🧺',
+        bg: 'from-amber-100 to-emerald-50 border-amber-200',
+        title: {
+          ja: 'ハニーベア・ピクニック',
+          en: 'Honey Bear Picnic',
+          vi: 'Dã Ngoại Gấu Mật Ong',
+          th: 'ปิกนิกหมีน้ำผึ้ง',
+          zh: '蜂蜜熊野餐贴纸页',
+          es: 'Picnic Osito de Miel',
+          ko: '허니 베어 피크닉'
+        },
+        desc: {
+          ja: 'パン・りんご・ラテが並ぶA5シールシートのセット構成案。',
+          en: 'Full A5 sticker sheet seed featuring picnic bears, croissants, apples & latte.',
+          vi: 'Trọn bộ sheet sticker A5 chủ đề gấu dã ngoại, bánh mì, táo đỏ và latte.',
+          th: 'ไอเดียแผ่นสติกเกอร์ A5 ครบเซต ทั้งหมีปิกนิก ครัวซองต์ แอปเปิล และลาเต้',
+          zh: '包含野餐小熊、牛角包、红苹果与拉花咖啡的整张A5贴纸页创意。',
+          es: 'Hoja completa de pegatinas A5 con ositos de picnic, panecillos, manzanas y café.',
+          ko: '피크닉 곰돌이, 크루아상, 사과, 라떼가 어우러진 A5 스티커 시트 아이디어.'
+        },
+        prompt: {
+          ja: 'かわいいA5ステッカーシート全体のレイアウト、はちみつ色の小さなクマたち、焼きたてパン、赤いりんご、ラテアートのカップ、クローバーの葉、チェック柄の優しいクリーム色台紙、白フチ付きシール、透かしなし',
+          en: 'kawaii printable sticker sheet layout, cute honey bears enjoying a picnic, freshly baked bread, red apples, latte art mug, clover leaves, each element with white die-cut border arranged neatly on a soft cream gingham backing card, no watermark',
+          vi: 'Bố cục trọn bộ sheet sticker in ấn kawaii, những chú gấu mật ong dã ngoại, bánh mì mới nướng, táo đỏ, cốc latte, từng hình có viền trắng cắt rời xếp gọn trên nền caro kem dịu, không watermark',
+          th: 'เลย์เอาต์แผ่นสติกเกอร์พร้อมพิมพ์สไตล์คาวาอี น้องหมีน้ำผึ้งปิกนิก ขนมปังอบใหม่ แอปเปิลแดง แก้วลาเต้อาร์ต แต่ละชิ้นมีขอบขาวไดคัทจัดเรียงบนพื้นหลังลายตารางสีครีมละมุน ไม่มีลายน้ำ',
+          zh: '可爱可打印整张贴纸页排版，蜂蜜小熊野餐主题，刚出炉的面包、红苹果、拉花拿铁杯与三叶草，每个元素都有白色模切描边，整齐排列在奶油色格纹底卡上，无水印',
+          es: 'Diseño de hoja completa de pegatinas imprimibles kawaii, ositos de miel de picnic, pan recién horneado, manzanas rojas y taza de latte, cada pieza con borde blanco sobre fondo cuadros crema suave, sin marca de agua',
+          ko: '귀여운 인쇄용 스티커 시트 전체 레이아웃, 피크닉을 즐기는 꿀곰들, 갓 구운 빵, 빨간 사과, 라떼아트 컵, 클로버 잎, 각 요소마다 흰색 칼선 테두리가 있고 부드러운 크림 체크 배경지 위에 정돈된 배치, 워터마크 없음'
+        }
+      }
+    ];
+
     const LANG_DATA = {
       ja: {
         brandTitle: 'プチクマスタジオ',
-        brandTagline: 'あなただけのちいさな「かわいい」世界をつくろう。',
-        costBadge: '🍃 維持費 ¥0',
-        sub: '世界各国のクリエイター向け・カワイイ文具＆キャラのネタ出しジェネレーター',
-        comboLabel: '通りのアイデア組み合わせ',
+        brandTagline: 'かわいいアイデアを、売れる商品に。',
+        costBadge: '🍃 AI月額課金不要・自分のAIで使える',
+        priceBadge: '✨ 買い切り $3.99',
+        sub: 'Etsy・BOOTH・SNS販売クリエイターのための、Kawaiiキャラ企画＆出品準備スタジオ',
+        pill1: '何度でも新しい企画・プロンプト・出品文を生成',
         spinLabel: '今回の生成回数',
-        roleLabel: 'お好みの画像生成・制作ツールに貼って使えるネタ種',
-        step1: '1. カワイイの種を選ぶ',
+        roleLabel: 'アイデア出し → AI画像プロンプト → ショップ出品文まで一気通貫',
+        step1: '1. 商品企画のタネを選ぶ',
         lblTheme: 'テーマ',
         lblItem: '文具・グッズアイテム',
-        lblMood: '女子受けムード',
+        lblMood: 'ターゲット受けムード',
         lblNote: 'ちょい足し要素（任意）',
         notePlaceholder: '例：リボン、パステルオーラ、ちいさな星を持ってる',
-        generateBtn: '💖 次のネタ種を回す',
+        generateBtn: '💖 新しい商品企画をつくる',
         saveBtn: '💾 保存',
-        savedTitle: '保存したネタ種',
-        step2: '2. 生成されたネタ種＆プロンプト',
-        lblOutConcept: 'キャラ＆シーンのネタ種',
-        lblOutCopy: 'コピー＆キャプション',
-        lblOutPrompt: 'AI画像生成プロンプト',
-        lblOutPro: 'PRO PACK（$3.99）— ショップ出品文＆バンドル案＆タグ',
-        proPitch: 'ショップ出品タイトル、ギフトセット案、ハッシュタグも出す？',
+        savedTitle: '保存した企画ストック',
+        step2: '2. 生成された商品企画＆出品スターター',
+        lblOutConcept: 'キャラ＆商品コンセプト',
+        lblOutCopy: '商品紹介コピー＆キャプション',
+        lblOutPrompt: 'AI画像生成プロンプト（外部AIにそのまま貼付）',
+        lblOutPro: 'PRO PACK（$3.99）— ショップ出品スターターキット（7項目）',
+        proPitch: 'Etsyやショップですぐ使える「商品タイトル3案・説明文・検索タグ・セット販売3案・ターゲット層・SNS告知文・シリーズ展開案」をまとめて出力！',
+        proBadge: '出品準備時間を大幅短縮する7点セット',
         unlockBtn: '✨ Pro Packを解放（$3.99）',
         unlockedBtn: '💎 Pro Pack 解放済み',
-        openModalBtn: '🔓 解放する（$3.99）',
-        modalTitle: '✨ Pro Pack 解放（$3.99 買い切り）',
-        modalDesc: 'ショップ出品タイトル案・セット販売アイデア・タグをまとめて出せます。',
-        lblCheckoutUrl: '決済リンク（Stripe / Gumroad / PayPal 等）',
+        openModalBtn: '🔓 出品キットを解放（$3.99）',
+        modalTitle: '✨ Pro Pack 解放（$3.99 買い切り・月額なし）',
+        modalDesc: 'アイデア出しだけで終わらず、ショップ出品とSNS集客まで一気に進めたいクリエイター向けキットです。',
+        modalBullets: '・商品タイトル案 3種類\n・ショップ商品説明文\n・検索キーワード＆ハッシュタグ\n・客単価UPのセット販売案 3種類\n・ターゲット購入者ペルソナ\n・Pinterest / Instagram / TikTok告知文\n・次回作のシリーズ展開アイデア',
+        lblCheckoutUrl: '決済リンク（Gumroad / Stripe / PayPal 等）',
         goCheckoutBtn: '💳 決済ページへ進む',
         confirmUnlockBtn: '✅ 決済完了として解放',
         closeModalBtn: '閉じる',
         copyBtn: 'コピー',
-        copyAllBtn: '一括コピー',
+        copyAllBtn: '出品キット一括コピー',
         loadBtn: '呼出',
         copied: 'コピーしたよ〜っ！💖',
-        saved: '保存したよ〜っ！⭐',
-        noSaved: 'まだ保存されたネタ種はないよ〜',
+        saved: '企画を保存したよ〜っ！⭐',
+        noSaved: 'まだ保存された企画はないよ〜',
+        galleryTitle: '生成サンプル見本（Sample 01〜04）',
+        gallerySub: '出力されたプロンプトを外部の画像生成AIに貼るだけで、こんな商品イメージが作れます。',
+        copySamplePrompt: 'プロンプトをコピー',
+        disclaimerTitle: 'ライセンス・ご利用上の注意',
+        disclaimerBody: '本ツールは外部AIサービスのAPIを使用せず、ブラウザ内で制作アイデア・プロンプト・出品文を生成します。外部AIで生成した画像の商用利用条件は、ご利用になる各AIサービスの最新規約をご確認ください。保存データはブラウザ（localStorage）にのみ保管されます。',
         labels: {
           mascot: 'マスコット',
           item: 'アイテム',
@@ -480,51 +648,83 @@
           `かわいいカワイイイラスト調の「${itemName}」デザイン。主役は「${mascot}」（${themeName}・${vibe}）、${prop}、背景は「${scene}」。${moodLabel}な雰囲気で、配色は${palette}。すっきりした線とやわらかいパステル背景、透かしなし${extra ? `、${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `「${prop}」をテーマにした、${themeName}の世界観の${mascot}の${itemName}アイデア（${moodLabel}）。手帳デコや推し活、ギフトにもぴったりなゆるかわデザイン案！${extra ? `（ちょい足し：${extra}）` : ''}`,
-        proFn: (mascot, itemName, themeName) => [
-          `ショップ出品タイトル案：かわいい${mascot} ${itemName}｜${themeName} カワイイ雑貨`,
-          `セット販売アイデア：3点デスクパック、ギフトシールセット、おそろいミニメモ＆チャーム`,
-          `ハッシュタグ：#kawaii #kawaiistationery #cutestationery #kawaiiart #plannerstickers #pastelcute #giftideas`
+        proFn: (mascot, itemName, themeName, prop, moodLabel) => [
+          `【1. 商品タイトル案（3種類）】`,
+          `・A（王道・検索向け）：かわいい${mascot} ${itemName}｜${themeName} カワイイ文具・手帳デコ雑貨`,
+          `・B（世界観重視）：【${themeName}】${prop} ${mascot}の${itemName}（${moodLabel}）`,
+          `・C（ギフト・推し活向け）：プレゼントにも◎ ゆるかわ${mascot} ${itemName}｜オリジナル雑貨`,
+          ``,
+          `【2. ショップ商品説明文】`,
+          `「${prop}」をテーマに描いた、${themeName}の世界観たっぷりの${mascot}の${itemName}です。手帳やノートのデコレーション、勉強デスクの癒やしアイテム、お友達へのプチギフトにもぴったり。毎日の暮らしに小さな「かわいい」をプラスします。`,
+          ``,
+          `【3. 検索キーワード・ハッシュタグ】`,
+          `カワイイ文具, 手帳デコ, シール沼, 推し活グッズ, ゆるかわイラスト, プチギフト, ${mascot}, ${itemName}`,
+          `#kawaii #kawaiistationery #cutestationery #plannerstickers #pastelcute #giftideas`,
+          ``,
+          `【4. セット販売（バンドル）案（3種類）】`,
+          `・セットA：デスク癒やし3点セット（${itemName}＋ミニメモ帳＋ダイカットシール）`,
+          `・セットB：お友達シェア用ツインパック（同デザイン2個セット・ギフト袋付き）`,
+          `・セットC：${themeName} コンプリートBOX（チャーム＆マスキングテープ同梱）`,
+          ``,
+          `【5. ターゲット購入者ペルソナ】`,
+          `・手帳デコ・バレットジャーナル・Goodnotes愛用者（10代後半〜30代女性）`,
+          `・かわいい雑貨や推し活アイテムを集めるコレクター／プチギフトを探している人`,
+          ``,
+          `【6. SNS告知投稿文（Pinterest / Instagram / TikTok）】`,
+          `「今日はどの${mascot}にする？🧸✨ ${themeName}をテーマにした『${itemName}』の新作アイデアが完成！手帳やデスクに貼るだけで毎日がちょっと幸せになるよ〜💖 プロフィールのショップからチェックしてね！」`,
+          ``,
+          `【7. 次回作・シリーズ展開アイデア】`,
+          `・季節限定カラー版（春さくら・夏ソーダ・秋カフェ・冬スノー）`,
+          `・${mascot}のお友達キャラを追加した「なかよしペアシリーズ」`
         ].join('\n')
       },
 
       en: {
         brandTitle: 'Puchi Kuma Studio',
-        brandTagline: 'Create your own little world of kawaii.',
-        costBadge: '🍃 $0 Hosting',
-        sub: 'Kawaii stationery & mascot idea seed generator for creators worldwide',
-        comboLabel: 'unique idea combos',
+        brandTagline: 'Turn Cute Ideas Into Products.',
+        costBadge: '🍃 No AI subscription required · Bring your own AI',
+        priceBadge: '✨ One-time $3.99 · No monthly fee',
+        sub: 'Create kawaii character concepts, sticker prompts, and ready-to-use shop listing starters.',
+        pill1: 'Fresh concepts, AI prompts & listing copy on demand',
         spinLabel: 'Generated this session',
-        roleLabel: 'Idea seeds & prompts ready for your art tools',
-        step1: '1. Pick Your Kawaii Seed',
+        roleLabel: 'Idea → AI Image Prompt → Shop Listing Starter in one flow',
+        step1: '1. Pick Your Product Seed',
         lblTheme: 'Kawaii Theme',
         lblItem: 'Stationery / Goods Item',
-        lblMood: 'Girl-Favorite Mood',
+        lblMood: 'Buyer-Favorite Mood',
         lblNote: 'Extra Sparkle / Custom Twist (Optional)',
         notePlaceholder: 'e.g., ribbon bow, pastel aura, holding a mini star',
-        generateBtn: '💖 Roll New Idea Seed',
+        generateBtn: '💖 Generate Product Concept',
         saveBtn: '💾 Save',
-        savedTitle: 'Saved Seeds',
-        step2: '2. Your Idea Seed & Prompts',
-        lblOutConcept: 'CHARACTER & SCENE SEED',
-        lblOutCopy: 'COPY & CAPTION',
-        lblOutPrompt: 'AI IMAGE PROMPT',
-        lblOutPro: 'PRO PACK ($3.99) — SHOP BUNDLE & TAGS',
-        proPitch: 'Want shop titles, gift bundle ideas & tags?',
+        savedTitle: 'Saved Concept Vault',
+        step2: '2. Your Product Concept & Listing Starter',
+        lblOutConcept: 'CHARACTER & PRODUCT CONCEPT',
+        lblOutCopy: 'PRODUCT CAPTION & BLURB',
+        lblOutPrompt: 'AI IMAGE PROMPT (PASTE INTO YOUR AI TOOL)',
+        lblOutPro: 'PRO PACK ($3.99) — 7-IN-1 SHOP LISTING STARTER KIT',
+        proPitch: 'Unlock ready-to-paste Etsy/shop titles, full listing description, SEO tags, 3 bundle ideas, buyer persona, social post & series expansion ideas.',
+        proBadge: 'Built for Etsy, Gumroad & POD creators',
         unlockBtn: '✨ Unlock Pro Pack ($3.99)',
         unlockedBtn: '💎 Pro Pack Active',
-        openModalBtn: '🔓 Unlock ($3.99)',
+        openModalBtn: '🔓 Unlock Listing Kit ($3.99)',
         modalTitle: '✨ Unlock Pro Pack ($3.99 one-time)',
-        modalDesc: 'Get ready-to-paste shop titles, bundle ideas, and tags for your kawaii stationery.',
-        lblCheckoutUrl: 'Checkout Link (Stripe / Gumroad / PayPal)',
+        modalDesc: 'Go from cute idea to ready-to-publish shop listing in seconds. Pay once, keep forever.',
+        modalBullets: '• 3 SEO-Friendly Shop Title Options\n• Ready-to-Paste Product Description\n• Search Keywords & Etsy/Social Tags\n• 3 High-AOV Bundle & Gift Pack Ideas\n• Target Buyer Persona Breakdown\n• Pinterest / TikTok / Reels Launch Post\n• Next-Drop Series Expansion Ideas',
+        lblCheckoutUrl: 'Checkout Link (Gumroad / Stripe / PayPal)',
         goCheckoutBtn: '💳 Go to Checkout',
         confirmUnlockBtn: '✅ Mark Unlocked',
         closeModalBtn: 'Close',
         copyBtn: 'Copy',
-        copyAllBtn: 'Copy All',
+        copyAllBtn: 'Copy Full Listing Kit',
         loadBtn: 'Load',
         copied: 'Copied!',
-        saved: 'Saved!',
-        noSaved: 'No saved seeds yet.',
+        saved: 'Concept saved!',
+        noSaved: 'No saved concepts yet.',
+        galleryTitle: 'AI Output Showcase (Sample 01 — 04)',
+        gallerySub: 'Paste the generated prompt into your favorite AI image tool to create shop-ready kawaii visuals like these.',
+        copySamplePrompt: 'Copy Prompt',
+        disclaimerTitle: 'License & External AI Disclaimer',
+        disclaimerBody: 'Puchi Kuma Studio runs 100% locally in your browser without external AI APIs. Commercial usage rights for images you generate depend on the terms of the external AI service you choose. Saved concepts are stored only in your browser (localStorage).',
         labels: {
           mascot: 'Mascot',
           item: 'Item',
@@ -609,51 +809,83 @@
           `kawaii ${itemName.toLowerCase()} design featuring ${mascot}, ${prop}, ${scene}, ${vibe} aesthetic (${themeName}), ${moodLabel}, ${palette}, clean vector illustration, soft pastel background, adorable expression, high clarity, no watermark${extra ? `, ${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `Cute ${mascot} ${itemName} featuring ${prop} in a ${themeName} style (${moodLabel}). Sweet for journals, planners, gifts, and cute desk setups.${extra ? ` Extra: ${extra}.` : ''}`,
-        proFn: (mascot, itemName, themeName) => [
-          `Shop Title: Cute ${mascot} ${itemName} | ${themeName} Kawaii Goods`,
-          `Bundle Ideas: 3-piece desk pack, gift sticker set, matching mini notes & charm`,
-          `Tags: #kawaii #kawaiistationery #cutestationery #kawaiiart #plannerstickers #pastelcute #giftideas`
+        proFn: (mascot, itemName, themeName, prop, moodLabel) => [
+          `[1. 3 SHOP TITLE OPTIONS]`,
+          `• Option A (SEO Search): Cute ${mascot} ${itemName} | ${themeName} Kawaii Stationery & Planner Gift`,
+          `• Option B (Aesthetic): ${themeName} ${mascot} ${itemName} — ${moodLabel} Desk & Journal Accessory`,
+          `• Option C (Gift-Focused): Adorable ${mascot} ${itemName} (${prop}) | Cute Gift for Stationery Lovers`,
+          ``,
+          `[2. READY-TO-PASTE SHOP DESCRIPTION]`,
+          `Add a touch of ${moodLabel} charm to your daily routine with this ${mascot} ${itemName} inspired by ${themeName}. Designed featuring ${prop}, it is ideal for bullet journals, Goodnotes/study planners, scrapbooking, and thoughtful gifts for kawaii stationery fans.`,
+          ``,
+          `[3. SEARCH KEYWORDS & TAGS]`,
+          `kawaii stationery, cute ${itemName.toLowerCase()}, ${themeName.toLowerCase()}, planner stickers, pastel desk decor, journaling supplies, cute gift idea`,
+          `#kawaii #kawaiistationery #cutestationery #plannerstickers #pastelcute #smallbiz #giftideas`,
+          ``,
+          `[4. 3 BUNDLE IDEAS TO BOOST ORDER VALUE]`,
+          `• Bundle A: 3-Piece Cozy Desk Starter (${itemName} + Mini Memo Pad + Die-Cut Sticker)`,
+          `• Bundle B: Bestie Twin Gift Pack (2x Matching ${itemName} with Gift Packaging)`,
+          `• Bundle C: Complete ${themeName} Collector Set (${itemName} + Washi Tape + Acrylic Charm)`,
+          ``,
+          `[5. TARGET BUYER PERSONA]`,
+          `• Bullet journalers, digital/paper planner enthusiasts, and students (ages 16–34)`,
+          `• Kawaii stationery collectors and gift shoppers looking for unique, affordable desk treats`,
+          ``,
+          `[6. SOCIAL LAUNCH POST (PINTEREST / TIKTOK / REELS)]`,
+          `"What should I create next? 🧸✨ Turned a ${themeName} idea into this ${mascot} ${itemName} (${prop})! Perfect for cozy journaling & cute desk setups. Link in bio to grab yours 💖"`,
+          ``,
+          `[7. SERIES EXPANSION IDEAS]`,
+          `• Seasonal Colorway Drop (Sakura Spring, Soda Summer, Cafe Autumn, Snow Winter)`,
+          `• Bestie Duo Edition pairing ${mascot} with a matching mini companion character`
         ].join('\n')
       },
 
       vi: {
         brandTitle: 'Xưởng Puchi Kuma',
-        brandTagline: 'Tạo nên thế giới kawaii nhỏ xinh của riêng bạn.',
-        costBadge: '🍃 Phí 0đ',
-        sub: 'Trình tạo ý tưởng văn phòng phẩm & nhân vật kawaii cho nhà sáng tạo',
-        comboLabel: 'tổ hợp ý tưởng độc đáo',
+        brandTagline: 'Biến ý tưởng dễ thương thành sản phẩm bán chạy.',
+        costBadge: '🍃 Không phí AI hàng tháng · Dùng AI của bạn',
+        priceBadge: '✨ Mua 1 lần $3.99',
+        sub: 'Tạo concept nhân vật kawaii, prompt vẽ AI và bộ nội dung đăng bán sẵn sàng cho shop.',
+        pill1: 'Tạo mới không giới hạn ý tưởng, prompt & mô tả bán hàng',
         spinLabel: 'Đã tạo phiên này',
-        roleLabel: 'Gợi ý ý tưởng & prompt sẵn sàng cho công cụ của bạn',
-        step1: '1. Chọn Hạt Giống Kawaii',
+        roleLabel: 'Ý tưởng → Prompt ảnh AI → Nội dung đăng bán trọn gói',
+        step1: '1. Chọn Hạt Giống Sản Phẩm',
         lblTheme: 'Chủ đề Kawaii',
         lblItem: 'Văn phòng phẩm / Phụ kiện',
-        lblMood: 'Phong cách được yêu thích',
+        lblMood: 'Phong cách hút khách',
         lblNote: 'Chi tiết thêm (Tùy chọn)',
         notePlaceholder: 'VD: nơ ruy băng, hào quang pastel, cầm ngôi sao nhỏ',
-        generateBtn: '💖 Tạo Ý Tưởng Mới',
+        generateBtn: '💖 Tạo Ý Tưởng Sản Phẩm',
         saveBtn: '💾 Lưu',
-        savedTitle: 'Ý Tưởng Đã Lưu',
-        step2: '2. Ý Tưởng & Prompt Của Bạn',
-        lblOutConcept: 'NHÂN VẬT & BỐI CẢNH',
-        lblOutCopy: 'NỘI DUNG & CHÚ THÍCH',
-        lblOutPrompt: 'PROMPT TẠO ẢNH AI',
-        lblOutPro: 'PRO PACK ($3.99) — GỢI Ý BÁN HÀNG & TAG',
-        proPitch: 'Muốn thêm tiêu đề shop, combo quà tặng & hashtag?',
+        savedTitle: 'Kho Ý Tưởng Đã Lưu',
+        step2: '2. Concept Sản Phẩm & Bộ Đăng Bán',
+        lblOutConcept: 'CONCEPT NHÂN VẬT & SẢN PHẨM',
+        lblOutCopy: 'MÔ TẢ NGẮN & CAPTION',
+        lblOutPrompt: 'PROMPT TẠO ẢNH AI (DÁN VÀO CÔNG CỤ AI)',
+        lblOutPro: 'PRO PACK ($3.99) — BỘ 7 NỘI DUNG ĐĂNG BÁN SHOP',
+        proPitch: 'Mở khóa 3 tiêu đề shop chuẩn SEO, mô tả sản phẩm, bộ từ khóa, 3 gợi ý combo, chân dung khách hàng, bài đăng MXH & ý tưởng mở rộng series.',
+        proBadge: 'Tối ưu cho nhà bán hàng Etsy, Gumroad & POD',
         unlockBtn: '✨ Mở Khóa Pro Pack ($3.99)',
         unlockedBtn: '💎 Pro Pack Đã Mở',
-        openModalBtn: '🔓 Mở Khóa ($3.99)',
+        openModalBtn: '🔓 Mở Bộ Đăng Bán ($3.99)',
         modalTitle: '✨ Mở Khóa Pro Pack ($3.99 một lần)',
-        modalDesc: 'Nhận tiêu đề sản phẩm, ý tưởng combo quà tặng và hashtag dễ dán.',
-        lblCheckoutUrl: 'Link Thanh Toán (Stripe / Gumroad / PayPal)',
+        modalDesc: 'Biến ý tưởng kawaii thành trang sản phẩm sẵn sàng đăng bán chỉ trong vài giây.',
+        modalBullets: '• 3 mẫu tiêu đề sản phẩm chuẩn tìm kiếm\n• Mô tả sản phẩm hoàn chỉnh dễ dán\n• Từ khóa SEO & Hashtag\n• 3 ý tưởng combo tăng giá trị đơn hàng\n• Phân tích khách hàng mục tiêu\n• Bài đăng ra mắt Pinterest / TikTok / Reels\n• Ý tưởng phát triển bộ sưu tập tiếp theo',
+        lblCheckoutUrl: 'Link Thanh Toán (Gumroad / Stripe / PayPal)',
         goCheckoutBtn: '💳 Đến Trang Thanh Toán',
         confirmUnlockBtn: '✅ Đã Thanh Toán — Mở Khóa',
         closeModalBtn: 'Đóng',
         copyBtn: 'Sao chép',
-        copyAllBtn: 'Sao chép hết',
+        copyAllBtn: 'Sao chép trọn bộ',
         loadBtn: 'Tải',
         copied: 'Đã sao chép!',
-        saved: 'Đã lưu!',
+        saved: 'Đã lưu ý tưởng!',
         noSaved: 'Chưa có mục nào được lưu.',
+        galleryTitle: 'Mẫu Sản Phẩm Minh Họa (Sample 01 — 04)',
+        gallerySub: 'Chỉ cần dán prompt vào công cụ tạo ảnh AI yêu thích để tạo hình ảnh sản phẩm chuẩn kawaii như bên dưới.',
+        copySamplePrompt: 'Sao chép Prompt',
+        disclaimerTitle: 'Bản quyền & Lưu ý sử dụng AI bên ngoài',
+        disclaimerBody: 'Puchi Kuma Studio hoạt động hoàn toàn trên trình duyệt mà không gọi API AI trả phí. Quyền sử dụng thương mại đối với hình ảnh bạn tạo ra tuân theo điều khoản của dịch vụ AI bên ngoài mà bạn sử dụng. Dữ liệu đã lưu chỉ nằm trên trình duyệt của bạn (localStorage).',
         labels: {
           mascot: 'Nhân vật',
           item: 'Vật phẩm',
@@ -738,51 +970,83 @@
           `Ảnh minh họa phong cách kawaii dễ thương cho ${itemName}, nhân vật chính ${mascot} (${themeName}, phong cách ${vibe}), ${prop}, bối cảnh ${scene}, tông ${moodLabel}, bảng màu ${palette}, nét vẽ sạch đẹp, nền pastel dịu nhẹ, không gắn watermark${extra ? `, ${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `Ý tưởng ${itemName} nhân vật ${mascot} phong cách ${themeName} (${moodLabel}), hình ảnh ${prop}. Dễ thương cho sổ tay, planner và làm quà tặng.${extra ? ` Chi tiết thêm: ${extra}.` : ''}`,
-        proFn: (mascot, itemName, themeName) => [
-          `Tiêu đề shop: ${itemName} ${mascot} Dễ Thương | Phụ Kiện Kawaii ${themeName}`,
-          `Gợi ý combo: Combo bàn học 3 món, set sticker quà tặng, sổ mini & charm đồng bộ`,
-          `Hashtag: #kawaii #kawaiistationery #cutestationery #kawaiiart #plannerstickers #pastelcute #giftideas`
+        proFn: (mascot, itemName, themeName, prop, moodLabel) => [
+          `[1. 3 MẪU TIÊU ĐỀ SHOP]`,
+          `• Mẫu A (Chuẩn tìm kiếm): ${itemName} ${mascot} Dễ Thương | Văn Phòng Phẩm Kawaii ${themeName}`,
+          `• Mẫu B (Phong cách): Bộ Sưu Tập ${themeName} — ${itemName} ${mascot} (${moodLabel})`,
+          `• Mẫu C (Quà tặng): Quà Tặng Dễ Thương ${itemName} ${mascot} (${prop})`,
+          ``,
+          `[2. MÔ TẢ SẢN PHẨM ĐĂNG BÁN]`,
+          `Mang nét đáng yêu ${moodLabel} vào góc bàn học của bạn với ${itemName} nhân vật ${mascot} thuộc chủ đề ${themeName}. Thiết kế ${prop} cực kỳ phù hợp để trang trí sổ tay, planner, làm quà tặng bạn bè và sưu tầm phụ kiện kawaii.`,
+          ``,
+          `[3. TỪ KHÓA TÌM KIẾM & HASHTAG]`,
+          `văn phòng phẩm kawaii, sticker trang trí sổ, quà tặng dễ thương, ${mascot}, ${itemName}`,
+          `#kawaii #kawaiistationery #cutestationery #plannerstickers #pastelcute #giftideas`,
+          ``,
+          `[4. 3 GỢI Ý COMBO BÁN KÈM]`,
+          `• Combo A: Bộ bàn học 3 món (${itemName} + Sổ ghi chú mini + Sticker cắt rời)`,
+          `• Combo B: Set đôi bạn thân (2x ${itemName} kèm túi quà xinh xắn)`,
+          `• Combo C: Trọn bộ ${themeName} (${itemName} + Băng keo Washi + Móc khóa mica)`,
+          ``,
+          `[5. KHÁCH HÀNG MỤC TIÊU]`,
+          `• Học sinh, sinh viên, người yêu thích bullet journal và trang trí planner (16–34 tuổi)`,
+          `• Người tìm mua quà tặng nhỏ xinh, giá hợp lý cho bạn bè`,
+          ``,
+          `[6. BÀI ĐĂNG RA MẮT MXH (PINTEREST / TIKTOK / REELS)]`,
+          `"Hôm nay thiết kế gì đây ta? 🧸✨ Biến ý tưởng ${themeName} thành mẫu ${itemName} ${mascot} (${prop}) siêu xinh! Cực hợp để trang trí sổ tay và góc học tập luôn 💖 Ghé link ở bio để rinh về nhé!"`,
+          ``,
+          `[7. Ý TƯỞNG MỞ RỘNG SERIES]`,
+          `• Phiên bản màu theo mùa (Xuân Sakura, Hè Soda, Thu Cafe, Đông Tuyết Trắng)`,
+          `• Phiên bản cặp đôi bạn thân của ${mascot}`
         ].join('\n')
       },
 
       th: {
         brandTitle: 'ปูจิคุมะ สตูดิโอ',
-        brandTagline: 'สร้างโลกคาวาอิใบเล็กแสนน่ารักในแบบของคุณ',
-        costBadge: '🍃 ค่าดูแล ฿0',
-        sub: 'เครื่องมือสร้างไอเดียเครื่องเขียนและคาแรกเตอร์สายคาวาอิ',
-        comboLabel: 'รูปแบบไอเดียที่ไม่ซ้ำ',
+        brandTagline: 'เปลี่ยนไอเดียน่ารักให้กลายเป็นสินค้าขายได้จริง',
+        costBadge: '🍃 ไม่ต้องจ่ายรายเดือน AI · ใช้กับ AI ของคุณได้เลย',
+        priceBadge: '✨ จ่ายครั้งเดียว $3.99',
+        sub: 'สร้างคอนเซปต์คาแรกเตอร์คาวาอิ พร้อมพต์สร้างภาพ AI และชุดข้อความลงขายหน้าร้าน',
+        pill1: 'สร้างคอนเซปต์ พร้อมพต์ และคำอธิบายสินค้าได้ไม่จำกัด',
         spinLabel: 'สร้างในรอบนี้',
-        roleLabel: 'ไอเดียและพร้อมพต์พร้อมนำไปใช้ต่อในเครื่องมือสร้างภาพ',
-        step1: '1. เลือกสไตล์คาวาอิ',
+        roleLabel: 'ไอเดีย → พร้อมพต์ภาพ AI → ชุดข้อความลงขายในขั้นตอนเดียว',
+        step1: '1. เลือกไอเดียตั้งต้นสินค้า',
         lblTheme: 'ธีมคาวาอิ',
         lblItem: 'เครื่องเขียน / ของน่ารัก',
-        lblMood: 'มู้ดที่สาวๆ ชอบ',
+        lblMood: 'มู้ดที่ลูกค้าชอบ',
         lblNote: 'รายละเอียดเพิ่มเติม (ไม่บังคับ)',
         notePlaceholder: 'เช่น โบว์ริบบิ้น ออร่าพาสเทล ถือดาวดวงเล็ก',
-        generateBtn: '💖 สุ่มไอเดียใหม่',
+        generateBtn: '💖 สร้างคอนเซปต์สินค้าใหม่',
         saveBtn: '💾 บันทึก',
-        savedTitle: 'ไอเดียที่บันทึกไว้',
-        step2: '2. ผลลัพธ์ไอเดียและพร้อมพต์',
-        lblOutConcept: 'คาแรกเตอร์และฉาก',
-        lblOutCopy: 'แคปชันและคำอธิบาย',
-        lblOutPrompt: 'AI IMAGE PROMPT',
-        lblOutPro: 'PRO PACK ($3.99) — ไอเดียขายหน้าร้านและแฮชแท็ก',
-        proPitch: 'อยากได้ชื่อสินค้า ชุดของขวัญ และแฮชแท็กเพิ่มไหม?',
+        savedTitle: 'คลังไอเดียที่บันทึกไว้',
+        step2: '2. คอนเซปต์สินค้าและชุดเตรียมลงขาย',
+        lblOutConcept: 'คอนเซปต์คาแรกเตอร์และสินค้า',
+        lblOutCopy: 'คำโปรยและแคปชันสินค้า',
+        lblOutPrompt: 'AI IMAGE PROMPT (วางในเครื่องมือ AI ของคุณ)',
+        lblOutPro: 'PRO PACK ($3.99) — ชุดเตรียมลงขายหน้าร้าน 7 รายการ',
+        proPitch: 'ปลดล็อกชื่อสินค้า 3 แบบ คำอธิบายหน้าร้าน แท็กค้นหา ไอเดียจัดเซต 3 แบบ กลุ่มลูกค้าเป้าหมาย โพสต์โปรโมตโซเชียล และไอเดียต่อยอดซีรีส์',
+        proBadge: 'ออกแบบมาเพื่อครีเอเตอร์สาย Etsy, Gumroad และ POD',
         unlockBtn: '✨ ปลดล็อก Pro Pack ($3.99)',
         unlockedBtn: '💎 ปลดล็อก Pro แล้ว',
-        openModalBtn: '🔓 ปลดล็อก ($3.99)',
+        openModalBtn: '🔓 ปลดล็อกชุดลงขาย ($3.99)',
         modalTitle: '✨ ปลดล็อก Pro Pack ($3.99 จ่ายครั้งเดียว)',
-        modalDesc: 'รับไอเดียชื่อสินค้า ชุดของขวัญ และแฮชแท็กสำหรับสายคาวาอิ',
-        lblCheckoutUrl: 'ลิงก์ชำระเงิน (Stripe / Gumroad / PayPal)',
+        modalDesc: 'เปลี่ยนไอเดียน่ารักให้พร้อมลงขายหน้าร้านได้ทันที จ่ายครั้งเดียวใช้ได้ตลอด',
+        modalBullets: '• ชื่อสินค้าหน้าร้าน 3 สไตล์\n• คำอธิบายสินค้าพร้อมก๊อปวาง\n• คีย์เวิร์ดค้นหาและแฮชแท็ก\n• ไอเดียจัดเซตเพิ่มยอดขาย 3 แบบ\n• วิเคราะห์กลุ่มลูกค้าเป้าหมาย\n• แคปชันเปิดตัวลง Pinterest / TikTok / Reels\n• ไอเดียต่อยอดคอลเลกชันถัดไป',
+        lblCheckoutUrl: 'ลิงก์ชำระเงิน (Gumroad / Stripe / PayPal)',
         goCheckoutBtn: '💳 ไปหน้าชำระเงิน',
         confirmUnlockBtn: '✅ ยืนยันการชำระเงินเพื่อปลดล็อก',
         closeModalBtn: 'ปิด',
         copyBtn: 'คัดลอก',
-        copyAllBtn: 'คัดลอกทั้งหมด',
+        copyAllBtn: 'คัดลอกชุดลงขายทั้งหมด',
         loadBtn: 'เรียกใช้',
         copied: 'คัดลอกแล้ว!',
-        saved: 'บันทึกแล้ว!',
+        saved: 'บันทึกคอนเซปต์แล้ว!',
         noSaved: 'ยังไม่มีรายการที่บันทึก',
+        galleryTitle: 'ตัวอย่างผลงานจากพร้อมพต์ (Sample 01 — 04)',
+        gallerySub: 'เพียงนำพร้อมพต์ไปวางในเครื่องมือสร้างภาพ AI ที่คุณใช้ ก็จะได้ภาพสินค้าสไตล์คาวาอิแบบนี้',
+        copySamplePrompt: 'คัดลอกพร้อมพต์',
+        disclaimerTitle: 'ลิขสิทธิ์และข้อชี้แจงการใช้บริการ AI ภายนอก',
+        disclaimerBody: 'Puchi Kuma Studio ทำงานบนเบราว์เซอร์ 100% โดยไม่เชื่อมต่อ API ของ AI ภายนอก เงื่อนไขการใช้งานเชิงพาณิชย์ของภาพที่สร้างขึ้นอยู่กับข้อกำหนดของผู้ให้บริการ AI ที่คุณเลือกใช้ ข้อมูลที่บันทึกจะเก็บไว้ในเบราว์เซอร์ของคุณเท่านั้น (localStorage)',
         labels: {
           mascot: 'คาแรกเตอร์',
           item: 'ไอเทม',
@@ -867,51 +1131,83 @@
           `ภาพวาดสไตล์คาวาอีน่ารักสำหรับ${itemName} ลาย${mascot} (ธีม${themeName} สไตล์${vibe}) แบบ${prop} ฉาก${scene} บรรยากาศ${moodLabel} โทนสี${palette} เส้นสะอาด พื้นหลังพาสเทลละมุน ไม่มีลายน้ำ${extra ? ` เพิ่มเติม: ${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `ไอเดีย${itemName}ลาย${mascot} สไตล์${themeName} (${moodLabel}) แบบ${prop} น่ารักละมุน เหมาะสำหรับตกแต่งสมุดโน้ต แพลนเนอร์ และเป็นของขวัญ${extra ? ` เพิ่มเติม: ${extra}` : ''}`,
-        proFn: (mascot, itemName, themeName) => [
-          `ชื่อสินค้าหน้าร้าน: ${itemName}${mascot} สุดน่ารัก | สินค้าคาวาอิธีม${themeName}`,
-          `ไอเดียจัดเซต: เซตโต๊ะทำงาน 3 ชิ้น, เซตสติกเกอร์ของขวัญ, สมุดโน้ตมินิและชาร์มเข้าชุด`,
-          `แฮชแท็ก: #kawaii #kawaiistationery #cutestationery #kawaiiart #plannerstickers #pastelcute #giftideas`
+        proFn: (mascot, itemName, themeName, prop, moodLabel) => [
+          `[1. ชื่อสินค้าหน้าร้าน 3 สไตล์]`,
+          `• แบบ A (เน้นค้นหา): ${itemName}ลาย${mascot} สุดน่ารัก | เครื่องเขียนคาวาอิธีม${themeName}`,
+          `• แบบ B (เน้นมู้ด): คอลเลกชัน${themeName} — ${itemName} ${mascot} (${moodLabel})`,
+          `• แบบ C (เน้นของขวัญ): ของขวัญน่ารัก ${itemName} ${mascot} (${prop})`,
+          ``,
+          `[2. คำอธิบายสินค้าพร้อมก๊อปวาง]`,
+          `เติมความน่ารักสไตล์ ${moodLabel} ให้โต๊ะทำงานและสมุดโน้ตของคุณด้วย${itemName}ลาย${mascot} ในธีม${themeName} ดีไซน์${prop} เหมาะสำหรับตกแต่งแพลนเนอร์ สะสม และมอบเป็นของขวัญให้คนรักเครื่องเขียน`,
+          ``,
+          `[3. คีย์เวิร์ดและแฮชแท็ก]`,
+          `เครื่องเขียนน่ารัก, สติกเกอร์ตกแต่ง, ของขวัญคาวาอิ, ${mascot}, ${itemName}`,
+          `#kawaii #kawaiistationery #cutestationery #plannerstickers #pastelcute #giftideas`,
+          ``,
+          `[4. ไอเดียจัดเซต 3 แบบ]`,
+          `• เซต A: เซตโต๊ะทำงาน 3 ชิ้น (${itemName} + สมุดโน้ตมินิ + สติกเกอร์ไดคัท)`,
+          `• เซต B: เซตคู่เพื่อนซี้ (${itemName} 2 ชิ้น พร้อมแพ็กเกจของขวัญ)`,
+          `• เซต C: เซตสะสมครบชุดธีม${themeName} (${itemName} + เทปวาชิ + พวงกุญแจ)`,
+          ``,
+          `[5. กลุ่มลูกค้าเป้าหมาย]`,
+          `• นักเรียน นักศึกษา และสายตกแต่งสมุดโน้ต/แพลนเนอร์ (อายุ 16–34 ปี)`,
+          `• คนที่มองหาของขวัญน่ารักราคาเข้าถึงง่าย`,
+          ``,
+          `[6. โพสต์เปิดตัวลงโซเชียล (PINTEREST / TIKTOK / REELS)]`,
+          `"วันนี้ทำลายอะไรดีน้า? 🧸✨ เปลี่ยนไอเดียธีม${themeName} ให้กลายเป็น${itemName}ลาย${mascot} (${prop}) น่ารักใจละลาย! ใครชอบแต่งสมุดหรือจัดโต๊ะน่ารักๆ จิ้มลิงก์ที่ไบโอเลย 💖"`,
+          ``,
+          `[7. ไอเดียต่อยอดซีรีส์ถัดไป]`,
+          `• คอลเลกชันสีตามฤดูกาล (ซากุระ ซัมเมอร์โซดา คาเฟ่ฤดูใบไม้ร่วง วินเทอร์สโนว์)`,
+          `• รุ่นดูโอ้จับคู่ ${mascot} กับคาแรกเตอร์เพื่อนซี้`
         ].join('\n')
       },
 
       zh: {
         brandTitle: '噗奇熊创意工坊',
-        brandTagline: '打造属于你的小小可爱世界。',
-        costBadge: '🍃 维护成本 ¥0',
-        sub: '面向创作者的可爱文具与角色灵感生成器',
-        comboLabel: '种创意组合',
+        brandTagline: '把可爱灵感变成可上架的热卖商品。',
+        costBadge: '🍃 无需AI月费 · 适配你自己的AI工具',
+        priceBadge: '✨ 买断价 $3.99 · 无订阅费',
+        sub: '专为Etsy、小红书与独立文创卖家打造的可爱角色企划与上架文案工作台。',
+        pill1: '随时生成全新产品企划、AI提示词与上架文案',
         spinLabel: '本次生成次数',
-        roleLabel: '灵感种子与提示词已准备好，可直接用于绘画或AI工具',
-        step1: '1. 选择可爱灵感设定',
+        roleLabel: '创意企划 → AI绘图提示词 → 店铺上架文案一站搞定',
+        step1: '1. 选择商品企划种子',
         lblTheme: '可爱主题',
         lblItem: '文具 / 周边品类',
-        lblMood: '女生喜欢氛围',
+        lblMood: '买家偏爱氛围',
         lblNote: '补充细节（可选）',
         notePlaceholder: '例如：蝴蝶结、粉彩光晕、抱着小星星',
-        generateBtn: '💖 生成新灵感',
+        generateBtn: '💖 生成新商品企划',
         saveBtn: '💾 收藏',
-        savedTitle: '已保存灵感',
-        step2: '2. 生成的灵感与提示词',
-        lblOutConcept: '角色与场景设定',
-        lblOutCopy: '文案与简介',
-        lblOutPrompt: 'AI 绘图提示词',
-        lblOutPro: 'PRO PACK ($3.99) — 店铺组合与标签',
-        proPitch: '想要商品标题、礼盒组合建议与标签吗？',
+        savedTitle: '已保存企划库',
+        step2: '2. 生成的商品企划与上架文案包',
+        lblOutConcept: '角色与商品企划',
+        lblOutCopy: '商品简介与社交配文',
+        lblOutPrompt: 'AI 绘图提示词（直接粘贴到绘图工具）',
+        lblOutPro: 'PRO PACK ($3.99) — 7合1店铺上架启动包',
+        proPitch: '解锁3款高点击商品标题、完整商品详情页文案、搜索关键词标签、3种礼盒组合方案、目标买家画像、社媒发布文案与系列延展企划！',
+        proBadge: '专为 Etsy、Gumroad 与文创店主打造',
         unlockBtn: '✨ 解锁 Pro Pack ($3.99)',
         unlockedBtn: '💎 Pro Pack 已解锁',
-        openModalBtn: '🔓 解锁 ($3.99)',
-        modalTitle: '✨ 解锁 Pro Pack ($3.99 买断)',
-        modalDesc: '获取适合上架的商品标题、礼盒搭配建议与标签。',
-        lblCheckoutUrl: '支付链接 (Stripe / Gumroad / PayPal)',
+        openModalBtn: '🔓 解锁上架文案包 ($3.99)',
+        modalTitle: '✨ 解锁 Pro Pack ($3.99 一次买断)',
+        modalDesc: '不止于生成灵感，帮你直接完成商品上架与社媒推广准备，买断永久使用。',
+        modalBullets: '• 3款高搜索量商品标题方案\n• 可直接复制的商品详情描述\n• 搜索关键词与平台标签\n• 3种提升客单价的套装组合建议\n• 目标买家群体画像分析\n• Pinterest / TikTok / 小红书种草文案\n• 下一季系列衍生创意',
+        lblCheckoutUrl: '支付链接 (Gumroad / Stripe / PayPal)',
         goCheckoutBtn: '💳 前往支付',
         confirmUnlockBtn: '✅ 支付完成并解锁',
         closeModalBtn: '关闭',
         copyBtn: '复制',
-        copyAllBtn: '全部复制',
+        copyAllBtn: '复制完整上架包',
         loadBtn: '载入',
         copied: '已复制！',
-        saved: '已保存！',
-        noSaved: '还没有保存的灵感。',
+        saved: '企划已保存！',
+        noSaved: '还没有保存的企划。',
+        galleryTitle: 'AI 效果图展示（Sample 01 — 04）',
+        gallerySub: '将生成的提示词复制到你常用的AI绘图工具中，即可做出这样可直接上架的文创视觉效果。',
+        copySamplePrompt: '复制提示词',
+        disclaimerTitle: '版权与外部AI使用说明',
+        disclaimerBody: '本工具100%在本地浏览器运行，不调用任何外部AI接口。你使用外部AI工具生成图片的商用授权范围，请以所选AI平台的服务条款为准。收藏数据仅保存在你的浏览器本地（localStorage）。',
         labels: {
           mascot: '角色',
           item: '品类',
@@ -996,51 +1292,83 @@
           `可爱日系kawaii风格的${itemName}插画设计，主角是${mascot}（${themeName}，${vibe}风格），${prop}，场景为${scene}，${moodLabel}氛围，配色为${palette}，线条干净，柔和粉彩背景，表情可爱，无水印${extra ? `，${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `${themeName}风格的${mascot}${itemName}创意（${moodLabel}），搭配${prop}元素。适合手账装饰、周边创作与可爱礼物。${extra ? `补充：${extra}。` : ''}`,
-        proFn: (mascot, itemName, themeName) => [
-          `商品标题建议：可爱${mascot}${itemName}｜${themeName}可爱周边`,
-          `组合套装建议：3件套桌面组合、送礼贴纸套装、同款迷你便签与挂件`,
-          `标签：#kawaii #kawaiistationery #cutestationery #kawaiiart #plannerstickers #pastelcute #giftideas`
+        proFn: (mascot, itemName, themeName, prop, moodLabel) => [
+          `【1. 3款商品标题建议】`,
+          `・标题A（搜索流量型）：可爱${mascot}${itemName}｜${themeName}手账文具周边`,
+          `・标题B（氛围感型）：${themeName}系列 ${mascot}${itemName}（${moodLabel}桌面好物）`,
+          `・标题C（送礼场景型）：少女心礼物 ${mascot}${itemName}（${prop}）`,
+          ``,
+          `【2. 可直接复制的商品详情描述】`,
+          `用${themeName}主题的${mascot}${itemName}，为你的日常增添一抹${moodLabel}的可爱气息！画面描绘了${prop}的治愈瞬间，非常适合手账拼贴、学习计划本装饰，也是送给文具控好友的贴心小礼物。`,
+          ``,
+          `【3. 搜索关键词与标签】`,
+          `可爱文具, 手账贴纸, 少女心周边, 桌面摆件, 创意礼物, ${mascot}, ${itemName}`,
+          `#kawaii #kawaiistationery #cutestationery #plannerstickers #pastelcute #giftideas`,
+          ``,
+          `【4. 3种高客单价套装组合建议】`,
+          `・组合A：治愈书桌3件套（${itemName} + 迷你便签本 + 异形贴纸）`,
+          `・组合B：闺蜜分享双份装（同款2件 + 精致礼品包装袋）`,
+          `・组合C：${themeName}全套收藏礼盒（${itemName} + 和纸胶带 + 亚克力挂件）`,
+          ``,
+          `【5. 目标买家画像】`,
+          `・手账爱好者、Goodnotes电子手账用户与学生党（16–34岁女性为主）`,
+          `・喜欢收集可爱桌面小物或寻找高颜值平价礼物的买家`,
+          ``,
+          `【6. 社媒种草发布文案（Pinterest / TikTok / 小红书）】`,
+          `“今天做什么新品好呢？🧸✨ 把${themeName}灵感做成了这组${mascot}${itemName}（${prop}），贴在手账和书桌上也太治愈了吧💖 点击主页链接进店看看！”`,
+          ``,
+          `【7. 下一季系列延展创意】`,
+          `・四季限定配色款（春日樱花、夏日汽水、秋日咖啡、冬日初雪）`,
+          `・为${mascot}增加小伙伴角色的“双人贴贴系列”`
         ].join('\n')
       },
 
       es: {
         brandTitle: 'Estudio Puchi Kuma',
-        brandTagline: 'Crea tu propio mundito kawaii.',
-        costBadge: '🍃 $0 Coste',
-        sub: 'Generador de ideas kawaii de papelería y personajes para creadores',
-        comboLabel: 'combinaciones únicas',
+        brandTagline: 'Convierte ideas adorables en productos listos para vender.',
+        costBadge: '🍃 Sin suscripción de IA · Usa tu propia IA',
+        priceBadge: '✨ Pago único $3.99 · Sin cuotas mensuales',
+        sub: 'Crea conceptos kawaii, prompts de stickers y textos listos para publicar en tu tienda.',
+        pill1: 'Conceptos nuevos, prompts IA y textos de tienda al instante',
         spinLabel: 'Generadas hoy',
-        roleLabel: 'Semillas de ideas y prompts listos para tus herramientas creativas',
-        step1: '1. Elige tu semilla kawaii',
+        roleLabel: 'Idea → Prompt de Imagen IA → Ficha de Tienda en un solo flujo',
+        step1: '1. Elige tu semilla de producto',
         lblTheme: 'Tema kawaii',
         lblItem: 'Artículo de papelería',
-        lblMood: 'Estilo favorito',
+        lblMood: 'Estilo favorito del comprador',
         lblNote: 'Detalle extra (Opcional)',
         notePlaceholder: 'ej. lazo de cinta, aura pastel, sosteniendo una estrellita',
-        generateBtn: '💖 Generar nueva idea',
+        generateBtn: '💖 Generar concepto de producto',
         saveBtn: '💾 Guardar',
-        savedTitle: 'Ideas guardadas',
-        step2: '2. Tu idea y prompts',
-        lblOutConcept: 'PERSONAJE Y ESCENA',
-        lblOutCopy: 'TEXTO Y DESCRIPCIÓN',
-        lblOutPrompt: 'PROMPT DE IMAGEN IA',
-        lblOutPro: 'PRO PACK ($3.99) — PACKS DE TIENDA Y TAGS',
-        proPitch: '¿Quieres títulos de tienda, ideas de regalo y etiquetas?',
+        savedTitle: 'Archivo de conceptos guardados',
+        step2: '2. Tu concepto y kit de publicación',
+        lblOutConcept: 'CONCEPTO DE PERSONAJE Y PRODUCTO',
+        lblOutCopy: 'DESCRIPCIÓN CORTA Y CAPTION',
+        lblOutPrompt: 'PROMPT DE IMAGEN IA (PEGA EN TU HERRAMIENTA IA)',
+        lblOutPro: 'PRO PACK ($3.99) — KIT DE PUBLICACIÓN 7 EN 1',
+        proPitch: 'Desbloquea 3 títulos SEO para tienda, descripción completa, etiquetas, 3 ideas de packs, perfil de comprador, post para redes e ideas de serie.',
+        proBadge: 'Diseñado para creadores de Etsy, Gumroad y POD',
         unlockBtn: '✨ Desbloquear Pro Pack ($3.99)',
         unlockedBtn: '💎 Pro Pack Activo',
-        openModalBtn: '🔓 Desbloquear ($3.99)',
+        openModalBtn: '🔓 Desbloquear Kit ($3.99)',
         modalTitle: '✨ Desbloquear Pro Pack ($3.99 pago único)',
-        modalDesc: 'Obtén títulos listos para tienda, ideas de pack y etiquetas.',
-        lblCheckoutUrl: 'Enlace de pago (Stripe / Gumroad / PayPal)',
+        modalDesc: 'Pasa de una idea kawaii a una ficha de producto lista para publicar en segundos.',
+        modalBullets: '• 3 opciones de título optimizadas para búsqueda\n• Descripción lista para pegar en tu tienda\n• Palabras clave y etiquetas SEO\n• 3 ideas de packs para subir el ticket medio\n• Perfil del comprador ideal\n• Post de lanzamiento para Pinterest / TikTok / Reels\n• Ideas de expansión para próximas colecciones',
+        lblCheckoutUrl: 'Enlace de pago (Gumroad / Stripe / PayPal)',
         goCheckoutBtn: '💳 Ir al pago',
         confirmUnlockBtn: '✅ Marcar desbloqueado',
         closeModalBtn: 'Cerrar',
         copyBtn: 'Copiar',
-        copyAllBtn: 'Copiar todo',
+        copyAllBtn: 'Copiar kit completo',
         loadBtn: 'Cargar',
         copied: '¡Copiado!',
-        saved: '¡Guardado!',
-        noSaved: 'Aún no hay ideas guardadas.',
+        saved: '¡Concepto guardado!',
+        noSaved: 'Aún no hay conceptos guardados.',
+        galleryTitle: 'Muestras de Resultados IA (Sample 01 — 04)',
+        gallerySub: 'Pega el prompt generado en tu herramienta de IA favorita para crear imágenes comerciales kawaii como estas.',
+        copySamplePrompt: 'Copiar Prompt',
+        disclaimerTitle: 'Licencia y aviso sobre IA externa',
+        disclaimerBody: 'Puchi Kuma Studio funciona 100% en tu navegador sin APIs de IA externas. Los derechos de uso comercial de las imágenes generadas dependen de los términos del servicio de IA externo que utilices. Los conceptos guardados se almacenan solo en tu navegador (localStorage).',
         labels: {
           mascot: 'Mascota',
           item: 'Artículo',
@@ -1125,51 +1453,83 @@
           `Ilustración kawaii adorable para ${itemName} con ${mascot} (${themeName}, estilo ${vibe}), ${prop}, en ${scene}, ambiente ${moodLabel}, paleta ${palette}, trazo limpio, fondo pastel suave, expresión tierna, sin marca de agua${extra ? `, ${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `Idea cute de ${itemName} con ${mascot} estilo ${themeName} (${moodLabel}) y detalle de ${prop}. Ideal para agendas, journaling y regalos.${extra ? ` Extra: ${extra}.` : ''}`,
-        proFn: (mascot, itemName, themeName) => [
-          `Título de tienda: ${itemName} cute de ${mascot} | Papelería kawaii ${themeName}`,
-          `Ideas de pack: Pack de escritorio de 3 piezas, set de pegatinas de regalo, notas mini y charm`,
-          `Etiquetas: #kawaii #kawaiistationery #cutestationery #kawaiiart #plannerstickers #pastelcute #giftideas`
+        proFn: (mascot, itemName, themeName, prop, moodLabel) => [
+          `[1. 3 OPCIONES DE TÍTULO PARA TIENDA]`,
+          `• Opción A (Búsqueda SEO): ${itemName} cute de ${mascot} | Papelería kawaii ${themeName}`,
+          `• Opción B (Estética): Colección ${themeName} — ${itemName} ${mascot} (${moodLabel})`,
+          `• Opción C (Regalo): Regalo adorable ${itemName} de ${mascot} (${prop})`,
+          ``,
+          `[2. DESCRIPCIÓN LISTA PARA PEGAR]`,
+          `Dale un toque ${moodLabel} a tu escritorio con este ${itemName} protagonizado por ${mascot} en estilo ${themeName}. Diseñado ${prop}, es perfecto para bullet journals, agendas, scrapbooking y regalos especiales para amantes de la papelería kawaii.`,
+          ``,
+          `[3. PALABRAS CLAVE Y ETIQUETAS]`,
+          `papelería kawaii, pegatinas bonitas, journaling, regalo cute, ${mascot}, ${itemName}`,
+          `#kawaii #kawaiistationery #cutestationery #plannerstickers #pastelcute #giftideas`,
+          ``,
+          `[4. 3 IDEAS DE PACKS PARA AUMENTAR VENTAS]`,
+          `• Pack A: Set de escritorio 3 piezas (${itemName} + Mini bloc de notas + Pegatina troquelada)`,
+          `• Pack B: Pack dúo para regalar (2x ${itemName} con envoltorio de regalo)`,
+          `• Pack C: Colección completa ${themeName} (${itemName} + Cinta washi + Llavero acrílico)`,
+          ``,
+          `[5. PERFIL DEL COMPRADOR IDEAL]`,
+          `• Fans del bullet journal, agendas digitales/físicas y estudiantes (16–34 años)`,
+          `• Coleccionistas de papelería kawaii y compradores de regalos detallistas`,
+          ``,
+          `[6. POST DE LANZAMIENTO (PINTEREST / TIKTOK / REELS)]`,
+          `"¿Qué creamos hoy? 🧸✨ Convertí una idea de ${themeName} en este ${itemName} de ${mascot} (${prop}). Ideal para decorar tu agenda y tu escritorio 💖 ¡Consíguelo en el enlace de mi perfil!"`,
+          ``,
+          `[7. IDEAS DE EXPANSIÓN DE SERIE]`,
+          `• Edición de colores por temporada (Primavera Sakura, Verano Soda, Otoño Café, Invierno Nieve)`,
+          `• Edición dúo junto a un nuevo personaje amigo de ${mascot}`
         ].join('\n')
       },
 
       ko: {
         brandTitle: '푸치쿠마 스튜디오',
-        brandTagline: '나만의 작은 카와이 세상을 만들어 봐요.',
-        costBadge: '🍃 유지비 ₩0',
-        sub: '크리에이터를 위한 카와이 문구·캐릭터 아이디어 생성기',
-        comboLabel: '가지 아이디어 조합',
+        brandTagline: '귀여운 아이디어를 팔리는 상품으로 만들어 보세요.',
+        costBadge: '🍃 AI 월 구독료 불필요 · 보유한 AI 툴과 함께 사용',
+        priceBadge: '✨ 1회 결제 $3.99 · 월정액 없음',
+        sub: 'Etsy·스마트스토어·굿즈 크리에이터를 위한 카와이 캐릭터 기획 & 상품 등록 스타터',
+        pill1: '언제든 새로운 상품 기획·AI 프롬프트·상세페이지 초안 생성',
         spinLabel: '이번 세션 생성 수',
-        roleLabel: '그림·AI 이미지 툴에 바로 붙여넣어 쓸 수 있는 아이디어 씨앗',
-        step1: '1. 카와이 스타일 선택',
+        roleLabel: '상품 기획 → AI 이미지 프롬프트 → 스토어 등록 문구까지 한 번에',
+        step1: '1. 상품 기획 씨앗 고르기',
         lblTheme: '카와이 테마',
         lblItem: '문구·굿즈 아이템',
-        lblMood: '취향 저격 무드',
+        lblMood: '구매자 취향 무드',
         lblNote: '추가 디테일 (선택)',
         notePlaceholder: '예: 리본 보우, 파스텔 오라, 작은 별을 든 모습',
-        generateBtn: '💖 새 아이디어 뽑기',
+        generateBtn: '💖 새 상품 기획 만들기',
         saveBtn: '💾 저장',
-        savedTitle: '저장한 아이디어',
-        step2: '2. 생성된 아이디어 및 프롬프트',
-        lblOutConcept: '캐릭터 & 씬 아이디어',
-        lblOutCopy: '카피 & 소개문',
-        lblOutPrompt: 'AI 이미지 프롬프트',
-        lblOutPro: 'PRO PACK ($3.99) — 스토어 세트 & 태그',
-        proPitch: '스토어 제목, 선물 세트 아이디어, 태그도 볼래요?',
+        savedTitle: '저장한 기획 보관함',
+        step2: '2. 생성된 상품 기획 & 스토어 등록 키트',
+        lblOutConcept: '캐릭터 & 상품 콘셉트',
+        lblOutCopy: '상품 소개 카피 & 캡션',
+        lblOutPrompt: 'AI 이미지 프롬프트 (외부 AI 툴에 바로 붙여넣기)',
+        lblOutPro: 'PRO PACK ($3.99) — 스토어 등록 7종 스타터 키트',
+        proPitch: '스토어 상품명 3종, 상세 설명문, 검색 키워드·태그, 객단가 높이는 세트 구성 3종, 타깃 구매자 분석, SNS 홍보 문구, 시리즈 확장 아이디어를 한 번에!',
+        proBadge: 'Etsy·Gumroad·POD 1인 크리에이터 맞춤 설계',
         unlockBtn: '✨ Pro Pack 잠금해제 ($3.99)',
         unlockedBtn: '💎 Pro Pack 활성화됨',
-        openModalBtn: '🔓 잠금해제 ($3.99)',
+        openModalBtn: '🔓 등록 키트 잠금해제 ($3.99)',
         modalTitle: '✨ Pro Pack 잠금해제 ($3.99 1회 결제)',
-        modalDesc: '스토어용 제목, 세트 구성 아이디어, 태그를 바로 복사해 보세요.',
-        lblCheckoutUrl: '결제 링크 (Stripe / Gumroad / PayPal)',
+        modalDesc: '아이디어 구상에서 끝나지 않고 바로 스토어 등록과 SNS 홍보까지 이어갈 수 있는 실전 키트입니다.',
+        modalBullets: '• 검색 노출용 상품 제목안 3종\n• 바로 복사해 쓰는 상품 상세 설명문\n• 검색 키워드 & 해시태그\n• 객단가 UP 세트 판매(번들) 아이디어 3종\n• 타깃 구매자 페르소나 분석\n• Pinterest / TikTok / 릴스 런칭 홍보문\n• 다음 시즌 시리즈 확장 아이디어',
+        lblCheckoutUrl: '결제 링크 (Gumroad / Stripe / PayPal)',
         goCheckoutBtn: '💳 결제 페이지로 이동',
         confirmUnlockBtn: '✅ 결제 완료 후 잠금해제',
         closeModalBtn: '닫기',
         copyBtn: '복사',
-        copyAllBtn: '전체 복사',
+        copyAllBtn: '등록 키트 전체 복사',
         loadBtn: '불러오기',
         copied: '복사 완료!',
-        saved: '저장 완료!',
-        noSaved: '저장된 아이디어가 없어요.',
+        saved: '기획 저장 완료!',
+        noSaved: '저장된 기획이 없어요.',
+        galleryTitle: 'AI 생성 샘플 쇼케이스 (Sample 01 — 04)',
+        gallerySub: '출력된 프롬프트를 사용 중인 이미지 생성 AI에 붙여넣기만 하면 이런 굿즈 이미지를 만들 수 있어요.',
+        copySamplePrompt: '프롬프트 복사',
+        disclaimerTitle: '라이선스 및 외부 AI 이용 안내',
+        disclaimerBody: '본 툴은 외부 AI API를 호출하지 않고 브라우저 내에서 100% 동작합니다. 외부 AI 서비스로 생성한 이미지의 상업적 이용 범위는 각 AI 서비스의 최신 이용약관을 확인해 주세요. 저장된 기획은 사용자의 브라우저(localStorage)에만 보관됩니다.',
         labels: {
           mascot: '캐릭터',
           item: '아이템',
@@ -1254,10 +1614,34 @@
           `귀여운 카와이 일러스트 스타일의 ${itemName} 디자인, 주인공 ${mascot} (${themeName}, ${vibe} 무드), ${prop}, 배경 ${scene}, ${moodLabel} 분위기, 컬러 팔레트 ${palette}, 깔끔한 선화, 부드러운 파스텔 배경, 사랑스러운 표정, 워터마크 없음${extra ? `, ${extra}` : ''}`,
         copyFn: (mascot, itemName, themeName, prop, moodLabel, extra) =>
           `${themeName} 무드의 ${mascot} ${itemName} 아이디어 (${moodLabel}), ${prop}. 다이어리 꾸미기, 굿즈 제작, 선물용으로 잘 어울리는 귀여운 콘셉트예요.${extra ? ` 추가: ${extra}` : ''}`,
-        proFn: (mascot, itemName, themeName) => [
-          `스토어 제목: 귀여운 ${mascot} ${itemName} | ${themeName} 카와이 굿즈`,
-          `세트 아이디어: 3종 데스크 팩, 선물 스티커 세트, 어울리는 미니 메모 & 참`,
-          `태그: #kawaii #kawaiistationery #cutestationery #kawaiiart #plannerstickers #pastelcute #giftideas`
+        proFn: (mascot, itemName, themeName, prop, moodLabel) => [
+          `[1. 스토어 상품 제목안 3종]`,
+          `• A안 (검색 노출형): 귀여운 ${mascot} ${itemName} | ${themeName} 감성 다꾸 문구`,
+          `• B안 (무드 강조형): ${themeName} 에디션 ${mascot} ${itemName} (${moodLabel})`,
+          `• C안 (선물 추천형): 센스 있는 선물 ${mascot} ${itemName} (${prop})`,
+          ``,
+          `[2. 바로 복사해 쓰는 상품 상세 설명]`,
+          `${themeName} 감성을 담은 ${mascot} ${itemName}으로 일상에 ${moodLabel} 포인트를 더해 보세요. ${prop} 디테일이 살아 있어 다이어리 꾸미기, 굿노트 플래너, 데스크테리어는 물론 친구를 위한 가벼운 선물로도 추천합니다.`,
+          ``,
+          `[3. 검색 키워드 & 해시태그]`,
+          `다꾸스티커, 감성문구, 카와이굿즈, 데스크테리어, 귀여운선물, ${mascot}, ${itemName}`,
+          `#kawaii #kawaiistationery #cutestationery #plannerstickers #pastelcute #giftideas`,
+          ``,
+          `[4. 객단가 UP 세트 판매(번들) 아이디어 3종]`,
+          `• 세트 A: 힐링 데스크 3종 팩 (${itemName} + 미니 메모지 + 다이컷 스티커)`,
+          `• 세트 B: 우정 트윈 기프트 팩 (동일 디자인 2개입 + 선물 포장 패키지)`,
+          `• 세트 C: ${themeName} 풀컬렉션 세트 (${itemName} + 마스킹 테이프 + 아크릴 키링)`,
+          ``,
+          `[5. 타깃 구매자 페르소나]`,
+          `• 다이어리 꾸미기·굿노트 플래너를 즐기는 10대 후반~30대 여성 및 학생`,
+          `• 아기자기한 데스크 소품 수집가 및 합리적인 가격의 선물을 찾는 구매자`,
+          ``,
+          `[6. SNS 런칭 홍보 문구 (PINTEREST / TIKTOK / 릴스)]`,
+          `"오늘은 어떤 굿즈를 만들어 볼까요? 🧸✨ ${themeName} 아이디어를 ${mascot} ${itemName} (${prop}) 디자인으로 완성했어요! 다꾸랑 책상 꾸미기에 찰떡이에요 💖 프로필 링크에서 만나보세요!"`,
+          ``,
+          `[7. 다음 시즌 시리즈 확장 아이디어]`,
+          `• 계절 한정 컬러 에디션 (봄 벚꽃, 여름 소다, 가을 카페, 겨울 스노우)`,
+          `• ${mascot}의 단짝 친구 캐릭터를 추가한 '베스티 듀오 시리즈'`
         ].join('\n')
       }
     };
@@ -1394,6 +1778,59 @@
       }
     }
 
+    function renderSampleGallery() {
+      const lang = getLang();
+      const d = ld();
+      const grid = $('sampleGrid');
+      grid.replaceChildren();
+
+      SAMPLE_CARDS.forEach((sample) => {
+        const card = document.createElement('div');
+        card.className = `flex flex-col justify-between rounded-2xl border-2 bg-gradient-to-br ${sample.bg} p-4 space-y-3`;
+
+        const top = document.createElement('div');
+        top.className = 'space-y-2';
+
+        const headerRow = document.createElement('div');
+        headerRow.className = 'flex items-center justify-between';
+
+        const idTag = document.createElement('span');
+        idTag.className = 'rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-black text-slate-700 border border-pink-200';
+        idTag.textContent = sample.id;
+
+        const emojiIcon = document.createElement('span');
+        emojiIcon.className = 'text-xl';
+        emojiIcon.textContent = sample.emoji;
+
+        headerRow.append(idTag, emojiIcon);
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'text-sm font-black text-slate-800';
+        titleEl.textContent = sample.title[lang] || sample.title.en;
+
+        const descEl = document.createElement('p');
+        descEl.className = 'text-xs text-slate-600 leading-relaxed font-medium';
+        descEl.textContent = sample.desc[lang] || sample.desc.en;
+
+        const promptPreview = document.createElement('p');
+        promptPreview.className = 'rounded-xl bg-slate-900/90 p-2.5 text-[11px] leading-relaxed text-pink-100 font-mono line-clamp-3';
+        promptPreview.textContent = sample.prompt[lang] || sample.prompt.en;
+
+        top.append(headerRow, titleEl, descEl, promptPreview);
+
+        const copySampleBtn = document.createElement('button');
+        copySampleBtn.type = 'button';
+        copySampleBtn.className = 'kawaii-btn w-full rounded-xl bg-white border border-pink-300 px-3 py-2 text-xs font-black text-pink-700 hover:bg-pink-50 cursor-pointer';
+        copySampleBtn.textContent = `📋 ${d.copySamplePrompt}`;
+        copySampleBtn.onclick = () => {
+          copyText(sample.prompt[lang] || sample.prompt.en, d.copied);
+        };
+
+        card.append(top, copySampleBtn);
+        grid.appendChild(card);
+      });
+    }
+
     function applyLanguage() {
       const lang = getLang();
       const d = ld();
@@ -1407,8 +1844,9 @@
       $('brandTitle').textContent = d.brandTitle;
       $('brandTagline').textContent = d.brandTagline;
       $('costBadge').textContent = d.costBadge;
+      $('priceBadge').textContent = d.priceBadge;
       $('uiSub').textContent = d.sub;
-      $('uiComboLabel').textContent = d.comboLabel;
+      $('uiPill1').textContent = d.pill1;
       $('uiSpinLabel').textContent = d.spinLabel;
       $('uiRoleLabel').textContent = d.roleLabel;
       $('uiStep1').textContent = d.step1;
@@ -1426,22 +1864,26 @@
       $('lblOutPrompt').textContent = d.lblOutPrompt;
       $('lblOutPro').textContent = d.lblOutPro;
       $('uiProPitch').textContent = d.proPitch;
+      $('uiProBadge').textContent = d.proBadge;
       $('modalTitle').textContent = d.modalTitle;
       $('modalDesc').textContent = d.modalDesc;
+      $('modalBullets').textContent = d.modalBullets;
       $('lblCheckoutUrl').textContent = d.lblCheckoutUrl;
       $('goCheckoutBtn').textContent = d.goCheckoutBtn;
       $('confirmUnlockBtn').textContent = d.confirmUnlockBtn;
       $('closeModalBtn').textContent = d.closeModalBtn;
+      $('uiGalleryTitle').textContent = d.galleryTitle;
+      $('uiGallerySub').textContent = d.gallerySub;
+      $('uiDisclaimerTitle').textContent = d.disclaimerTitle;
+      $('uiDisclaimerBody').textContent = d.disclaimerBody;
 
       document.querySelectorAll('.copy-mini[data-copy]').forEach((btn) => {
         btn.textContent = d.copyBtn;
       });
 
-      const totalCombos = 6 * 8 * 8 * 4 * 8 * 6;
-      $('comboCount').textContent = `${totalCombos.toLocaleString()}+`;
-
       rebuildFormControls(prevTheme, prevItem, prevMood);
       syncProUI();
+      renderSampleGallery();
 
       if (currentSeed) {
         currentSeed = buildSeedFromIndices({
@@ -1484,7 +1926,7 @@
 
       const localizedCopy = d.copyFn(mascot, itemObj.name, theme.name, prop, moodObj.label, extra);
       const prompt = d.promptFn(mascot, itemObj.name, theme.name, theme.vibe, prop, scene, moodObj.label, theme.palette, extra);
-      const proText = d.proFn(mascot, itemObj.name, theme.name);
+      const proText = d.proFn(mascot, itemObj.name, theme.name, prop, moodObj.label);
 
       return {
         themeKey: tKey,
